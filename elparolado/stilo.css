@@ -147,8 +147,8 @@ body {
   border: none;
   border-radius: 50%;
   background: var(--fono);
-  /* color: var(--teksto); */
-  color: darkorange;
+  color: var(--teksto);
+  /* color: #8e24aa; */
   cursor: pointer;
   display: flex;
   align-items: center;
