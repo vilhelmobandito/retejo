@@ -22,6 +22,12 @@
 <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
 </svg>`;
 
+  // Enmetu AMBAŬN ikonojn ĉiam en la butonon
+  butono.innerHTML = `
+    <span class="ikono ikono-suno" aria-hidden="true">${SVG_SUN}</span>
+    <span class="ikono ikono-luno" aria-hidden="true">${SVG_MOON}</span>
+  `;
+
   // Legu konservitan preferon, aŭ sekvu la sisteman preferon
   const konservita = localStorage.getItem("temo");
   const preferasMalhela = window.matchMedia(
@@ -40,7 +46,6 @@
 
   function aplikiTemon(temo) {
     document.documentElement.setAttribute("data-temo", temo);
-
-    butono.innerHTML = temo === "malhela" ? SVG_MOON : SVG_SUN;
+    // Ne plu ŝanĝu innerHTML — la du ikonoj restas, nur la koloroj ŝanĝiĝas per CSS
   }
 })();

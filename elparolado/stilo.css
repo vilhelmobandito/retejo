@@ -135,34 +135,63 @@ body {
   font-weight: bold;
 }
 
-/* --- Butono por ŝanĝi temon --- */
+/* --- Butono por ŝanĝi temon (luno + suno) --- */
 #theme-toggle {
   position: fixed;
   top: 1rem;
   right: 1rem;
   z-index: 100;
-  width: 48px;
-  height: 48px;
-  padding: 8px;
+  padding: 6px 10px;
   border: none;
-  border-radius: 50%;
+  border-radius: 24px;
   background: var(--fono);
-  /* color: var(--teksto); */
-  color: orange;
   cursor: pointer;
   display: flex;
   align-items: center;
-  justify-content: center;
+  gap: 6px;
+  transition: background 0.2s ease;
+}
+
+/* Ĉiu ikono */
+#theme-toggle .ikono {
+  display: inline-flex;
   transition:
-    background 0.2s ease,
-    color 0.2s ease;
+    color 0.25s ease,
+    opacity 0.25s ease;
 }
 
-#theme-toggle:hover {
-  border-color: var(--teksto);
-}
-
-#theme-toggle svg {
+#theme-toggle .ikono svg {
   width: 24px;
   height: 24px;
+  display: block;
+}
+
+/* --- HELA TEMO: suno aktiva (flava), luno opaka --- */
+[data-temo="hela"] #theme-toggle .ikono-suno {
+  color: #fbbf24; /* flava */
+  opacity: 1;
+}
+[data-temo="hela"] #theme-toggle .ikono-luno {
+  color: #6b7280; /* griza opaka */
+  opacity: 0.5;
+}
+
+/* --- MALHELA TEMO: luno aktiva (oranĝa), suno opaka --- */
+[data-temo="malhela"] #theme-toggle .ikono-luno {
+  color: #f59e0b; /* oranĝa */
+  opacity: 1;
+}
+[data-temo="malhela"] #theme-toggle .ikono-suno {
+  color: #9ca3af; /* griza opaka */
+  opacity: 0.5;
+}
+
+/* Opcionala: iom da hover-efiko */
+#theme-toggle:hover .ikono {
+  opacity: 0.85;
+}
+
+#theme-toggle:focus-visible {
+  outline: 2px solid var(--teksto);
+  outline-offset: 2px;
 }
