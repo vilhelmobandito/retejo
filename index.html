@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="eo">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Retejo</title>
+
+    <link rel="icon" href="favicon/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="icon"
+      href="favicon/favicon.ico"
+      sizes="any"
+      type="image/x-icon"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="192x192"
+      href="favicon/android-chrome-192.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="512x512"
+      href="favicon/android-chrome-512.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="120x120"
+      href="favicon/apple-touch-icon-120.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="favicon/apple-touch-icon-180.png"
+    />
+
+    <!--     Por ke ne estu flash -->
+
+    <script id="3q4zjh">
+      (function () {
+        const savedTheme = localStorage.getItem("theme");
+
+        if (savedTheme) {
+          document.documentElement.dataset.theme = savedTheme;
+        } else {
+          const prefersDark = window.matchMedia(
+            "(prefers-color-scheme: dark)",
+          ).matches;
+          document.documentElement.dataset.theme = prefersDark
+            ? "dark"
+            : "light";
+        }
+      })();
+    </script>
+
+    <link rel="stylesheet" href="styles.css" />
+
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="background-glow"></div>
+    <button id="theme-toggle"></button>
+    <main class="container">
+      <header class="hero">
+        <!--   <div class="hero-badge">★ Aro de projektoj</div>-->
+        <h1 class="hero-title">
+          <span class="gradient-text">Retejo</span>
+        </h1>
+        <p class="hero-description">
+          Bonvenon al la centra nodo de tiu ĉi cifereca universo.<br />
+          Ĉiu projekto havas sian propran mondon kaj celon.<br />
+          Malsupre troviĝas ĉiuj aktivaj subdomajnoj.
+        </p>
+      </header>
+
+      <div class="projects-grid" id="projects-container">
+        <!-- Projektoj estos enmetitaj dinamike per JS -->
+      </div>
+
+      <footer class="footer">
+        <p>
+          <span id="current-year"></span> • Ĉiu projekto troviĝas en sia propra
+          subdomajno
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+    <style>
+        .bg { fill: #009a00; }
+        .icon { fill: #ffffff; }
+    </style>
+    <rect class="bg" width="180" height="180" rx="36"/>
+    <g transform="translate(0, 2)">
+    <path class="icon" d="M68 34 L90 110 L112 34 L152 34 L108 150 L72 150 L28 34 L68 34Z"/>
+    </g>
+</svg>

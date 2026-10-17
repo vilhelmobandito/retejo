@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="eo">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Konvertilo</title>
+
+    <link rel="icon" href="favicon/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="icon"
+      href="favicon/favicon.ico"
+      sizes="any"
+      type="image/x-icon"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="192x192"
+      href="favicon/android-chrome-192.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="512x512"
+      href="favicon/android-chrome-512.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="120x120"
+      href="favicon/apple-touch-icon-120.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="favicon/apple-touch-icon-180.png"
+    />
+
+    <!--     Por ke ne estu flash -->
+
+    <script id="3q4zjh">
+      (function () {
+        const savedTheme = localStorage.getItem("theme");
+
+        if (savedTheme) {
+          document.documentElement.dataset.theme = savedTheme;
+        } else {
+          const prefersDark = window.matchMedia(
+            "(prefers-color-scheme: dark)",
+          ).matches;
+          document.documentElement.dataset.theme = prefersDark
+            ? "dark"
+            : "light";
+        }
+      })();
+    </script>
+
+    <link rel="stylesheet" href="styles.css" />
+
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <button id="theme-toggle"></button>
+    <div class="container">
+      <div class="header">
+        <h1>
+          <i class="fas fa-language"></i> X-sistemo al Esperanto Konvertilo
+        </h1>
+        <p>
+          Konvertu tekston el X-sistemo (cx, gx, hx, jx, sx, ux) al plena
+          Esperanto kun supersignoj
+        </p>
+      </div>
+
+      <div class="content">
+        <div class="converter-area">
+          <div class="input-group">
+            <label for="eniro"
+              ><i class="fas fa-keyboard"></i> Teksto en X-sistemo</label
+            >
+            <textarea
+              id="eniro"
+              placeholder="Enmetu tekston en X-sistemo ĉi tie...
+Ekzemplo:
+Cxi tiu teksto estas skribita per x-sistemo.
+Gxi konvertigxos al plena Esperanto.
+Jxauxde sxangxigxas la ehxo."
+            ></textarea>
+            <div class="controls">
+              <div class="char-info">
+                <span
+                  ><i class="fas fa-font"></i> Literoj:
+                  <span id="charCountInput">0</span></span
+                >
+              </div>
+              <button id="malplenigi">
+                <i class="fas fa-eraser"></i> Malplenigi
+              </button>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="eliro"
+              ><i class="fas fa-flag"></i> Teksto en Esperanto</label
+            >
+            <textarea
+              id="eliro"
+              placeholder="La konvertita teksto aperos ĉi tie..."
+              readonly
+            ></textarea>
+            <div class="controls">
+              <div class="char-info">
+                <span
+                  ><i class="fas fa-font"></i> Literoj:
+                  <span id="charCountOutput">0</span></span
+                >
+              </div>
+              <button id="kopii">
+                <i class="far fa-copy"></i> Kopii Tekston
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="legend">
+          <h3><i class="fas fa-exchange-alt"></i>Reguloj de konvertado</h3>
+          <div class="legend-grid">
+            <div class="legend-item">
+              <div class="x-char">cx</div>
+              <div class="arrow">→</div>
+              <div class="esperanto-char">ĉ</div>
+            </div>
+            <div class="legend-item">
+              <div class="x-char">gx</div>
+              <div class="arrow">→</div>
+              <div class="esperanto-char">ĝ</div>
+            </div>
+            <div class="legend-item">
+              <div class="x-char">hx</div>
+              <div class="arrow">→</div>
+              <div class="esperanto-char">ĥ</div>
+            </div>
+            <div class="legend-item">
+              <div class="x-char">jx</div>
+              <div class="arrow">→</div>
+              <div class="esperanto-char">ĵ</div>
+            </div>
+            <div class="legend-item">
+              <div class="x-char">sx</div>
+              <div class="arrow">→</div>
+              <div class="esperanto-char">ŝ</div>
+            </div>
+            <div class="legend-item">
+              <div class="x-char">ux</div>
+              <div class="arrow">→</div>
+              <div class="esperanto-char">ŭ</div>
+            </div>
+            <div class="legend-item">
+              <div class="x-char">Cx</div>
+              <div class="arrow">→</div>
+              <div class="esperanto-char">Ĉ</div>
+            </div>
+            <div class="legend-item">
+              <div class="x-char">Gx</div>
+              <div class="arrow">→</div>
+              <div class="esperanto-char">Ĝ</div>
+            </div>
+          </div>
+          <p style="margin-top: 15px; color: #666; font-size: 0.95em">
+            <i class="fas fa-info-circle"></i> La konvertilo ankaŭ traktas
+            majusklajn kombinojn (Cx → Ĉ, Sx → Ŝ, ktp).
+          </p>
+        </div>
+      </div>
+
+      <div class="footer">
+        <p>Konvertilo bazita sur X-sistemo</p>
+        <p>La konvertilo estas sendependa kaj funkcias tute en via retumilo.</p>
+      </div>
+    </div>
+  </body>
+</html>
