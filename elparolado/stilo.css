@@ -195,3 +195,39 @@ body {
   outline: 2px solid var(--teksto);
   outline-offset: 2px;
 }
+
+/* --- Butono por elŝuti la Markdown-dosieron (supre maldekstre) --- */
+#download-md {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 100;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 24px;
+  background: var(--fono);
+  color: var(--teksto);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+#download-md svg {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+#download-md:hover {
+  opacity: 0.75;
+}
+
+#download-md:focus-visible {
+  outline: 2px solid var(--teksto);
+  outline-offset: 2px;
+}
