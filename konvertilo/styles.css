@@ -2,7 +2,7 @@
 :root {
   --bg-color: #ffffff;
   --bg2-color: #f8f9fa;
-  /*   --bg3-color: linear-gradient(135deg, #470b8b 0%, #8e24aa 100%); */
+  --bg3-color: linear-gradient(135deg, #470b8b 0%, #8e24aa 100%);
   --bg4-color: linear-gradient(to right, #1b48c4, #8e24aa);
   --border-color: #e0e0e0;
   --text-color: #333333;
@@ -33,29 +33,67 @@
   --reghimo-color: #c084fc;
   --reghimo-mobile-color: #f6bf26;
 }
+
+/* --- Butono por ŝanĝi temon (luno + suno) --- */
 #theme-toggle {
   position: fixed;
-  top: 20px;
-  right: 20px;
-  z-index: 1000;
-  background: none;
+  top: 1rem;
+  right: 1rem;
+  z-index: 100;
+  padding: 6px 10px;
   border: none;
-  padding: 0;
+  border-radius: 24px;
+  background: transparent;
   cursor: pointer;
-  color: var(--reghimo-color);
-  transition: transform 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.2s ease;
   box-shadow: none;
 }
 
-#theme-toggle:hover {
-  transform: scale(1.1);
-  box-shadow: none;
+/* Ĉiu ikono */
+#theme-toggle .ikono {
+  display: inline-flex;
+  transition:
+    color 0.25s ease,
+    opacity 0.25s ease;
 }
 
-#theme-toggle svg {
-  width: 32px;
-  height: 32px;
+#theme-toggle .ikono svg {
+  width: 24px;
+  height: 24px;
   display: block;
+}
+
+/* --- HELA TEMO: suno aktiva (flava), luno opaka --- */
+[data-theme="light"] #theme-toggle .ikono-suno {
+  color: #fbbf24; /* flava */
+  opacity: 1;
+}
+[data-theme="light"] #theme-toggle .ikono-luno {
+  color: #6b7280; /* griza opaka */
+  opacity: 0.5;
+}
+
+/* --- MALHELA TEMO: luno aktiva (oranĝa), suno opaka --- */
+[data-theme="dark"] #theme-toggle .ikono-luno {
+  color: #f59e0b; /* oranĝa */
+  opacity: 1;
+}
+[data-theme="dark"] #theme-toggle .ikono-suno {
+  color: #9ca3af; /* griza opaka */
+  opacity: 0.5;
+}
+
+/* Opcionala: iom da hover-efiko */
+#theme-toggle:hover .ikono {
+  opacity: 0.85;
+}
+
+#theme-toggle:focus-visible {
+  outline: 2px solid var(--text-color);
+  outline-offset: 2px;
 }
 
 * {
@@ -138,9 +176,6 @@ body::before {
   .converter-area {
     grid-template-columns: 1fr;
   }
-  #theme-toggle {
-    color: var(--reghimo-mobile-color);
-  }
 }
 
 .input-group {
@@ -216,11 +251,6 @@ button {
   display: flex;
   align-items: center;
   box-shadow: 0 4px 15px rgba(106, 17, 203, 0.3);
-}
-
-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(106, 17, 203, 0.4);
 }
 
 button:active {
