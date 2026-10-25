@@ -38,32 +38,26 @@
       href="favicon/apple-touch-icon-180.png"
     />
 
-    <!--     Por ke ne estu flash -->
-
-    <script id="3q4zjh">
+    <script>
+      // Apliku la temon antaŭ ol la paĝo pentriĝas (evitas fulmon)
       (function () {
-        const savedTheme = localStorage.getItem("theme");
-
-        if (savedTheme) {
-          document.documentElement.dataset.theme = savedTheme;
-        } else {
-          const prefersDark = window.matchMedia(
-            "(prefers-color-scheme: dark)",
-          ).matches;
-          document.documentElement.dataset.theme = prefersDark
-            ? "dark"
-            : "light";
-        }
+        var konservita = localStorage.getItem("theme");
+        var preferasMalhela = window.matchMedia(
+          "(prefers-color-scheme: dark)",
+        ).matches;
+        var temo = konservita || (preferasMalhela ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", temo);
       })();
     </script>
 
     <link rel="stylesheet" href="styles.css" />
 
     <script src="script.js" defer></script>
+    <script src="temo.js" defer></script>
   </head>
   <body>
     <div class="background-glow"></div>
-    <button id="theme-toggle"></button>
+    <button id="theme-toggle" aria-label="Ŝanĝi koloron"></button>
     <main class="container">
       <header class="hero">
         <!--   <div class="hero-badge">★ Aro de projektoj</div>-->
