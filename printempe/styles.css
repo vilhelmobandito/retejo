@@ -109,7 +109,7 @@ tbody tr:not(:last-child) td {
 
 .top-bar {
   display: flex;
-  justify-content: flex-end;
+  justify-content: center;
   gap: 10px;
   margin-bottom: 10px;
 }
@@ -199,7 +199,7 @@ tbody tr:not(:last-child) td {
    MALHELA REĜIMO
    ========================= */
 
-body.dark {
+[data-theme="dark"] body {
   /*   background: #001c23; */
   background: linear-gradient(to right, #0b0216, #19061f);
   color: #e5e7eb;
@@ -223,30 +223,30 @@ body::before {
     radial-gradient(circle at 80% 70%, rgba(236, 72, 153, 0.1), transparent 60%);
 }
 
-body.dark table {
+[data-theme="dark"] body table {
   background: #334155;
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
 }
 
-body.dark th {
+[data-theme="dark"] body th {
   background: #283343;
 }
 
-body.dark .hora {
+[data-theme="dark"] body .hora {
   background: #283343;
   color: #94a3b8;
 }
 
 /* Supra breto malhela (butono toggle + abonligilo) */
-body.dark .top-bar a,
-body.dark .top-bar button {
+[data-theme="dark"] body .top-bar a,
+[data-theme="dark"] body .top-bar button {
   background-color: #2a2a2a;
   color: #e0e0e0;
   border-color: #555;
 }
 
-body.dark .top-bar a:hover,
-body.dark .top-bar button:hover {
+[data-theme="dark"] body .top-bar a:hover,
+[data-theme="dark"] body .top-bar button:hover {
   background-color: #3a3a3a;
 }
 
@@ -254,7 +254,7 @@ tbody {
   border: 1px solid #333;
 }
 
-body.dark tbody {
+[data-theme="dark"] body tbody {
   outline: 1px solid #555;
 }
 .solo-evento {
@@ -275,59 +275,117 @@ body.dark tbody {
  * KOLOROJ Malhela reĝimo
  *  ========================= */
 
-body.dark .cat-e {
+[data-theme="dark"] body .cat-e {
   background-color: #a37c1a;
   color: #d0d0d0;
 }
 
-body.dark .cat-mangho {
+[data-theme="dark"] body .cat-mangho {
   background-color: #5a505a;
   color: #ffffff;
 }
 
-body.dark .cat-ml {
+[data-theme="dark"] body .cat-ml {
   background-color: #a0514a;
   color: #d0d0d0;
 }
 
-body.dark .cat-p {
+[data-theme="dark"] body .cat-p {
   background-color: #7a0000;
   color: #d0d0d0;
 }
 
-body.dark .cat-k {
+[data-theme="dark"] body .cat-k {
   background-color: #1f6d48;
   color: #d0d0d0;
 }
 
-body.dark .cat-d {
+[data-theme="dark"] body .cat-d {
   background-color: #993010;
   color: #d0d0d0;
 }
 
-body.dark .cat-m {
+[data-theme="dark"] body .cat-m {
   background-color: #02608f;
   color: #d0d0d0;
 }
 
-body.dark .cat-matena {
+[data-theme="dark"] body .cat-matena {
   background-color: #a37d45;
   color: #d0d0d0;
 }
 
-body.dark .cat-s {
+[data-theme="dark"] body .cat-s {
   background-color: #5b176f;
   color: #d0d0d0;
 }
 
-body.dark .cat-vp {
+[data-theme="dark"] body .cat-vp {
   background-color: #2a3675;
   color: #d0d0d0;
 }
 
-body.dark .cat-ludo {
+[data-theme="dark"] body .cat-ludo {
   background-color: #5b176f;
   color: #d0d0d0;
+}
+
+/* --- Butono por ŝanĝi temon (luno + suno) --- */
+#theme-toggle {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 100;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 24px;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.2s ease;
+  box-shadow: none;
+}
+
+#theme-toggle .ikono {
+  display: inline-flex;
+  transition:
+    color 0.25s ease,
+    opacity 0.25s ease;
+}
+
+#theme-toggle .ikono svg {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+[data-theme="light"] #theme-toggle .ikono-suno {
+  color: #fbbf24;
+  opacity: 1;
+}
+[data-theme="light"] #theme-toggle .ikono-luno {
+  color: #6b7280;
+  opacity: 0.5;
+}
+
+[data-theme="dark"] #theme-toggle .ikono-luno {
+  color: #f59e0b;
+  opacity: 1;
+}
+[data-theme="dark"] #theme-toggle .ikono-suno {
+  color: #9ca3af;
+  opacity: 0.5;
+}
+
+#theme-toggle:hover .ikono {
+  opacity: 0.85;
+}
+
+#theme-toggle:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
 }
 
 /* =========================
@@ -343,7 +401,7 @@ body.dark .cat-ludo {
   /* Kaŝi kontrolojn kaj elementojn ne necesajn dum presado */
   .top-bar,
   #icsFile,
-  #toggleTheme,
+  #theme-toggle,
   #subscribeICS,
   h1 {
     display: none !important;
