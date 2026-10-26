@@ -13,9 +13,9 @@ const mapo = {
   Ux: "Ŭ",
 };
 
-const ekzemplo = `Cxi tiu teksto estas skribita per x-sistemo.
-Gxi konvertigxos al plena Esperanto.
-Jxauxde sxangxigxas la ehxo.`;
+// const ekzemplo = `Cxi tiu teksto estas skribita per x-sistemo.
+// Gxi konvertigxos al plena Esperanto.
+// Jxauxde sxangxigxas la ehxo.`;
 
 const eniro = document.getElementById("eniro");
 const eliro = document.getElementById("eliro");
