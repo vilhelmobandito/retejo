@@ -1,0 +1,233 @@
+/* stilo.css — Baza stilo kun hela/malhela temo */
+
+/* --- Koloroj por la hela modo (defaŭlta) --- */
+:root,
+[data-temo="hela"] {
+  --fono: #fafafa;
+  --teksto: #222;
+  --bordero: #ccc;
+  --bordero-mola: #ddd;
+  --kodo-fono: #eee;
+  --kodo-teksto: #222;
+  --pre-fono: #2d2d2d;
+  --pre-teksto: #f0f0f0;
+  --citaĵo: #555;
+  --ligilo: #000;
+  --eraro: #b00020;
+}
+
+/* --- Koloroj por la malhela modo --- */
+[data-temo="malhela"] {
+  --fono: #1a1a1a;
+  --teksto: #e8e8e8;
+  --bordero: #444;
+  --bordero-mola: #333;
+  --kodo-fono: #2a2a2a;
+  --kodo-teksto: #e8e8e8;
+  --pre-fono: #111;
+  --pre-teksto: #e8e8e8;
+  --citaĵo: #aaa;
+  --ligilo: #e8e8e8;
+  --eraro: #ff6b6b;
+}
+
+/* --- Korpo --- */
+body {
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  line-height: 1.6;
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  color: var(--teksto);
+  background: var(--fono);
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+/* --- Titoloj --- */
+#enhavo h1,
+#enhavo h2,
+#enhavo h3 {
+  border-bottom: 1px solid var(--bordero-mola);
+  padding-bottom: 0.3em;
+}
+
+/* --- Ligiloj --- */
+#enhavo a {
+  color: var(--ligilo);
+  text-decoration: none;
+}
+
+#enhavo a:hover {
+  text-decoration: underline;
+}
+
+/* --- Paragrafoj --- */
+#enhavo p {
+  text-align: justify;
+}
+
+/* --- Kodo en linio --- */
+#enhavo code {
+  background: var(--kodo-fono);
+  color: var(--kodo-teksto);
+  padding: 0.15em 0.35em;
+  border-radius: 4px;
+  font-family: "Fira Code", Consolas, monospace;
+  font-size: 0.95em;
+}
+
+/* --- Kodblokoj --- */
+#enhavo pre {
+  background: var(--pre-fono);
+  color: var(--pre-teksto);
+  padding: 1em;
+  border-radius: 6px;
+  overflow-x: auto;
+}
+
+#enhavo pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+
+/* --- Citaĵoj --- */
+#enhavo blockquote {
+  border-left: 4px solid var(--bordero);
+  margin-left: 0;
+  padding-left: 1em;
+  color: var(--citaĵo);
+}
+
+/* --- Tabeloj --- */
+#enhavo table {
+  border-collapse: collapse;
+  width: auto;
+}
+
+#enhavo th,
+#enhavo td {
+  text-align: left;
+  border: none;
+  padding: 0.4em 0.8em;
+}
+
+#enhavo th:empty,
+#enhavo td:empty {
+  border: none;
+}
+
+/* --- Bildoj --- */
+#enhavo img {
+  max-width: 100%;
+}
+
+/* --- Eraroj --- */
+.eraro {
+  color: var(--eraro);
+  font-weight: bold;
+}
+
+/* --- Butono por ŝanĝi temon (luno + suno) --- */
+#theme-toggle {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 100;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 24px;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.2s ease;
+}
+
+/* Ĉiu ikono */
+#theme-toggle .ikono {
+  display: inline-flex;
+  transition:
+    color 0.25s ease,
+    opacity 0.25s ease;
+}
+
+#theme-toggle .ikono svg {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+/* --- HELA TEMO: suno aktiva (flava), luno opaka --- */
+[data-temo="hela"] #theme-toggle .ikono-suno {
+  color: #fbbf24; /* flava */
+  opacity: 1;
+}
+[data-temo="hela"] #theme-toggle .ikono-luno {
+  color: #6b7280; /* griza opaka */
+  opacity: 0.5;
+}
+
+/* --- MALHELA TEMO: luno aktiva (oranĝa), suno opaka --- */
+[data-temo="malhela"] #theme-toggle .ikono-luno {
+  color: #f59e0b; /* oranĝa */
+  opacity: 1;
+}
+[data-temo="malhela"] #theme-toggle .ikono-suno {
+  color: #9ca3af; /* griza opaka */
+  opacity: 0.5;
+}
+
+/* Opcionala: iom da hover-efiko */
+#theme-toggle:hover .ikono {
+  opacity: 0.85;
+}
+
+#theme-toggle:focus-visible {
+  outline: 2px solid var(--teksto);
+  outline-offset: 2px;
+}
+
+/* --- Butono por elŝuti la Markdown-dosieron (supre maldekstre) --- */
+#download-md {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 100;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 24px;
+  background: var(--fono);
+  color: var(--teksto);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+#download-md svg {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+#download-md:hover {
+  opacity: 0.75;
+}
+
+#download-md:focus-visible {
+  outline: 2px solid var(--teksto);
+  outline-offset: 2px;
+}
