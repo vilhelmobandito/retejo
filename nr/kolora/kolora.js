@@ -1,57 +1,83 @@
 // ================================
-// --- HORZONO DE LA EVENTO
-// ================================
-const EVENT_TIMEZONE = "Europe/Berlin";
-
-// ================================
 // --- ĈEFA AGORDO
 // ================================
-const ICS_PUBLIC_URL =
-  "https://calendar.google.com/calendar/ical/printempe2026%40gmail.com/public/basic.ics";
+const BASE_URL = new URL("../", document.currentScript.src);
 
-// ================================
-// --- ŜARĜI ICS KUN CACHE-BUSTING
-// ================================
-function loadDefaultICS() {
-  // Ŝanĝita al loka PHP-proxy
-  const icsURL = "ics.php?v=" + Date.now(); // eviti kaŝmemoradon
+let EVENT_TIMEZONE;
+let ICS_PUBLIC_URL;
+let REFRESH_INTERVAL;
 
-  fetch(icsURL)
-    .then((response) => {
-      if (!response.ok) {
-        throw new Error("Dosiero evento.ics ne trovita ĉe PHP-proxy");
-      }
-      return response.text();
-    })
-    .then((text) => {
-      parseICS(text);
-    })
-    .catch((error) => {
-      console.error("Eraro ŝarĝante la eventojn:", error);
-      const container = document.getElementById("calendar");
-      if (container) {
-        container.innerHTML =
-          '<p style="color: red; padding: 20px;">Eraro: la eventoj ne povis esti ŝarĝitaj</p>';
-      }
-    });
+async function loadConfig() {
+  const response = await fetch(new URL("config.json", BASE_URL), {
+    cache: "no-store",
+  });
+
+  if (!response.ok) {
+    throw new Error("Ne eblis ŝarĝi la agordon");
+  }
+
+  const config = await response.json();
+
+  EVENT_TIMEZONE = config.event_timezone;
+  ICS_PUBLIC_URL = config.ics_url;
+  REFRESH_INTERVAL = config.refresh_interval;
 }
+
 // ================================
-// Komenca voko kaj refreŝigo ĉiujn 5 minutojn
+// --- ŜARĜI ICS
 // ================================
-document.addEventListener("DOMContentLoaded", () => {
-  loadDefaultICS();
-  updateSubscribeLink(); // ĝisdatigi abonligilon
-  setInterval(loadDefaultICS, 300000); // refreŝigi kalendaron ĉiu 5 min
-  setInterval(updateSubscribeLink, 300000); // refreŝigi ligilon ĉiu 5 min
+async function loadDefaultICS() {
+  try {
+    const response = await fetch(new URL("ics.php", BASE_URL), {
+      cache: "no-store",
+    });
+
+    if (!response.ok) {
+      throw new Error("Ne eblis ŝarĝi la ICS-dosieron");
+    }
+
+    const text = await response.text();
+    parseICS(text);
+  } catch (error) {
+    console.error("Eraro ŝarĝante la eventojn:", error);
+
+    const container = document.getElementById("calendar");
+
+    if (container) {
+      container.textContent = "Eraro: la eventoj ne povis esti ŝarĝitaj";
+    }
+  }
+}
+
+// ================================
+// --- KOMENCA ŜARĜADO KAJ REFREŜIGO
+// ================================
+document.addEventListener("DOMContentLoaded", async () => {
+  try {
+    await loadConfig();
+
+    updateSubscribeLink();
+    await loadDefaultICS();
+
+    setInterval(loadDefaultICS, REFRESH_INTERVAL);
+  } catch (error) {
+    console.error("Eraro ŝarĝante la agordon:", error);
+
+    const container = document.getElementById("calendar");
+
+    if (container) {
+      container.textContent = "Eraro: la agordo ne povis esti ŝarĝita";
+    }
+  }
 });
 
 // ================================
-// --- ĜISDATIGI ABONLIGILON “ELŜUTI KALENDARON”
+// --- ĜISDATIGI ABONLIGILON
 // ================================
 function updateSubscribeLink() {
   const subscribeBtn = document.getElementById("subscribeICS");
+
   if (subscribeBtn) {
-    //  Ligo ankoraŭ publika
     subscribeBtn.href = ICS_PUBLIC_URL;
   }
 }
@@ -103,65 +129,44 @@ function parseICS(text) {
             description = description.substring("text/html,".length);
           }
 
-          // === NOVA LOGIKO: Detekti ĉu jam estas HTML ===
-          let sekuraHTML = "";
+          // ================================
+          // --- KONVERTI KAJ PURIGI PRISKRIBON
+          // ================================
+          let krudaHTML = description;
 
-          // Se la teksto enhavas HTML-etikedojn, uzu ĝin rekte
-          if (description.includes("<") && description.includes(">")) {
-            // Jam estas HTML - nur purigu ĝin
-            sekuraHTML = DOMPurify.sanitize(description, {
-              ALLOWED_TAGS: [
-                "p",
-                "br",
-                "strong",
-                "b",
-                "em",
-                "i",
-                "u",
-                "code",
-                "pre",
-                "ul",
-                "ol",
-                "li",
-                "a",
-                "span",
-                "div",
-              ],
-              ALLOWED_ATTR: ["href", "target", "rel"],
-            });
-          } else {
-            // Estas markdown aŭ normala teksto - konvertu
-            let formatitaTeksto = description.replace(/\n/g, "\n\n");
-            let krudaHTML = "";
+          // Konverti markdown al HTML se necese
+          if (!(description.includes("<") && description.includes(">"))) {
+            const formatitaTeksto = description.replace(/\n/g, "\n\n");
+
             try {
               krudaHTML = marked.parse(formatitaTeksto);
             } catch (e) {
               console.warn("Eraro dum markdown-konverto:", e);
               krudaHTML = description.replace(/\n/g, "<br>");
             }
-            sekuraHTML = DOMPurify.sanitize(krudaHTML, {
-              ALLOWED_TAGS: [
-                "p",
-                "br",
-                "strong",
-                "b",
-                "em",
-                "i",
-                "u",
-                "code",
-                "pre",
-                "ul",
-                "ol",
-                "li",
-                "a",
-                "span",
-                "div",
-              ],
-              ALLOWED_ATTR: ["href", "target", "rel"],
-            });
           }
 
-          current.description = sekuraHTML;
+          // Purigi HTML por sekureco
+          current.description = DOMPurify.sanitize(krudaHTML, {
+            ALLOWED_TAGS: [
+              "p",
+              "br",
+              "strong",
+              "b",
+              "em",
+              "i",
+              "u",
+              "code",
+              "pre",
+              "ul",
+              "ol",
+              "li",
+              "a",
+              "span",
+              "div",
+            ],
+            ALLOWED_ATTR: ["href", "target", "rel"],
+          });
         }
       }
     }
@@ -348,9 +353,6 @@ function buildCalendar(events) {
         if (minHour === 24) minHour = 9; // fallback
         if (maxHour === 0) maxHour = 23; // fallback
 
-        if (minHour === 24) minHour = 9; // fallback
-        if (maxHour === 0) maxHour = 23; // fallback
-
         const H_START = Math.floor(minHour);
         const H_END = Math.ceil(maxHour);
         const HOURS_COUNT = H_END - H_START + 1;
@@ -473,7 +475,6 @@ function buildCalendar(events) {
 
               const eventoDiv = document.createElement("div");
               eventoDiv.className = "evento";
-
               // ================================
               // --- ASIGNI KOLOROJN LAŬ PREFIKSOJ
               // ================================
@@ -507,10 +508,8 @@ function buildCalendar(events) {
                 colorClass = "cat-vp";
               else if (startsWithInsensitive(title, "ludo:"))
                 colorClass = "cat-ludo";
-              else if (startsWithInsensitive(title, "E: Eltville"))
-                colorClass = "cat-elt";
 
-              // Apliki class al TD
+              // Apliki klason al TD
               if (colorClass) td.classList.add(colorClass);
 
               // 1. Titolo

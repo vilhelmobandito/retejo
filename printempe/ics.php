@@ -4,7 +4,8 @@
 // ================================
 
 // Publika URL de la kalendaro (nur legado)
-$ICS_URL = "https://calendar.google.com/calendar/ical/printempe2026%40gmail.com/public/basic.ics";
+$config = json_decode(file_get_contents(__DIR__ . '/config.json'), true);
+$ICS_URL = $config['ics_url'];
 
 // Ĝustaj kaplinioj
 header("Content-Type: text/calendar; charset=utf-8");
