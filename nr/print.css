@@ -141,7 +141,7 @@ tbody tr:not(:last-child) td {
 }
 
 /* =========================
- * Koloroj                   *
+ * KOLOROJ
  * ========================= */
 
 .cat-e {
@@ -180,6 +180,7 @@ tbody tr:not(:last-child) td {
 .cat-matena {
   background-color: #ffd685;
 }
+
 .cat-s {
   background-color: #8e24aa;
   color: white;
@@ -196,52 +197,17 @@ tbody tr:not(:last-child) td {
 }
 
 /* =========================
-   MALHELA REĜIMO
-   ========================= */
-
-body.dark {
-  /*   background: #001c23; */
-  background: #0f172a;
-  color: #e5e7eb;
-}
-
-body.dark table {
-  background: #334155;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
-}
-
-body.dark th {
-  background: #283343;
-}
-
-body.dark .hora {
-  background: #283343;
-  color: #94a3b8;
-}
-
-/* Supra breto malhela (butono toggle + abonligilo) */
-body.dark .top-bar a,
-body.dark .top-bar button {
-  background-color: #2a2a2a;
-  color: #e0e0e0;
-  border-color: #555;
-}
-
-body.dark .top-bar a:hover,
-body.dark .top-bar button:hover {
-  background-color: #3a3a3a;
-}
+ * STILOJ DE TABELĈELOJ
+ * ========================= */
 
 tbody {
   border: 1px solid #333;
 }
 
-body.dark tbody {
-  outline: 1px solid #555;
-}
 .solo-evento {
   /*   border-right: none; */
 }
+
 .malplena-dekstra {
   border: none;
 }
@@ -254,67 +220,9 @@ body.dark tbody {
 }
 
 /* =========================
- * KOLOROJ Malhela reĝimo
- *  ========================= */
-
-body.dark .cat-e {
-  background-color: #a37c1a;
-  color: #d0d0d0;
-}
-
-body.dark .cat-mangho {
-  background-color: #5a505a;
-  color: #ffffff;
-}
-
-body.dark .cat-ml {
-  background-color: #a0514a;
-  color: #d0d0d0;
-}
-
-body.dark .cat-p {
-  background-color: #7a0000;
-  color: #d0d0d0;
-}
-
-body.dark .cat-k {
-  background-color: #1f6d48;
-  color: #d0d0d0;
-}
-
-body.dark .cat-d {
-  background-color: #993010;
-  color: #d0d0d0;
-}
-
-body.dark .cat-m {
-  background-color: #02608f;
-  color: #d0d0d0;
-}
-
-body.dark .cat-matena {
-  background-color: #a37d45;
-  color: #d0d0d0;
-}
-
-body.dark .cat-s {
-  background-color: #5b176f;
-  color: #d0d0d0;
-}
-
-body.dark .cat-vp {
-  background-color: #2a3675;
-  color: #d0d0d0;
-}
-
-body.dark .cat-ludo {
-  background-color: #5b176f;
-  color: #d0d0d0;
-}
-
-/* =========================
  *   REGULOJ POR PRESADO (A4, 1 tago je folio)
  *   ========================= */
+
 @media print {
   /* Devigi A4 landscape */
   @page {
@@ -325,7 +233,6 @@ body.dark .cat-ludo {
   /* Kaŝi kontrolojn kaj elementojn ne necesajn dum presado */
   .top-bar,
   #icsFile,
-  #toggleTheme,
   #subscribeICS,
   h1 {
     display: none !important;

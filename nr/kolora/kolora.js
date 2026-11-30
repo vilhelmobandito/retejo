@@ -610,28 +610,6 @@ function buildCalendar(events) {
 }
 
 // ================================
-// --- TOGGLE HELA / MALHELA TEMO
-// ================================
-const toggleBtn = document.getElementById("toggleTheme");
-
-toggleBtn?.addEventListener("click", () => {
-  document.body.classList.toggle("dark");
-  const isDark = document.body.classList.contains("dark");
-  toggleBtn.textContent = isDark ? "Hela reĝimo" : "Malhela reĝimo";
-  localStorage.setItem("theme", isDark ? "dark" : "light");
-});
-// ================================
-// Restarigi konservitan temon
-// ================================
-document.addEventListener("DOMContentLoaded", () => {
-  const saved = localStorage.getItem("theme");
-  if (saved === "dark") {
-    document.body.classList.add("dark");
-    if (toggleBtn) toggleBtn.textContent = "Hela reĝimo";
-  }
-});
-
-// ================================
 // --- KOPII ICS-LIGILON AL TONDUJO
 // ================================
 function copyICSLink() {
