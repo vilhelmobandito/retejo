@@ -1,0 +1,681 @@
+// ================================
+// --- HORZONO DE LA EVENTO
+// ================================
+const EVENT_TIMEZONE = "Europe/Berlin";
+
+// ================================
+// --- ĈEFA AGORDO
+// ================================
+const ICS_PUBLIC_URL =
+  "https://calendar.google.com/calendar/ical/printempe2026%40gmail.com/public/basic.ics";
+
+// ================================
+// --- ŜARĜI ICS KUN CACHE-BUSTING
+// ================================
+function loadDefaultICS() {
+  // Ŝanĝita al loka PHP-proxy
+  const icsURL = "ics.php?v=" + Date.now(); // eviti kaŝmemoradon
+
+  fetch(icsURL)
+    .then((response) => {
+      if (!response.ok) {
+        throw new Error("Dosiero evento.ics ne trovita ĉe PHP-proxy");
+      }
+      return response.text();
+    })
+    .then((text) => {
+      parseICS(text);
+    })
+    .catch((error) => {
+      console.error("Eraro ŝarĝante la eventojn:", error);
+      const container = document.getElementById("calendar");
+      if (container) {
+        container.innerHTML =
+          '<p style="color: red; padding: 20px;">Eraro: la eventoj ne povis esti ŝarĝitaj</p>';
+      }
+    });
+}
+// ================================
+// Komenca voko kaj refreŝigo ĉiujn 5 minutojn
+// ================================
+document.addEventListener("DOMContentLoaded", () => {
+  loadDefaultICS();
+  updateSubscribeLink(); // ĝisdatigi abonligilon
+  setInterval(loadDefaultICS, 300000); // refreŝigi kalendaron ĉiu 5 min
+  setInterval(updateSubscribeLink, 300000); // refreŝigi ligilon ĉiu 5 min
+});
+
+// ================================
+// --- ĜISDATIGI ABONLIGILON “ELŜUTI KALENDARON”
+// ================================
+function updateSubscribeLink() {
+  const subscribeBtn = document.getElementById("subscribeICS");
+  if (subscribeBtn) {
+    //  Ligo ankoraŭ publika
+    subscribeBtn.href = ICS_PUBLIC_URL;
+  }
+}
+
+// ================================
+// --- PARSADO DE ICS
+// ================================
+function parseICS(text) {
+  try {
+    const rawLines = text.split(/\r?\n/);
+    const lines = [];
+    rawLines.forEach((line) => {
+      if ((line.startsWith(" ") || line.startsWith("\t")) && lines.length) {
+        lines[lines.length - 1] += line.slice(1);
+      } else {
+        lines.push(line);
+      }
+    });
+
+    const events = [];
+    let current = null;
+
+    for (let line of lines) {
+      if (line === "BEGIN:VEVENT") {
+        current = {};
+      } else if (line === "END:VEVENT") {
+        if (current) events.push(current);
+        current = null;
+      } else if (current) {
+        if (line.startsWith("SUMMARY")) current.summary = cleanValue(line);
+        if (line.startsWith("DTSTART")) current.start = cleanValue(line);
+        if (line.startsWith("DTEND")) current.end = cleanValue(line);
+        if (line.startsWith("LOCATION")) current.location = cleanValue(line);
+
+        if (line.startsWith("DESCRIPTION")) {
+          let description = cleanValue(line);
+          const quoteIndex = description.indexOf('":');
+          if (quoteIndex !== -1) {
+            description = description.substring(0, quoteIndex);
+          }
+          if (description.includes("%")) {
+            try {
+              description = decodeURIComponent(description);
+            } catch (e) {
+              console.warn("Ne povis decodigi URL:", e);
+            }
+          }
+          if (description.startsWith("text/html,")) {
+            description = description.substring("text/html,".length);
+          }
+
+          // === NOVA LOGIKO: Detekti ĉu jam estas HTML ===
+          let sekuraHTML = "";
+
+          // Se la teksto enhavas HTML-etikedojn, uzu ĝin rekte
+          if (description.includes("<") && description.includes(">")) {
+            // Jam estas HTML - nur purigu ĝin
+            sekuraHTML = DOMPurify.sanitize(description, {
+              ALLOWED_TAGS: [
+                "p",
+                "br",
+                "strong",
+                "b",
+                "em",
+                "i",
+                "u",
+                "code",
+                "pre",
+                "ul",
+                "ol",
+                "li",
+                "a",
+                "span",
+                "div",
+              ],
+              ALLOWED_ATTR: ["href", "target", "rel"],
+            });
+          } else {
+            // Estas markdown aŭ normala teksto - konvertu
+            let formatitaTeksto = description.replace(/\n/g, "\n\n");
+            let krudaHTML = "";
+            try {
+              krudaHTML = marked.parse(formatitaTeksto);
+            } catch (e) {
+              console.warn("Eraro dum markdown-konverto:", e);
+              krudaHTML = description.replace(/\n/g, "<br>");
+            }
+            sekuraHTML = DOMPurify.sanitize(krudaHTML, {
+              ALLOWED_TAGS: [
+                "p",
+                "br",
+                "strong",
+                "b",
+                "em",
+                "i",
+                "u",
+                "code",
+                "pre",
+                "ul",
+                "ol",
+                "li",
+                "a",
+                "span",
+                "div",
+              ],
+              ALLOWED_ATTR: ["href", "target", "rel"],
+            });
+          }
+
+          current.description = sekuraHTML;
+        }
+      }
+    }
+
+    buildCalendar(events);
+  } catch (e) {
+    console.error("Eraro en parseICS:", e);
+    const container = document.getElementById("calendar");
+    if (container)
+      container.innerHTML =
+        '<p style="color:red; padding:20px;">Eraro dum prilaborado de la .ics: kontrolu la konzolon.</p>';
+  }
+}
+
+// ================================
+// --- PURIGADO DE VALOROJ DE ICS
+// ================================
+function cleanValue(line) {
+  const index = line.indexOf(":");
+  if (index === -1) return "";
+  let value = line.substring(index + 1);
+
+  const replacements = [
+    [/\\\\/g, "\\"],
+    [/\\,/g, ","],
+    [/\\;/g, ";"],
+    [/\\:/g, ":"],
+    [/\\n/g, "\n"],
+    [/\\r/g, "\r"],
+    [/\\t/g, "\t"],
+  ];
+  replacements.forEach(([pattern, replacement]) => {
+    value = value.replace(pattern, replacement);
+  });
+  return value;
+}
+
+// ================================
+// --- PARSADO DE DATUMOJ ICS
+// ================================
+function parseDate(ics) {
+  if (!ics) return null;
+
+  // forigi TZID se ĝi ekzistas
+  ics = ics.replace(/^.*:/, "");
+
+  //  konverti al ISO-formato
+  const iso = ics
+    .replace(
+      /^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z?$/,
+      "$1-$2-$3T$4:$5:$6Z",
+    )
+    .replace(/^(\d{4})(\d{2})(\d{2})$/, "$1-$2-$3");
+
+  const d = new Date(iso);
+  return isNaN(d) ? null : d;
+}
+
+// ================================
+// --- DECIMALAN HORON
+// en la horzono de la evento
+// ================================
+function getHourDecimal(date) {
+  if (!date) return 0;
+  const options = {
+    hour12: false,
+    hour: "numeric",
+    minute: "numeric",
+    timeZone: EVENT_TIMEZONE,
+  };
+  const [h, m] = date
+    .toLocaleTimeString("en-US", options)
+    .split(":")
+    .map(Number);
+  return h + m / 60;
+}
+
+// ================================
+// --- FORMATO DE HORO
+// ================================
+function formatTime(date) {
+  if (!date || !(date instanceof Date) || isNaN(date)) return "";
+  try {
+    return date.toLocaleTimeString("eo", {
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+      timeZone: EVENT_TIMEZONE,
+    });
+  } catch (e) {
+    return `${String(date.getHours()).padStart(2, "0")}:${String(
+      date.getMinutes(),
+    ).padStart(2, "0")}`;
+  }
+}
+
+// ================================
+// --- FORMATO DE DATO EN ESPERANTO
+// ================================
+const weekdaysEO = [
+  "dimanĉo",
+  "lundo",
+  "mardo",
+  "merkredo",
+  "ĵaŭdo",
+  "vendredo",
+  "sabato",
+];
+
+function formatDateEO(date) {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: EVENT_TIMEZONE,
+    weekday: "short",
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+  }).formatToParts(date);
+
+  const weekday =
+    weekdaysEO[
+      new Date(
+        date.toLocaleString("en-US", { timeZone: EVENT_TIMEZONE }),
+      ).getDay()
+    ];
+
+  const day = parts.find((p) => p.type === "day").value;
+  const month = parts.find((p) => p.type === "month").value;
+  const year = parts.find((p) => p.type === "year").value;
+
+  return `${weekday} ${day}.${month}.${year}`;
+}
+
+// ================================
+// --- KONSTRUI KALENDARON (Dinamika horaro)
+// ================================
+function buildCalendar(events) {
+  try {
+    const container = document.getElementById("calendar");
+    if (!container) return;
+    container.innerHTML = "";
+
+    // 1. Grupigi eventojn laŭ tago
+    const days = {};
+    events.forEach((ev) => {
+      if (!ev || !ev.start) return;
+      const s = parseDate(ev.start);
+      if (!s || isNaN(s)) return;
+      const key = s.toLocaleDateString("en-CA", {
+        timeZone: EVENT_TIMEZONE,
+      });
+      if (!days[key]) days[key] = [];
+      days[key].push(ev);
+    });
+
+    if (Object.keys(days).length === 0) {
+      container.innerHTML =
+        '<p style="padding:20px;">Neniuj eventoj en la dosiero.</p>';
+      return;
+    }
+
+    // 2. Por ĉiu tago
+    Object.keys(days)
+      .sort()
+      .forEach((key) => {
+        const date = new Date(key);
+        const title = formatDateEO(date);
+
+        const dayEvents = days[key] || [];
+
+        // Kalkuli komencan kaj finan horon laŭ eventoj
+        let minHour = 24;
+        let maxHour = 0;
+
+        dayEvents.forEach((ev) => {
+          const s = parseDate(ev.start);
+          let e = parseDate(ev.end);
+          if (!e || isNaN(e)) e = new Date(s.getTime() + 60 * 60 * 1000);
+          const sh = getHourDecimal(s);
+          const eh = getHourDecimal(e);
+          if (sh < minHour) minHour = sh;
+          if (eh > maxHour) maxHour = eh;
+        });
+
+        if (minHour === 24) minHour = 9; // fallback
+        if (maxHour === 0) maxHour = 23; // fallback
+
+        if (minHour === 24) minHour = 9; // fallback
+        if (maxHour === 0) maxHour = 23; // fallback
+
+        const H_START = Math.floor(minHour);
+        const H_END = Math.ceil(maxHour);
+        const HOURS_COUNT = H_END - H_START + 1;
+
+        // 3. Prepari eventojn kun startIdx kaj duration
+        const enriched = dayEvents
+          .map((ev) => {
+            const s = parseDate(ev.start);
+            let e = parseDate(ev.end);
+            if (!e || isNaN(e)) e = new Date(s.getTime() + 60 * 60 * 1000);
+            const startHour = parseInt(
+              s.toLocaleString("en-US", {
+                hour12: false,
+                hour: "numeric",
+                timeZone: EVENT_TIMEZONE,
+              }),
+            );
+            const startIdx = startHour - H_START; // startIdx relativo al H_START dinamiko
+            const duration = Math.max(
+              1,
+              Math.ceil((e.getTime() - s.getTime()) / (1000 * 60 * 60)),
+            );
+            return { ev, s, e, startIdx, duration, startHour };
+          })
+          .filter(
+            (x) => x.startIdx < HOURS_COUNT && x.startIdx + x.duration > 0,
+          )
+          .sort((a, b) => {
+            if (a.startIdx !== b.startIdx) return a.startIdx - b.startIdx;
+            return b.duration - a.duration;
+          });
+
+        // 4. Konstrui la logikajn lanes
+        const lanes = [];
+        enriched.forEach((item) => {
+          const start = Math.max(0, item.startIdx);
+          const endExclusive = Math.min(
+            HOURS_COUNT,
+            item.startIdx + item.duration,
+          );
+          let placed = false;
+
+          for (let li = 0; li < lanes.length; li++) {
+            let lane = lanes[li];
+            let free = true;
+            for (let k = start; k < endExclusive; k++) {
+              if (lane[k] !== null) {
+                free = false;
+                break;
+              }
+            }
+            if (free) {
+              lane[start] = { type: "event", item };
+              for (let k = start + 1; k < endExclusive; k++)
+                lane[k] = { type: "cont" };
+              placed = true;
+              break;
+            }
+          }
+
+          if (!placed) {
+            const newLane = new Array(HOURS_COUNT).fill(null);
+            newLane[start] = { type: "event", item };
+            for (let k = start + 1; k < endExclusive; k++)
+              newLane[k] = { type: "cont" };
+            lanes.push(newLane);
+          }
+        });
+
+        // 5. Tabel-larĝo laŭ necesaj lanes
+        let maxLaneCols = lanes.length;
+        if (maxLaneCols < 1) maxLaneCols = 1;
+
+        const blockedUntil = new Array(maxLaneCols).fill(0);
+
+        const table = document.createElement("table");
+        table.className = "day-table";
+        const headerColspan = 1 + maxLaneCols;
+        table.innerHTML = `<thead><tr><th colspan="${headerColspan}">${title}</th></tr></thead>`;
+        const tbody = document.createElement("tbody");
+
+        for (let hourIdx = 0; hourIdx < HOURS_COUNT; hourIdx++) {
+          const currentHour = H_START + hourIdx;
+          const tr = document.createElement("tr");
+
+          // Unua kolono: dinamika horo laŭ evento komencanta
+          const hourTd = document.createElement("td");
+          hourTd.className = "hora";
+          const startingEvent = enriched.find((x) => x.startIdx === hourIdx);
+          hourTd.textContent = startingEvent
+            ? formatTime(startingEvent.s)
+            : `${String(currentHour).padStart(2, "0")}:00`;
+          tr.appendChild(hourTd);
+
+          // Se estas sekvo ekde supre (antaŭ pritrakti eventojn en tiu ĉi horizontala vico)
+          const priorBlocked = blockedUntil.map((v) => v > hourIdx);
+
+          // --- Se ne estas lanes, malplena ĉelo
+          if (lanes.length === 0) {
+            const td = document.createElement("td");
+            tr.appendChild(td);
+            tbody.appendChild(tr);
+            continue;
+          }
+
+          // --- Normala lane mode ---
+          for (let li = 0; li < maxLaneCols; li++) {
+            if (blockedUntil[li] > hourIdx) continue;
+
+            const cell = lanes[li] ? lanes[li][hourIdx] : null;
+
+            if (!cell) {
+              const td = document.createElement("td");
+              tr.appendChild(td);
+            } else if (cell.type === "event") {
+              const { item } = cell;
+              const td = document.createElement("td");
+              const spanRows = Math.min(item.duration, HOURS_COUNT - hourIdx);
+              td.rowSpan = spanRows;
+
+              const eventoDiv = document.createElement("div");
+              eventoDiv.className = "evento";
+
+              // ================================
+              // --- ASIGNI KOLOROJN LAŬ PREFIKSOJ
+              // ================================
+              const title = (item.ev.summary || "").trim();
+
+              function startsWithInsensitive(text, prefix) {
+                return text.toLowerCase().startsWith(prefix.toLowerCase());
+              }
+
+              let colorClass = "";
+
+              if (startsWithInsensitive(title, "E: Eltville"))
+                colorClass = "cat-elt";
+              else if (startsWithInsensitive(title, "E:")) colorClass = "cat-e";
+              else if (startsWithInsensitive(title, "Matenman"))
+                colorClass = "cat-mangho";
+              else if (startsWithInsensitive(title, "Tagman"))
+                colorClass = "cat-mangho";
+              else if (startsWithInsensitive(title, "Vesperman"))
+                colorClass = "cat-mangho";
+              else if (startsWithInsensitive(title, "ML"))
+                colorClass = "cat-ml";
+              else if (startsWithInsensitive(title, "P:")) colorClass = "cat-p";
+              else if (startsWithInsensitive(title, "K:")) colorClass = "cat-k";
+              else if (startsWithInsensitive(title, "D:")) colorClass = "cat-d";
+              else if (startsWithInsensitive(title, "M:")) colorClass = "cat-m";
+              else if (startsWithInsensitive(title, "S:")) colorClass = "cat-s";
+              else if (startsWithInsensitive(title, "Matena"))
+                colorClass = "cat-matena";
+              else if (startsWithInsensitive(title, "VP:"))
+                colorClass = "cat-vp";
+              else if (startsWithInsensitive(title, "ludo:"))
+                colorClass = "cat-ludo";
+              else if (startsWithInsensitive(title, "E: Eltville"))
+                colorClass = "cat-elt";
+
+              // Apliki class al TD
+              if (colorClass) td.classList.add(colorClass);
+
+              // 1. Titolo
+              const strong = document.createElement("strong");
+              strong.textContent = item.ev.summary || "(Sen titolo)";
+              eventoDiv.appendChild(strong);
+              eventoDiv.appendChild(document.createElement("br"));
+
+              // 2. Horaro
+              const horario = document.createElement("span");
+              horario.textContent = `${formatTime(item.s)} - ${formatTime(item.e)}`;
+              eventoDiv.appendChild(horario);
+              eventoDiv.appendChild(document.createElement("br"));
+
+              // 3. Loko (em)
+              if (item.ev.location) {
+                const em = document.createElement("em");
+                em.textContent = item.ev.location;
+                eventoDiv.appendChild(em);
+                eventoDiv.appendChild(document.createElement("br"));
+              }
+
+              // 4. Priskribo (per innerHTML SED post purigado!)
+              if (item.ev.description) {
+                const descDiv = document.createElement("div");
+                descDiv.className = "desc";
+                // Uzu innerHTML ĉar la enhavo jam estas purigita de DOMPurify
+                descDiv.innerHTML = item.ev.description;
+                eventoDiv.appendChild(descDiv);
+              }
+
+              td.appendChild(eventoDiv);
+              tr.appendChild(td);
+
+              blockedUntil[li] = hourIdx + spanRows;
+            }
+          }
+
+          // ===================================
+          // --- MARKU VICIOJN KUN NUR UNU evento
+          // ==================================
+          // ĉiuj realaj ĉeloj krom la horo
+          const dataTds = Array.from(tr.children).filter(
+            (td) => !td.classList.contains("hora"),
+          );
+
+          // ĉeloj, kiuj enhavas realan eventon (ne sinsekvajn)
+          const eventTds = dataTds.filter((td) => td.querySelector(".evento"));
+
+          // nur marki se EKZAKTE UNU ĉelo/evento kaj
+          // NE estas sinsekvo devenanta de supraj horizontalaj vicoj.
+          const thereWasContinuationFromAbove = priorBlocked.some(Boolean);
+
+          if (eventTds.length === 1 && !thereWasContinuationFromAbove) {
+            const eventTd = eventTds[0];
+            eventTd.classList.add("solo-evento");
+
+            // marki dekstren (nur la malplenajn realajn ĉelojn, ne la kolono pri horoj)
+            let markRight = false;
+            dataTds.forEach((td) => {
+              if (td === eventTd) {
+                markRight = true;
+                return;
+              }
+              if (markRight && !td.querySelector(".evento")) {
+                td.classList.add("malplena-dekstra");
+              }
+            });
+          }
+
+          tbody.appendChild(tr);
+        }
+
+        table.appendChild(tbody);
+
+        // ================================
+        // --- MARKI MALPLENAJN ĈELOJN
+        // ================================
+        const allRows = table.querySelectorAll("tr");
+        allRows.forEach((tr) => {
+          // Neglekti horan kolonon:
+          const tds = Array.from(tr.children).filter(
+            (td) => !td.classList.contains("hora"),
+          );
+          tds.forEach((td) => {
+            // Nur se la ĉelo ne enhavas div.event kaj ne havas vicintervalon kiu igas ĝin parto de alia evento
+            if (!td.querySelector(".evento") && td.innerHTML.trim() === "") {
+              td.classList.add("malplena");
+            }
+          });
+        });
+
+        container.appendChild(table);
+      });
+  } catch (err) {
+    console.error("Eraro en buildCalendar:", err);
+  }
+}
+
+// ================================
+// --- TOGGLE HELA / MALHELA TEMO
+// ================================
+const toggleBtn = document.getElementById("toggleTheme");
+
+toggleBtn?.addEventListener("click", () => {
+  document.body.classList.toggle("dark");
+  const isDark = document.body.classList.contains("dark");
+  toggleBtn.textContent = isDark ? "Hela reĝimo" : "Malhela reĝimo";
+  localStorage.setItem("theme", isDark ? "dark" : "light");
+});
+// ================================
+// Restarigi konservitan temon
+// ================================
+document.addEventListener("DOMContentLoaded", () => {
+  const saved = localStorage.getItem("theme");
+  if (saved === "dark") {
+    document.body.classList.add("dark");
+    if (toggleBtn) toggleBtn.textContent = "Hela reĝimo";
+  }
+});
+
+// ================================
+// --- KOPII ICS-LIGILON AL TONDUJO
+// ================================
+function copyICSLink() {
+  const icsURL = ICS_PUBLIC_URL;
+
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard
+      .writeText(icsURL)
+      .then(() => {
+        showCopyFeedback("Ligilo kopiita!");
+      })
+      .catch((err) => {
+        console.error("Eraro kopiante:", err);
+      });
+  } else {
+    // Fallback por malnovaj retumiloj
+    const tempInput = document.createElement("textarea");
+    tempInput.value = icsURL;
+    document.body.appendChild(tempInput);
+    tempInput.select();
+    document.execCommand("copy");
+    document.body.removeChild(tempInput);
+    showCopyFeedback("Ligilo kopiita!");
+  }
+}
+
+// ================================
+// --- VIDEBLA FEEDBACK
+// ================================
+function showCopyFeedback(message) {
+  const btn = document.getElementById("copyICS");
+  if (!btn) return;
+
+  const originalText = btn.textContent;
+  btn.textContent = message;
+
+  setTimeout(() => {
+    btn.textContent = originalText;
+  }, 2000);
+}
+
+// Aktivigi eventon
+document.addEventListener("DOMContentLoaded", () => {
+  const copyBtn = document.getElementById("copyICS");
+  copyBtn?.addEventListener("click", copyICSLink);
+});
