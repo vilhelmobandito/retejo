@@ -532,12 +532,29 @@ function buildCalendar(events) {
                 eventoDiv.appendChild(document.createElement("br"));
               }
 
-              // 4. Priskribo (per innerHTML SED post purigado!)
+              // 4. Priskribo
               if (item.ev.description) {
+                // Apartigi la bazajn informojn de la priskribo
+                const infoDiv = document.createElement("div");
+                infoDiv.className = "evento-info";
+
+                while (eventoDiv.firstChild) {
+                  infoDiv.appendChild(eventoDiv.firstChild);
+                }
+
+                eventoDiv.appendChild(infoDiv);
+
+                // Krei mezurilon por la baza enhavo dum presado
+                const mezurilo = eventoDiv.cloneNode(true);
+                mezurilo.classList.add("evento-mezurilo");
+                mezurilo.setAttribute("aria-hidden", "true");
+                td.appendChild(mezurilo);
+
+                // Aldoni la jam purigitan priskribon
                 const descDiv = document.createElement("div");
                 descDiv.className = "desc";
-                // Uzu innerHTML ĉar la enhavo jam estas purigita de DOMPurify
                 descDiv.innerHTML = item.ev.description;
+
                 eventoDiv.appendChild(descDiv);
               }
 

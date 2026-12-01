@@ -204,6 +204,11 @@ tbody {
   border: none;
 }
 
+/* Kaŝi la presmezurilon sur la ekrano */
+.evento-mezurilo {
+  display: none;
+}
+
 /* =========================
  * REGULOJ POR PRESADO
  * A3 horizontala, 1 tago je folio
@@ -287,17 +292,64 @@ tbody {
     font-size: 11px !important;
   }
 
-  /* Montri kaj limigi la priskribojn */
+  /* Adapti la enhavon al la disponebla ĉelspaco */
+
+  td:has(> .evento > .desc) {
+    position: relative;
+  }
+
+  /* Konservi la minimuman spacon por la bazaj informoj */
+
+  .evento-mezurilo {
+    display: block !important;
+    visibility: hidden !important;
+    height: auto !important;
+  }
+
+  /* Plenigi la ĉelon sen ŝanĝi ĝiajn dimensiojn */
+
+  .evento:has(> .desc) {
+    position: absolute;
+    inset: 2px;
+    height: auto !important;
+    box-sizing: border-box;
+    display: flex !important;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* Ĉiam konservi la titolon, horaron kaj lokon */
+
+  .evento-info {
+    flex: 0 0 auto;
+  }
+
+  /* Uzi la restantan spacon por la priskribo */
 
   .evento .desc {
-    display: -webkit-box !important;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
+    display: block !important;
+    flex: 1 1 0;
+    min-height: 0;
     overflow: hidden;
-    text-overflow: ellipsis;
     margin-top: 3px;
     font-size: 11px;
     line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  /* Eviti tro grandajn spacojn inter alineoj */
+
+  .evento .desc p {
+    margin: 0 0 3px;
+  }
+
+  .evento .desc a {
+    color: inherit;
+    overflow-wrap: anywhere;
+  }
+
+  .evento .desc pre {
+    white-space: pre-wrap;
     overflow-wrap: anywhere;
   }
 
