@@ -412,8 +412,8 @@ tbody {
     background: #ffffff !important;
     color: #000000 !important;
     font-size: 13px !important;
-    /* margin: 0 !important;
-    padding: 0 !important; */
+    margin: 0 !important;
+    padding: 0 !important;
   }
 
   /* Tabeloj - baza stilo */
@@ -476,21 +476,23 @@ tbody {
    oni simple lasas la retumilon distribui
    la spacon aŭtomate */
   table.day-table {
-    height: 180mm !important; /* Alteco totala disponebla (210mm - 2*10mm de margen) */
+    height: 180mm !important;
     max-height: 180mm !important;
-    display: table !important; /* Oni certigu ke ĝi estu normala tabelo */
+    display: table !important;
     page-break-after: always;
     page-break-before: auto;
+    margin-bottom: 0 !important;
+    box-shadow: none !important;
   }
 
   /* La vicoj aŭtomate streĉiĝos por plenigi la alton */
   table.day-table tbody {
-    height: 100% !important;
+    height: auto !important;
     display: table-row-group !important;
   }
 
-  table.day-table tr {
-    height: auto !important; /* Ni lasas la retumilon kalkuli */
+  table.day-table tbody tr {
+    height: auto !important;
   }
 
   /* Tio ĉi estas kio igas la vicojn okupi la disponeblan spacon */
@@ -518,7 +520,8 @@ tbody {
   }
 
   /* ALDONITA - Certigi ke la unua vico de thead ĉiam estu videbla */
-  thead tr {
+  table.day-table thead tr {
+    height: 1px !important;
     page-break-inside: avoid !important;
     break-inside: avoid !important;
     page-break-after: avoid !important;
@@ -530,6 +533,7 @@ tbody {
     /* page-break-after: always; */ /* Ĝi jam estas supre */
     /* break-after: page; */
     width: 100% !important;
+    border-spacing: 5px 1px !important;
   }
 
   .malplena,
@@ -540,5 +544,12 @@ tbody {
   .malplena-dekstra,
   .malplena {
     border: none !important;
+  }
+
+  /* Forigi la internan kadron de la tabelo */
+  table.day-table thead,
+  table.day-table tbody {
+    border: none !important;
+    outline: none !important;
   }
 }
