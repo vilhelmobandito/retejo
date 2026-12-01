@@ -389,6 +389,55 @@ tbody {
 }
 
 /* =========================
+ * FALDADO DE TAGOJ
+ * ========================= */
+
+.day-toggle {
+  all: unset;
+  display: block;
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0 24px;
+  text-align: center;
+  cursor: pointer;
+}
+
+/* Indikilo de la falda stato */
+.day-toggle::before {
+  content: "▾";
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.faldita .day-toggle::before {
+  content: "▸";
+}
+
+.day-toggle:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Falditaj tagoj nur sur la ekrano */
+@media screen {
+  table.day-table.faldita tbody {
+    display: none;
+  }
+
+  table.day-table.faldita {
+    margin-bottom: 8px;
+  }
+
+  .day-toggle:hover {
+    opacity: 0.8;
+  }
+}
+
+/* =========================
  *   REGULOJ POR PRESADO (A4, 1 tago je folio)
  *   ========================= */
 @media print {
@@ -551,5 +600,14 @@ tbody {
   table.day-table tbody {
     border: none !important;
     outline: none !important;
+  }
+
+  /* Presi ĉiujn tagojn sen faldindikiloj */
+  .day-toggle::before {
+    display: none !important;
+  }
+
+  .day-toggle {
+    padding: 0 !important;
   }
 }

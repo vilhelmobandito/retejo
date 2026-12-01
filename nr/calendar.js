@@ -299,6 +299,76 @@ function formatDateEO(date) {
 }
 
 // ================================
+// --- FALDADO DE PASINTAJ TAGOJ
+// ================================
+
+const dayFoldStates = new Map();
+
+function getTodayKey() {
+  const params = new URLSearchParams(window.location.search);
+  const testDate = params.get("testdate");
+
+  // Testdato nur en la loka evolumedio
+  if (
+    window.location.hostname === "localhost" &&
+    testDate &&
+    /^\d{4}-\d{2}-\d{2}$/.test(testDate)
+  ) {
+    return testDate;
+  }
+
+  // Aktuala dato en la horzono de la evento
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: EVENT_TIMEZONE,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(new Date());
+
+  const year = parts.find((p) => p.type === "year").value;
+  const month = parts.find((p) => p.type === "month").value;
+  const day = parts.find((p) => p.type === "day").value;
+
+  return `${year}-${month}-${day}`;
+}
+
+function setupDayFolding(table, key) {
+  // Aktivigi nur en la ĉefa kalendaro
+  if (!document.body.classList.contains("faldebla-kalendaro")) {
+    return;
+  }
+
+  const today = getTodayKey();
+  const header = table.querySelector("thead th");
+
+  if (!header) return;
+
+  // Konservi la staton elektitan de la uzanto
+  let folded = dayFoldStates.has(key) ? dayFoldStates.get(key) : key < today;
+
+  // Krei butonon por faldi kaj malfaldi la tagon
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "day-toggle";
+  button.textContent = header.textContent;
+
+  header.replaceChildren(button);
+
+  function updateFoldState() {
+    table.classList.toggle("faldita", folded);
+    button.setAttribute("aria-expanded", String(!folded));
+  }
+
+  button.addEventListener("click", () => {
+    folded = !folded;
+    dayFoldStates.set(key, folded);
+    updateFoldState();
+  });
+
+  updateFoldState();
+}
+
+// ================================
 // --- KONSTRUI KALENDARON (Dinamika horaro)
 // ================================
 function buildCalendar(events) {
@@ -607,6 +677,7 @@ function buildCalendar(events) {
           });
         });
 
+        setupDayFolding(table, key);
         container.appendChild(table);
       });
   } catch (err) {
