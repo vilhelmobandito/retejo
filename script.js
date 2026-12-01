@@ -3,8 +3,16 @@ const projectsData = [
   {
     id: 1,
     title: "Programo",
-    subdomain: "printempe.retejo.org",
-    url: "https://printempe.retejo.org/",
+    links: [
+      {
+        subdomain: "nr.retejo.org",
+        url: "https://nr.retejo.org/",
+      },
+      {
+        subdomain: "printempe.retejo.org",
+        url: "https://printempe.retejo.org/",
+      },
+    ],
     description:
       "<strong>Sistemo por moderna administrado de programoj ĉe eventoj</strong><br><br>" +
       "Tiu ĉi projekto proponas novan fundamentan aliron al kiel oni kreas, distribuas kaj ĝisdatigas eventajn programojn. Anstataŭ la tradicia metodo (fiksi statikan tabelon en retejon, aŭ dissendi PDF-dosieron al partoprenantoj), la sistemo metas la kalendaron en la centron de la tuta procezo.<br><br>" +
@@ -19,8 +27,12 @@ const projectsData = [
   {
     id: 2,
     title: "Konvertilo",
-    subdomain: "konvertilo.retejo.org",
-    url: "https://konvertilo.retejo.org/",
+    links: [
+      {
+        subdomain: "konvertilo.retejo.org",
+        url: "https://konvertilo.retejo.org/",
+      },
+    ],
     description:
       "<strong>X-sistemo al Esperanto Konvertilo</strong><br><br>" +
       "Jen alia ilo por konverti X-sisteman tekston (cx, gx, hx, jx, sx, ux) al plena Esperanto kun ĉapeligitaj literoj.<br><br>" +
@@ -49,9 +61,15 @@ function renderProjects() {
     ${imageHtml}
     <div class="project-content">
     <h2 class="project-title">${escapeHtml(project.title)}</h2>
-    <a href="${project.url}" class="project-domain" target="_blank" rel="noopener noreferrer">
-    ${escapeHtml(project.subdomain)}
-    </a>
+    ${project.links
+      .map(
+        (link) => `
+      <a href="${link.url}" class="project-domain" target="_blank" rel="noopener noreferrer">
+        ${escapeHtml(link.subdomain)}
+      </a>
+    `,
+      )
+      .join("<br>")}
     <div class="project-description">${project.description}</div>
     </div>
     </article>
