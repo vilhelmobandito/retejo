@@ -498,11 +498,18 @@ function buildCalendar(events) {
               else if (startsWithInsensitive(title, "ML"))
                 colorClass = "cat-ml";
               else if (startsWithInsensitive(title, "P:")) colorClass = "cat-p";
-              else if (startsWithInsensitive(title, "K:")) colorClass = "cat-k";
+              else if (
+                startsWithInsensitive(title, "Libro") ||
+                startsWithInsensitive(title, "K:")
+              )
+                colorClass = "cat-k";
               else if (startsWithInsensitive(title, "D:")) colorClass = "cat-d";
               else if (startsWithInsensitive(title, "M:")) colorClass = "cat-m";
               else if (startsWithInsensitive(title, "S:")) colorClass = "cat-s";
-              else if (startsWithInsensitive(title, "Matena"))
+              else if (
+                startsWithInsensitive(title, "Matena") ||
+                startsWithInsensitive(title, "Forlasi")
+              )
                 colorClass = "cat-matena";
               else if (startsWithInsensitive(title, "VP:"))
                 colorClass = "cat-vp";
