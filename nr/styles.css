@@ -190,6 +190,11 @@ tbody tr:not(:last-child) td {
   color: white;
 }
 
+.cat-mu {
+  background-color: #6074cc;
+  color: white;
+}
+
 .cat-ludo {
   background-color: #8e24aa;
   color: white;
@@ -317,6 +322,11 @@ tbody {
 
 [data-theme="dark"] body .cat-s {
   background-color: #5b176f;
+  color: #d0d0d0;
+}
+
+[data-theme="dark"] body .cat-mu {
+  background-color: #405294;
   color: #d0d0d0;
 }
 
