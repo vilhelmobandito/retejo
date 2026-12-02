@@ -437,6 +437,125 @@ tbody {
   }
 }
 
+/* ================================
+ * MALLONGIGITAJ PRISKRIBOJ
+ * ================================ */
+
+.description-preview {
+  all: unset;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.description-read-more {
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+.description-preview:hover .description-read-more {
+  opacity: 0.7;
+}
+
+.description-preview:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ================================
+ * FENESTRO POR PLENA PRISKRIBO
+ * ================================ */
+
+.event-dialog {
+  box-sizing: border-box;
+  width: calc(100% - 32px);
+  max-width: 700px;
+  max-height: 85vh;
+  padding: 24px;
+  border: none;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #222222;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+}
+
+.event-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.65);
+}
+
+.event-dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.event-dialog-header h2 {
+  margin: 0;
+  font-size: 1.4em;
+}
+
+.event-dialog-close {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 5px;
+}
+
+.event-dialog-info {
+  margin-top: 10px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid currentColor;
+  opacity: 0.75;
+}
+
+.event-dialog-description {
+  margin-top: 18px;
+  line-height: 1.6;
+}
+
+.event-dialog-description a {
+  color: #2563b0;
+}
+
+.event-dialog-description pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ================================
+ * MALHELA REĜIMO
+ * ================================ */
+
+[data-theme="dark"] .event-dialog {
+  background: #242424;
+  color: #eeeeee;
+}
+
+[data-theme="dark"] .event-dialog-description a {
+  color: #90bfff;
+}
+
+/* ================================
+ * PRESADO
+ * ================================ */
+
+@media print {
+  .event-dialog,
+  .event-dialog::backdrop,
+  .description-read-more {
+    display: none !important;
+  }
+}
+
 /* =========================
  *   REGULOJ POR PRESADO (A4, 1 tago je folio)
  *   ========================= */

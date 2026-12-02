@@ -8,6 +8,9 @@ let REFRESH_INTERVAL;
 let EVENT_START;
 let EVENT_END;
 
+// Maksimuma longeco de mallongigitaj priskriboj
+const MAX_DESCRIPTION_LENGTH = 300;
+
 async function loadConfig() {
   const response = await fetch(new URL("config.json", BASE_URL), {
     cache: "no-store",
@@ -466,6 +469,113 @@ function setupDayFolding(table, key) {
 }
 
 // ================================
+// --- MONTRI PLENAN PRISKRIBON
+// ================================
+
+function showEventDescription(item, trigger) {
+  const dialog = document.createElement("dialog");
+  dialog.className = "event-dialog";
+  dialog.setAttribute("aria-labelledby", "event-dialog-title");
+
+  const header = document.createElement("div");
+  header.className = "event-dialog-header";
+
+  const title = document.createElement("h2");
+  title.id = "event-dialog-title";
+  title.textContent = item.ev.summary || "(Sen titolo)";
+
+  const closeButton = document.createElement("button");
+  closeButton.type = "button";
+  closeButton.className = "event-dialog-close";
+  closeButton.textContent = "×";
+  closeButton.setAttribute("aria-label", "Fermi");
+
+  header.append(title, closeButton);
+
+  const info = document.createElement("div");
+  info.className = "event-dialog-info";
+  info.textContent =
+    `${formatTime(item.s)} – ${formatTime(item.e)}` +
+    (item.ev.location ? ` · ${item.ev.location}` : "");
+
+  const description = document.createElement("div");
+  description.className = "event-dialog-description";
+  description.innerHTML = item.ev.description;
+
+  dialog.append(header, info, description);
+
+  closeButton.addEventListener("click", () => {
+    dialog.close();
+  });
+
+  dialog.addEventListener("close", () => {
+    dialog.remove();
+
+    if (trigger.isConnected) {
+      trigger.focus();
+    }
+  });
+
+  document.body.appendChild(dialog);
+  dialog.showModal();
+}
+
+// ================================
+// --- MALLONGIGI PRISKRIBON
+// ================================
+
+function shortenDescription(descDiv, item) {
+  // Nur en la ĉefa kalendaro
+  if (!document.body.classList.contains("faldebla-kalendaro")) {
+    return;
+  }
+
+  // Eltiri legeblan tekston el la HTML
+  const copy = descDiv.cloneNode(true);
+
+  copy.querySelectorAll("br").forEach((br) => {
+    br.replaceWith(" ");
+  });
+
+  copy.querySelectorAll("p, div, li, pre").forEach((el) => {
+    el.append(" ");
+  });
+
+  const text = copy.textContent.replace(/\s+/g, " ").trim();
+
+  if (text.length <= MAX_DESCRIPTION_LENGTH) {
+    return;
+  }
+
+  // Eviti tranĉi vorton en la mezo
+  let shortened = text.slice(0, MAX_DESCRIPTION_LENGTH);
+  const lastSpace = shortened.lastIndexOf(" ");
+
+  if (lastSpace > 0) {
+    shortened = shortened.slice(0, lastSpace);
+  }
+
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "description-preview";
+  button.setAttribute("aria-haspopup", "dialog");
+
+  button.textContent = shortened + "… ";
+
+  const readMore = document.createElement("span");
+  readMore.className = "description-read-more";
+  readMore.textContent = "Legi pli…";
+
+  button.appendChild(readMore);
+
+  button.addEventListener("click", () => {
+    showEventDescription(item, button);
+  });
+
+  descDiv.replaceChildren(button);
+}
+
+// ================================
 // --- KONSTRUI KALENDARON (Dinamika horaro)
 // ================================
 function buildCalendar(events) {
@@ -672,11 +782,14 @@ function buildCalendar(events) {
               else if (startsWithInsensitive(title, "M:")) colorClass = "cat-m";
               else if (startsWithInsensitive(title, "S:")) colorClass = "cat-s";
               else if (
-                startsWithInsensitive(title, "Matena") ||
+                startsWithInsensitive(title, "AT:") ||
                 startsWithInsensitive(title, "Forlasi")
               )
                 colorClass = "cat-matena";
-              else if (startsWithInsensitive(title, "VP:"))
+              else if (
+                startsWithInsensitive(title, "VP:") ||
+                startsWithInsensitive(title, "MU:")
+              )
                 colorClass = "cat-vp";
               else if (startsWithInsensitive(title, "ludo:"))
                 colorClass = "cat-ludo";
@@ -710,6 +823,9 @@ function buildCalendar(events) {
                 descDiv.className = "desc";
                 // Uzu innerHTML ĉar la enhavo jam estas purigita de DOMPurify
                 descDiv.innerHTML = item.ev.description;
+
+                shortenDescription(descDiv, item);
+
                 eventoDiv.appendChild(descDiv);
               }
 
