@@ -5,6 +5,8 @@ const BASE_URL = new URL(".", document.currentScript.src);
 let EVENT_TIMEZONE;
 let ICS_PUBLIC_URL;
 let REFRESH_INTERVAL;
+let EVENT_START;
+let EVENT_END;
 
 async function loadConfig() {
   const response = await fetch(new URL("config.json", BASE_URL), {
@@ -20,6 +22,8 @@ async function loadConfig() {
   EVENT_TIMEZONE = config.event_timezone;
   ICS_PUBLIC_URL = config.ics_url;
   REFRESH_INTERVAL = config.refresh_interval;
+  EVENT_START = config.event_start;
+  EVENT_END = config.event_end;
 }
 
 // ================================
@@ -82,10 +86,103 @@ function updateSubscribeLink() {
 }
 
 // ================================
+// --- PRILABORI RIPETIĜANTAJN EVENTOJN
+// ================================
+
+function expandRecurringEvents(text) {
+  const calendar = new ICAL.Component(ICAL.parse(text));
+
+  // Registri horzonojn
+  calendar.getAllSubcomponents("vtimezone").forEach((component) => {
+    const timezone = new ICAL.Timezone(component);
+    ICAL.TimezoneService.register(timezone);
+  });
+
+  const components = calendar.getAllSubcomponents("vevent");
+
+  const result = new ICAL.Component("vcalendar");
+  result.updatePropertyWithValue("version", "2.0");
+
+  function dateKey(time) {
+    return time.toJSDate().toLocaleDateString("en-CA", {
+      timeZone: EVENT_TIMEZONE,
+    });
+  }
+
+  function addEvent(component, start, end) {
+    if (component.getFirstPropertyValue("status") === "CANCELLED") {
+      return;
+    }
+
+    const key = dateKey(start);
+
+    if (key < EVENT_START || key > EVENT_END) return;
+
+    const copy = new ICAL.Component(JSON.parse(JSON.stringify(component.jCal)));
+
+    ["rrule", "rdate", "exdate", "recurrence-id", "duration"].forEach((name) =>
+      copy.removeAllProperties(name),
+    );
+
+    copy.updatePropertyWithValue(
+      "dtstart",
+      start.convertToZone(ICAL.Timezone.utcTimezone),
+    );
+
+    copy.updatePropertyWithValue(
+      "dtend",
+      end.convertToZone(ICAL.Timezone.utcTimezone),
+    );
+
+    result.addSubcomponent(copy);
+  }
+
+  components.forEach((component) => {
+    const event = new ICAL.Event(component);
+
+    if (event.isRecurrenceException()) return;
+
+    if (component.getFirstPropertyValue("status") === "CANCELLED") {
+      return;
+    }
+
+    if (!event.isRecurring()) {
+      addEvent(component, event.startDate, event.endDate);
+      return;
+    }
+
+    // Rilatigi esceptojn de la sama evento
+    components.forEach((exception) => {
+      if (
+        exception.hasProperty("recurrence-id") &&
+        exception.getFirstPropertyValue("uid") === event.uid
+      ) {
+        event.relateException(new ICAL.Event(exception));
+      }
+    });
+
+    const iterator = event.iterator();
+    let occurrence;
+
+    while ((occurrence = iterator.next())) {
+      if (dateKey(occurrence) > EVENT_END) break;
+
+      const details = event.getOccurrenceDetails(occurrence);
+
+      addEvent(details.item.component, details.startDate, details.endDate);
+    }
+  });
+
+  return result.toString();
+}
+
+// ================================
 // --- PARSADO DE ICS
 // ================================
 function parseICS(text) {
   try {
+    text = expandRecurringEvents(text);
+
     const rawLines = text.split(/\r?\n/);
     const lines = [];
     rawLines.forEach((line) => {

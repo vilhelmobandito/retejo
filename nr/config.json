@@ -1,5 +1,7 @@
 {
   "ics_url": "https://calendar.google.com/calendar/ical/nrprogramo%40gmail.com/public/basic.ics",
   "event_timezone": "Europe/Berlin",
-  "refresh_interval": 300000
+  "refresh_interval": 300000,
+  "event_start": "2026-12-27",
+  "event_end": "2027-01-03"
 }
