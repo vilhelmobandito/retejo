@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="eo">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LocalStorage Test</title>
+    <link rel="manifest" href="teststorage.webmanifest" />
+    <meta name="theme-color" content="#ffffff" />
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 20px;
+        color-scheme: light dark;
+      }
+
+      button {
+        display: block;
+        width: 100%;
+        padding: 15px;
+        margin: 10px 0;
+        font-size: 18px;
+      }
+
+      #result {
+        padding: 20px;
+        font-size: 20px;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>LocalStorage Test</h1>
+
+    <button onclick="save()">Konservi</button>
+    <button onclick="read()">Legi</button>
+    <button onclick="remove()">Forigi</button>
+
+    <div id="result"></div>
+
+    <script>
+      function save() {
+        localStorage.setItem("provo", new Date().toISOString());
+        read();
+      }
+
+      function read() {
+        const value = localStorage.getItem("provo");
+
+        document.getElementById("result").textContent = value
+          ? "Konservita: " + value
+          : "Neniu konservita datumo";
+      }
+
+      function remove() {
+        localStorage.removeItem("provo");
+        read();
+      }
+
+      read();
+    </script>
+  </body>
+</html>

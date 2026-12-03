@@ -9,7 +9,7 @@ let EVENT_START;
 let EVENT_END;
 
 // Maksimuma longeco de mallongigitaj priskriboj
-const MAX_DESCRIPTION_LENGTH = 300;
+const MAX_DESCRIPTION_LENGTH = 270;
 
 async function loadConfig() {
   const response = await fetch(new URL("config.json", BASE_URL), {
@@ -62,6 +62,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   try {
     await loadConfig();
 
+    initStarredEvents();
+
     updateSubscribeLink();
     await loadDefaultICS();
 
@@ -112,7 +114,7 @@ function expandRecurringEvents(text) {
     });
   }
 
-  function addEvent(component, start, end) {
+  function addEvent(component, start, end, occurrence = null) {
     if (component.getFirstPropertyValue("status") === "CANCELLED") {
       return;
     }
@@ -136,6 +138,11 @@ function expandRecurringEvents(text) {
       "dtend",
       end.convertToZone(ICAL.Timezone.utcTimezone),
     );
+
+    // Konservi la identigilon de la origina ripetiĝo
+    if (occurrence) {
+      copy.updatePropertyWithValue("x-nr-occurrence", occurrence.toString());
+    }
 
     result.addSubcomponent(copy);
   }
@@ -172,7 +179,12 @@ function expandRecurringEvents(text) {
 
       const details = event.getOccurrenceDetails(occurrence);
 
-      addEvent(details.item.component, details.startDate, details.endDate);
+      addEvent(
+        details.item.component,
+        details.startDate,
+        details.endDate,
+        occurrence,
+      );
     }
   });
 
@@ -207,6 +219,12 @@ function parseICS(text) {
         current = null;
       } else if (current) {
         if (line.startsWith("SUMMARY")) current.summary = cleanValue(line);
+
+        if (line.startsWith("UID:")) current.uid = cleanValue(line);
+
+        if (line.startsWith("X-NR-OCCURRENCE:"))
+          current.occurrence = cleanValue(line);
+
         if (line.startsWith("DTSTART")) current.start = cleanValue(line);
         if (line.startsWith("DTEND")) current.end = cleanValue(line);
         if (line.startsWith("LOCATION")) current.location = cleanValue(line);
@@ -270,7 +288,8 @@ function parseICS(text) {
       }
     }
 
-    buildCalendar(events);
+    allCalendarEvents = events;
+    renderEventView();
   } catch (e) {
     console.error("Eraro en parseICS:", e);
     const container = document.getElementById("calendar");
@@ -576,6 +595,203 @@ function shortenDescription(descDiv, item) {
 }
 
 // ================================
+// --- STELIGITAJ EVENTOJ
+// ================================
+
+const STARRED_STORAGE_KEY = "nr-starred-events";
+const EVENT_VIEW_STORAGE_KEY = "nr-event-view";
+
+// Eventoj ĉiam montrataj
+const ALWAYS_VISIBLE_PREFIXES = ["Matenman", "Tagman", "Vesperman", "Forlasi"];
+
+let starredEvents = new Set();
+let allCalendarEvents = null;
+let activeEventView = "all";
+let printingFullCalendar = false;
+
+// Aktivigi nur en la ĉefa kalendaro
+function starredEventsEnabled() {
+  return document.body.classList.contains("faldebla-kalendaro");
+}
+
+// Identigi eventon
+function getEventKey(ev) {
+  if (!ev.uid) return null;
+
+  return JSON.stringify([ev.uid, ev.occurrence || ""]);
+}
+
+// Kontroli ĉu evento estas ĉiam montrata
+function isAlwaysVisible(ev) {
+  const title = (ev.summary || "").trim().toLowerCase();
+
+  return ALWAYS_VISIBLE_PREFIXES.some((prefix) =>
+    title.startsWith(prefix.toLowerCase()),
+  );
+}
+
+// Kontroli ĉu evento estas steligita
+function isStarred(ev) {
+  return starredEvents.has(getEventKey(ev));
+}
+
+// Konservi la elekton
+function saveStarredEvents() {
+  try {
+    localStorage.setItem(
+      STARRED_STORAGE_KEY,
+      JSON.stringify([...starredEvents]),
+    );
+
+    localStorage.setItem(EVENT_VIEW_STORAGE_KEY, activeEventView);
+  } catch (error) {
+    console.warn("Ne eblis konservi la elekton:", error);
+  }
+}
+
+// Ŝargi la konservitan elekton
+function initStarredEvents() {
+  if (!starredEventsEnabled()) return;
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(STARRED_STORAGE_KEY) || "[]");
+
+    if (Array.isArray(saved)) {
+      starredEvents = new Set(
+        saved.filter((value) => typeof value === "string"),
+      );
+    }
+
+    if (localStorage.getItem(EVENT_VIEW_STORAGE_KEY) === "starred") {
+      activeEventView = "starred";
+    }
+  } catch (error) {
+    console.warn("Ne eblis ŝarĝi la elekton:", error);
+  }
+
+  document.getElementById("showAllEvents").addEventListener("click", () => {
+    activeEventView = "all";
+    saveStarredEvents();
+    renderEventView();
+  });
+
+  document.getElementById("showStarredEvents").addEventListener("click", () => {
+    activeEventView = "starred";
+    saveStarredEvents();
+    renderEventView();
+  });
+
+  // Dum presado montri la kompletan programon
+  window.addEventListener("beforeprint", () => {
+    printingFullCalendar = true;
+    renderEventView();
+  });
+
+  window.addEventListener("afterprint", () => {
+    printingFullCalendar = false;
+    renderEventView();
+  });
+
+  updateStarredControls();
+}
+
+// Ĝisdatigi la langetojn kaj la nombrilon
+function updateStarredControls() {
+  if (!starredEventsEnabled()) return;
+
+  const count = new Set(
+    (allCalendarEvents || [])
+      .filter((ev) => !isAlwaysVisible(ev) && isStarred(ev))
+      .map(getEventKey),
+  ).size;
+
+  document.getElementById("starredCount").textContent = count;
+
+  document
+    .getElementById("showAllEvents")
+    .setAttribute("aria-pressed", String(activeEventView === "all"));
+
+  document
+    .getElementById("showStarredEvents")
+    .setAttribute("aria-pressed", String(activeEventView === "starred"));
+
+  document.getElementById("noStarredEvents").hidden =
+    activeEventView !== "starred" || count !== 0;
+}
+
+// Montri la elektitan programon
+function renderEventView() {
+  if (allCalendarEvents === null) return;
+
+  let events = allCalendarEvents;
+
+  if (
+    starredEventsEnabled() &&
+    activeEventView === "starred" &&
+    !printingFullCalendar
+  ) {
+    events = events.filter((ev) => isAlwaysVisible(ev) || isStarred(ev));
+  }
+
+  updateStarredControls();
+  buildCalendar(events);
+}
+
+// Krei la stelbutonon
+function createStarButton(ev) {
+  if (!starredEventsEnabled() || printingFullCalendar || isAlwaysVisible(ev)) {
+    return null;
+  }
+
+  const key = getEventKey(ev);
+  if (!key) return null;
+
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "event-star";
+
+  button.setAttribute(
+    "aria-label",
+    "Steligi la eventon: " + (ev.summary || "(Sen titolo)"),
+  );
+
+  function updateButton() {
+    const starred = starredEvents.has(key);
+
+    button.textContent = starred ? "★" : "☆";
+    button.classList.toggle("steligita", starred);
+    button.setAttribute("aria-pressed", String(starred));
+
+    button.title = starred ? "Malsteligi la eventon" : "Steligi la eventon";
+  }
+
+  button.addEventListener("click", () => {
+    if (starredEvents.has(key)) {
+      starredEvents.delete(key);
+    } else {
+      starredEvents.add(key);
+    }
+
+    saveStarredEvents();
+    updateButton();
+    updateStarredControls();
+
+    // Rekonstrui la programon nur se necese
+    if (activeEventView === "starred") {
+      renderEventView();
+
+      document
+        .getElementById("showStarredEvents")
+        .focus({ preventScroll: true });
+    }
+  });
+
+  updateButton();
+
+  return button;
+}
+
+// ================================
 // --- KONSTRUI KALENDARON (Dinamika horaro)
 // ================================
 function buildCalendar(events) {
@@ -796,11 +1012,22 @@ function buildCalendar(events) {
               // Apliki class al TD
               if (colorClass) td.classList.add(colorClass);
 
-              // 1. Titolo
+              // 1. Titolo kaj stelo
               const strong = document.createElement("strong");
               strong.textContent = item.ev.summary || "(Sen titolo)";
-              eventoDiv.appendChild(strong);
-              eventoDiv.appendChild(document.createElement("br"));
+
+              const starButton = createStarButton(item.ev);
+
+              if (starButton) {
+                const titleRow = document.createElement("div");
+                titleRow.className = "event-title-row";
+
+                titleRow.append(strong, starButton);
+                eventoDiv.appendChild(titleRow);
+              } else {
+                eventoDiv.appendChild(strong);
+                eventoDiv.appendChild(document.createElement("br"));
+              }
 
               // 2. Horaro
               const horario = document.createElement("span");

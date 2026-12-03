@@ -555,15 +555,102 @@ tbody {
 }
 
 /* ================================
- * PRESADO
+ * LANGETOJ DE LA PROGRAMO
  * ================================ */
 
-@media print {
-  .event-dialog,
-  .event-dialog::backdrop,
-  .description-read-more {
-    display: none !important;
-  }
+.event-view-tabs {
+  display: flex;
+  width: 100%;
+  margin: 0 0 20px;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.4);
+}
+
+.event-view-tabs button {
+  all: unset;
+  box-sizing: border-box;
+  flex: 1;
+  min-width: 0;
+  padding: 14px 8px;
+  text-align: center;
+  font-weight: 500;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+}
+
+.event-view-tabs button:hover {
+  background: rgba(128, 128, 128, 0.08);
+}
+
+.event-view-tabs button[aria-pressed="true"] {
+  border-bottom-color: #6074cc;
+  background: rgba(128, 128, 128, 0.12);
+  font-weight: bold;
+}
+
+.event-view-tabs button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+
+#noStarredEvents {
+  text-align: center;
+  margin: 20px 0;
+  opacity: 0.7;
+}
+
+/* ================================
+ * STELOJ DE LA EVENTOJ
+ * ================================ */
+
+.event-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.event-title-row strong {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.event-star {
+  all: unset;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  min-width: 32px;
+  min-height: 32px;
+  text-align: center;
+  font-family: sans-serif;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  color: inherit;
+  opacity: 0.7;
+}
+
+.event-star:hover {
+  opacity: 1;
+}
+
+.event-star.steligita {
+  color: #ffc107;
+  -webkit-text-stroke: 0.7px #805900;
+  opacity: 1;
+}
+
+.event-star:focus-visible {
+  outline: 2px solid currentColor;
+  border-radius: 4px;
+}
+
+/* ================================
+ * MALHELA REĜIMO
+ * ================================ */
+
+[data-theme="dark"] .event-view-tabs button[aria-pressed="true"] {
+  border-bottom-color: #90bfff;
 }
 
 /* =========================
@@ -581,6 +668,12 @@ tbody {
   #icsFile,
   #theme-toggle,
   #subscribeICS,
+  .event-dialog,
+  .event-dialog::backdrop,
+  .description-read-more,
+  .event-view-tabs,
+  .event-star,
+  #noStarredEvents,
   h1 {
     display: none !important;
   }
@@ -654,8 +747,8 @@ tbody {
    oni simple lasas la retumilon distribui
    la spacon aŭtomate */
   table.day-table {
-    height: 180mm !important;
-    max-height: 180mm !important;
+    height: 198mm !important;
+    max-height: 198mm !important;
     display: table !important;
     page-break-after: always;
     page-break-before: auto;
@@ -738,5 +831,43 @@ tbody {
 
   .day-toggle {
     padding: 0 !important;
+  }
+
+  .event-title-row {
+    display: block !important;
+  }
+  /* ================================
+ * KOMPAKTIGI LA PRESITAN PROGRAMON
+ * ================================ */
+
+  table.day-table {
+    border-spacing: 3px 1px !important;
+  }
+
+  th,
+  td {
+    padding: 1px !important;
+  }
+
+  .hora {
+    width: 55px !important;
+    font-size: 11px !important;
+    padding: 1px !important;
+  }
+
+  .evento {
+    height: auto !important;
+    padding: 1px !important;
+    margin: 0 !important;
+    font-size: 10px !important;
+    line-height: 1.1 !important;
+  }
+
+  .evento strong {
+    font-size: 10px !important;
+  }
+
+  .evento em {
+    font-size: 9px !important;
   }
 }

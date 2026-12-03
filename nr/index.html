@@ -63,7 +63,20 @@
       <button id="copyICS">Kopii ligilon por aboni kalendaron</button>
       <a id="subscribeICS" href="#" target="_blank"> Elŝuti kalendaron </a>
     </div>
-    <h1>Programo</h1>
+    <!-- <h1>Programo</h1> -->
+
+    <div class="event-view-tabs" role="group" aria-label="Montri eventojn">
+      <button type="button" id="showAllEvents" aria-pressed="true">
+        Ĉiuj eventoj
+      </button>
+
+      <button type="button" id="showStarredEvents" aria-pressed="false">
+        ★ Miaj steligitaj eventoj (<span id="starredCount">0</span>)
+      </button>
+    </div>
+
+    <p id="noStarredEvents" hidden>Vi ankoraŭ ne steligis eventojn.</p>
+
     <div id="calendar"></div>
     <input type="file" id="icsFile" accept=".ics" style="display: none" />
   </body>
