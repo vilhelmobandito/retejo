@@ -600,10 +600,12 @@ function buildCalendar(events) {
               else if (startsWithInsensitive(title, "M:")) colorClass = "cat-m";
               else if (startsWithInsensitive(title, "S:")) colorClass = "cat-s";
               else if (
-                startsWithInsensitive(title, "Matena") ||
+                startsWithInsensitive(title, "AT:") ||
                 startsWithInsensitive(title, "Forlasi")
               )
                 colorClass = "cat-matena";
+              else if (startsWithInsensitive(title, "MU:"))
+                colorClass = "cat-mu";
               else if (startsWithInsensitive(title, "VP:"))
                 colorClass = "cat-vp";
               else if (startsWithInsensitive(title, "ludo:"))
