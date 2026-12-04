@@ -602,6 +602,40 @@ tbody {
  * STELOJ DE LA EVENTOJ
  * ================================ */
 
+/* Stelo apud la horaro */
+@media screen {
+  .event-time-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2px 6px;
+  }
+
+  .event-time-row .event-star {
+    margin-left: auto;
+  }
+
+  /* Stelo sub la loko */
+  .event-star-bottom {
+    display: flex;
+    justify-content: center;
+    margin-top: 4px;
+  }
+
+  .event-star-bottom .event-star {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 36px;
+    background: rgba(128, 128, 128, 0.15);
+    border-radius: 6px;
+  }
+
+  .evento {
+    overflow-wrap: anywhere;
+  }
+}
+
 .event-title-row {
   display: flex;
   align-items: flex-start;
@@ -643,6 +677,40 @@ tbody {
 .event-star:focus-visible {
   outline: 2px solid currentColor;
   border-radius: 4px;
+}
+
+/* Pli mallarĝa horokolono sur la ekrano */
+@media screen {
+  table.day-table td.hora {
+    width: 1%;
+    white-space: nowrap;
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+}
+
+/* ================================
+ * STILO POR POŜTELEFONOJ
+ * ================================ */
+
+@media screen and (max-width: 768px) {
+  body {
+    font-size: 18px;
+    margin: 8px;
+  }
+
+  table {
+    border-spacing: 3px;
+  }
+
+  td {
+    padding: 5px;
+  }
+
+  .evento {
+    font-size: 1em;
+    padding: 3px;
+  }
 }
 
 /* ================================

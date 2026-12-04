@@ -601,6 +601,8 @@ function shortenDescription(descDiv, item) {
 const STARRED_STORAGE_KEY = "nr-starred-events";
 const EVENT_VIEW_STORAGE_KEY = "nr-event-view";
 
+const STAR_POSITION = "bottom";
+
 // Eventoj ĉiam montrataj
 const ALWAYS_VISIBLE_PREFIXES = ["Matenman", "Tagman", "Vesperman", "Forlasi"];
 
@@ -1012,35 +1014,44 @@ function buildCalendar(events) {
               // Apliki class al TD
               if (colorClass) td.classList.add(colorClass);
 
-              // 1. Titolo kaj stelo
+              // 1. Titolo
               const strong = document.createElement("strong");
               strong.textContent = item.ev.summary || "(Sen titolo)";
+              eventoDiv.appendChild(strong);
+              eventoDiv.appendChild(document.createElement("br"));
 
               const starButton = createStarButton(item.ev);
-
-              if (starButton) {
-                const titleRow = document.createElement("div");
-                titleRow.className = "event-title-row";
-
-                titleRow.append(strong, starButton);
-                eventoDiv.appendChild(titleRow);
-              } else {
-                eventoDiv.appendChild(strong);
-                eventoDiv.appendChild(document.createElement("br"));
-              }
 
               // 2. Horaro
               const horario = document.createElement("span");
               horario.textContent = `${formatTime(item.s)} - ${formatTime(item.e)}`;
-              eventoDiv.appendChild(horario);
-              eventoDiv.appendChild(document.createElement("br"));
 
-              // 3. Loko (em)
+              if (starButton && STAR_POSITION === "time") {
+                const timeRow = document.createElement("div");
+                timeRow.className = "event-time-row";
+
+                timeRow.append(horario, starButton);
+                eventoDiv.appendChild(timeRow);
+              } else {
+                eventoDiv.appendChild(horario);
+                eventoDiv.appendChild(document.createElement("br"));
+              }
+
+              // 3. Loko
               if (item.ev.location) {
                 const em = document.createElement("em");
                 em.textContent = item.ev.location;
                 eventoDiv.appendChild(em);
                 eventoDiv.appendChild(document.createElement("br"));
+              }
+
+              // 4. Stelo sub la loko
+              if (starButton && STAR_POSITION === "bottom") {
+                const starRow = document.createElement("div");
+                starRow.className = "event-star-bottom";
+
+                starRow.appendChild(starButton);
+                eventoDiv.appendChild(starRow);
               }
 
               // 4. Priskribo (per innerHTML SED post purigado!)
