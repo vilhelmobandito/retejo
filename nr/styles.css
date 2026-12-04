@@ -783,6 +783,86 @@ tbody {
   }
 }
 
+/* ================================
+ * PLI VIVAJ KOLOROJ EN MALHELA REĜIMO
+ * ================================ */
+
+@media screen {
+  [data-theme="dark"] body .cat-e {
+    background-color: #cfb52c;
+  }
+
+  [data-theme="dark"] body .cat-mangho {
+    background-color: #a69bc4;
+  }
+
+  [data-theme="dark"] body .cat-ml {
+    background-color: #a34560;
+  }
+
+  [data-theme="dark"] body .cat-p {
+    background-color: #a61b42;
+  }
+
+  [data-theme="dark"] body .cat-k {
+    background-color: #08754e;
+  }
+
+  [data-theme="dark"] body .cat-d {
+    background-color: #ac421c;
+  }
+
+  [data-theme="dark"] body .cat-m {
+    background-color: #006c9e;
+  }
+
+  [data-theme="dark"] body .cat-matena {
+    background-color: #9e608b;
+  }
+
+  [data-theme="dark"] body .cat-s {
+    background-color: #7939a6;
+  }
+
+  [data-theme="dark"] body .cat-mu {
+    background-color: #5059b5;
+  }
+
+  [data-theme="dark"] body .cat-vp {
+    background-color: #343eb0;
+  }
+
+  [data-theme="dark"] body .cat-ludo {
+    background-color: #7939a6;
+  }
+
+  /* Pli hela teksto */
+  [data-theme="dark"] body .day-table td:has(.evento) {
+    color: #f1f5f9;
+  }
+
+  /* Malhela teksto sur helaj fonoj */
+  [data-theme="dark"] body .day-table td:is(.cat-e, .cat-mangho) {
+    color: #171717;
+  }
+
+  /* Blanka teksto por AT */
+  [data-theme="dark"] body .day-table td.cat-matena {
+    color: #ffffff;
+  }
+
+  /* Neŭtralaj tabelkoloroj */
+  [data-theme="dark"] body table.day-table {
+    background: #1e2433;
+  }
+
+  [data-theme="dark"] body .day-table th,
+  [data-theme="dark"] body .day-table .hora {
+    background: #242c3d;
+    color: #cbd5e1;
+  }
+}
+
 /* =========================
  *   REGULOJ POR PRESADO (A4, 1 tago je folio)
  *   ========================= */
