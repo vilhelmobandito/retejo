@@ -45,5 +45,17 @@
 
   function aplikiTemon(temo) {
     document.documentElement.setAttribute("data-theme", temo);
+
+    // Adapti la sistemajn kolorojn de la retaplikaĵo
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+
+    if (themeColor) {
+      themeColor.setAttribute(
+        "content",
+        temo === "dark" ? "#19061f" : "#dadcde",
+      );
+    }
+
+    document.documentElement.style.colorScheme = temo;
   }
 })();
