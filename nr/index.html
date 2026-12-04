@@ -63,8 +63,61 @@
   <body class="faldebla-kalendaro">
     <button id="theme-toggle" aria-label="Ŝanĝi koloron"></button>
     <div class="top-bar">
-      <button id="copyICS">Kopii ligilon por aboni kalendaron</button>
-      <a id="subscribeICS" href="#" target="_blank"> Elŝuti kalendaron </a>
+      <button
+        type="button"
+        id="copyICS"
+        title="Kopii la kalendaran ligilon"
+        aria-label="Kopii la kalendaran ligilon"
+      >
+        <svg
+          class="copy-icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <rect x="8" y="8" width="12" height="12" rx="2" />
+          <path d="M4 16V6a2 2 0 0 1 2-2h10" />
+        </svg>
+
+        <svg
+          class="check-icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="m5 12 4 4L19 6" />
+        </svg>
+      </button>
+      <a
+        id="subscribeICS"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+        title="Elŝuti la kalendaron"
+        aria-label="Elŝuti la kalendaron"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M12 3v12" />
+          <path d="m7 10 5 5 5-5" />
+          <path d="M4 16v4h16v-4" />
+        </svg>
+      </a>
     </div>
     <!-- <h1>Programo</h1> -->
 

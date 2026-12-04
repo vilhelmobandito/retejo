@@ -721,6 +721,68 @@ tbody {
   border-bottom-color: #90bfff;
 }
 
+/* Ikonaj butonoj por la kalendaro */
+@media screen {
+  .top-bar {
+    justify-content: flex-start;
+    gap: 8px;
+  }
+
+  .top-bar #copyICS,
+  .top-bar #subscribeICS {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  .top-bar svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  #copyICS .check-icon {
+    display: none;
+  }
+
+  #copyICS.kopiita .copy-icon {
+    display: none;
+  }
+
+  #copyICS.kopiita .check-icon {
+    display: block;
+    color: #4ade80;
+  }
+
+  .top-bar a:focus-visible,
+  .top-bar button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+}
+
+/* Fiksi la langetojn dum rulumado */
+@media screen {
+  .event-view-tabs {
+    position: sticky;
+    top: 0;
+    z-index: 110;
+    background: #dadcde;
+  }
+
+  [data-theme="dark"] .event-view-tabs {
+    background: linear-gradient(to right, #0b0216, #19061f);
+  }
+
+  #theme-toggle {
+    position: absolute;
+  }
+}
+
 /* =========================
  *   REGULOJ POR PRESADO (A4, 1 tago je folio)
  *   ========================= */

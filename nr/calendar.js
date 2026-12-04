@@ -1165,15 +1165,35 @@ function copyICSLink() {
 // ================================
 // --- VIDEBLA FEEDBACK
 // ================================
+let copyFeedbackTimeout;
+
 function showCopyFeedback(message) {
   const btn = document.getElementById("copyICS");
   if (!btn) return;
 
-  const originalText = btn.textContent;
-  btn.textContent = message;
+  // Konservi la antaŭan konduton en la aliaj versioj
+  if (!btn.querySelector(".copy-icon")) {
+    const originalText = btn.textContent;
+    btn.textContent = message;
 
-  setTimeout(() => {
-    btn.textContent = originalText;
+    setTimeout(() => {
+      btn.textContent = originalText;
+    }, 2000);
+
+    return;
+  }
+
+  // Montri konfirman ikonon
+  clearTimeout(copyFeedbackTimeout);
+
+  btn.classList.add("kopiita");
+  btn.title = message;
+  btn.setAttribute("aria-label", message);
+
+  copyFeedbackTimeout = setTimeout(() => {
+    btn.classList.remove("kopiita");
+    btn.title = "Kopii la kalendaran ligilon";
+    btn.setAttribute("aria-label", "Kopii la kalendaran ligilon");
   }, 2000);
 }
 
