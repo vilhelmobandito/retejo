@@ -863,6 +863,48 @@ tbody {
   }
 }
 
+/* ================================
+ * TUTTAGAJ EVENTOJ
+ * ================================ */
+
+@media screen {
+  table.day-table td.all-day-event {
+    background-color: #dbeafe;
+    color: #1e3a5f;
+    padding: 4px 10px;
+    overflow-wrap: anywhere;
+  }
+
+  .all-day-event .evento {
+    contain: inline-size;
+    height: auto;
+    margin: 0;
+    padding: 0;
+  }
+
+  .all-day-event .desc {
+    display: inline;
+    margin: 0;
+  }
+
+  .all-day-event .desc :is(p, div, ul, ol, li, pre) {
+    display: inline;
+    margin: 0;
+    padding: 0;
+    white-space: normal;
+  }
+
+  .all-day-event .description-preview {
+    display: inline;
+    width: auto;
+  }
+
+  [data-theme="dark"] body .day-table td.all-day-event {
+    background-color: #394c64;
+    color: #f1f5f9;
+  }
+}
+
 /* =========================
  *   REGULOJ POR PRESADO (A4, 1 tago je folio)
  *   ========================= */
@@ -951,6 +993,25 @@ tbody {
   /* kaŝi priskribojn */
   .evento .desc {
     display: none !important;
+  }
+
+  /* Presi priskribojn de tuttagaj eventoj */
+  .all-day-event {
+    padding: 2px 5px !important;
+  }
+
+  .all-day-event .desc {
+    display: inline !important;
+    margin: 0 !important;
+    font-weight: normal;
+    line-height: 1.2;
+  }
+
+  .all-day-event .desc :is(p, div, ul, ol, li, pre) {
+    display: inline;
+    margin: 0;
+    padding: 0;
+    white-space: normal;
   }
 
   /* Por ke la vicoj okupu la tutan alton,

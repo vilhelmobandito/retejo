@@ -214,6 +214,35 @@ tbody {
   display: none;
 }
 
+/* ================================
+ * TUTTAGAJ EVENTOJ
+ * ================================ */
+
+table.day-table td.all-day-event {
+  background-color: #dbeafe;
+  color: #1e3a5f;
+  padding: 4px 10px;
+  overflow-wrap: anywhere;
+}
+
+.all-day-event .evento {
+  height: auto;
+  margin: 0;
+  padding: 0;
+}
+
+.all-day-event .desc {
+  display: inline;
+  margin: 0;
+}
+
+.all-day-event .desc :is(p, div, ul, ol, li, pre) {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  white-space: normal;
+}
+
 /* =========================
  * REGULOJ POR PRESADO
  * A3 horizontala, 1 tago je folio
@@ -434,5 +463,36 @@ tbody {
   table.day-table tbody {
     border: none !important;
     outline: none !important;
+  }
+
+  /* Presado de tuttagaj eventoj */
+
+  table.day-table td.all-day-event {
+    background-color: #dbeafe !important;
+    color: #1e3a5f !important;
+    padding: 2px 5px !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  table.day-table td.all-day-event > .evento {
+    position: static !important;
+    display: block !important;
+    height: auto !important;
+    overflow: visible;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  table.day-table td.all-day-event .desc {
+    display: inline !important;
+    margin: 0 !important;
+    overflow: visible;
+    font-weight: normal;
+    line-height: 1.2;
+  }
+
+  table.day-table tr:has(> .all-day-event) {
+    height: 1px !important;
   }
 }

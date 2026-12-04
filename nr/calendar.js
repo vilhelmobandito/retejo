@@ -109,6 +109,11 @@ function expandRecurringEvents(text) {
   result.updatePropertyWithValue("version", "2.0");
 
   function dateKey(time) {
+    // Tuttaga evento: konservi la kalendaran daton
+    if (time.isDate) {
+      return `${time.year}-${String(time.month).padStart(2, "0")}-${String(time.day).padStart(2, "0")}`;
+    }
+
     return time.toJSDate().toLocaleDateString("en-CA", {
       timeZone: EVENT_TIMEZONE,
     });
@@ -121,7 +126,12 @@ function expandRecurringEvents(text) {
 
     const key = dateKey(start);
 
-    if (key < EVENT_START || key > EVENT_END) return;
+    if (start.isDate) {
+      const endKey = dateKey(end);
+      if (key > EVENT_END || endKey <= EVENT_START) return;
+    } else {
+      if (key < EVENT_START || key > EVENT_END) return;
+    }
 
     const copy = new ICAL.Component(JSON.parse(JSON.stringify(component.jCal)));
 
@@ -131,12 +141,12 @@ function expandRecurringEvents(text) {
 
     copy.updatePropertyWithValue(
       "dtstart",
-      start.convertToZone(ICAL.Timezone.utcTimezone),
+      start.isDate ? start : start.convertToZone(ICAL.Timezone.utcTimezone),
     );
 
     copy.updatePropertyWithValue(
       "dtend",
-      end.convertToZone(ICAL.Timezone.utcTimezone),
+      end.isDate ? end : end.convertToZone(ICAL.Timezone.utcTimezone),
     );
 
     // Konservi la identigilon de la origina ripetiĝo
@@ -225,7 +235,10 @@ function parseICS(text) {
         if (line.startsWith("X-NR-OCCURRENCE:"))
           current.occurrence = cleanValue(line);
 
-        if (line.startsWith("DTSTART")) current.start = cleanValue(line);
+        if (line.startsWith("DTSTART")) {
+          current.start = cleanValue(line);
+          current.allDay = /^\d{8}$/.test(current.start);
+        }
         if (line.startsWith("DTEND")) current.end = cleanValue(line);
         if (line.startsWith("LOCATION")) current.location = cleanValue(line);
 
@@ -514,7 +527,9 @@ function showEventDescription(item, trigger) {
   const info = document.createElement("div");
   info.className = "event-dialog-info";
   info.textContent =
-    `${formatTime(item.s)} – ${formatTime(item.e)}` +
+    (item.ev.allDay
+      ? "Tuttaga evento"
+      : `${formatTime(item.s)} – ${formatTime(item.e)}`) +
     (item.ev.location ? ` · ${item.ev.location}` : "");
 
   const description = document.createElement("div");
@@ -625,6 +640,8 @@ function getEventKey(ev) {
 
 // Kontroli ĉu evento estas ĉiam montrata
 function isAlwaysVisible(ev) {
+  if (ev.allDay) return true;
+
   const title = (ev.summary || "").trim().toLowerCase();
 
   return ALWAYS_VISIBLE_PREFIXES.some((prefix) =>
@@ -847,6 +864,13 @@ function createStarButton(ev) {
 // ================================
 // --- KONSTRUI KALENDARON (Dinamika horaro)
 // ================================
+// Kalkuli la sekvan kalendaran tagon
+function nextCalendarDay(key) {
+  const date = new Date(key + "T00:00:00Z");
+  date.setUTCDate(date.getUTCDate() + 1);
+  return date.toISOString().slice(0, 10);
+}
+
 function buildCalendar(events) {
   try {
     const container = document.getElementById("calendar");
@@ -857,6 +881,26 @@ function buildCalendar(events) {
     const days = {};
     events.forEach((ev) => {
       if (!ev || !ev.start) return;
+
+      // Tuttagaj eventoj: DTEND estas ekskluziva
+      if (ev.allDay) {
+        const startDay = ev.start.replace(
+          /^(\d{4})(\d{2})(\d{2})$/,
+          "$1-$2-$3",
+        );
+        const endDay = ev.end
+          ? ev.end.replace(/^(\d{4})(\d{2})(\d{2})$/, "$1-$2-$3")
+          : nextCalendarDay(startDay);
+
+        let key = startDay < EVENT_START ? EVENT_START : startDay;
+        while (key < endDay && key <= EVENT_END) {
+          if (!days[key]) days[key] = [];
+          days[key].push(ev);
+          key = nextCalendarDay(key);
+        }
+        return;
+      }
+
       const s = parseDate(ev.start);
       if (!s || isNaN(s)) return;
       const key = s.toLocaleDateString("en-CA", {
@@ -879,7 +923,8 @@ function buildCalendar(events) {
         const date = new Date(key);
         const title = formatDateEO(date);
 
-        const dayEvents = days[key] || [];
+        const allDayEvents = (days[key] || []).filter((ev) => ev.allDay);
+        const dayEvents = (days[key] || []).filter((ev) => !ev.allDay);
 
         // Kalkuli komencan kaj finan horon laŭ eventoj
         let minHour = 24;
@@ -900,7 +945,7 @@ function buildCalendar(events) {
 
         const H_START = Math.floor(minHour);
         const H_END = Math.ceil(maxHour);
-        const HOURS_COUNT = H_END - H_START + 1;
+        const HOURS_COUNT = dayEvents.length > 0 ? H_END - H_START + 1 : 0;
 
         // 3. Prepari eventojn kun startIdx kaj duration
         const enriched = dayEvents
@@ -979,6 +1024,58 @@ function buildCalendar(events) {
         const headerColspan = 1 + maxLaneCols;
         table.innerHTML = `<thead><tr><th colspan="${headerColspan}">${title}</th></tr></thead>`;
         const tbody = document.createElement("tbody");
+
+        // Montri tuttagajn eventojn super la horaro
+        allDayEvents.forEach((ev) => {
+          const tr = document.createElement("tr");
+
+          const td = document.createElement("td");
+          td.colSpan = headerColspan;
+          td.className = "all-day-event";
+
+          const eventoDiv = document.createElement("div");
+          eventoDiv.className = "evento";
+
+          // Titolo
+          const strong = document.createElement("strong");
+          strong.textContent = ev.summary || "(Sen titolo)";
+          eventoDiv.appendChild(strong);
+
+          // Loko inter krampoj
+          if (ev.location) {
+            const em = document.createElement("em");
+            em.textContent = ` (${ev.location})`;
+            eventoDiv.appendChild(em);
+          }
+
+          // Priskribo en la sama linio
+          if (ev.description) {
+            const descDiv = document.createElement("div");
+            descDiv.className = "desc";
+            descDiv.innerHTML = ev.description;
+
+            // Anstataŭigi linisaltojn per spacoj
+            descDiv.querySelectorAll("br").forEach((br) => {
+              br.replaceWith(" ");
+            });
+
+            descDiv.querySelectorAll("p, div, li, pre").forEach((el) => {
+              el.append(" ");
+            });
+
+            if (!printingFullCalendar) {
+              shortenDescription(descDiv, { ev });
+            }
+
+            descDiv.prepend(document.createTextNode(": "));
+
+            eventoDiv.appendChild(descDiv);
+          }
+
+          td.appendChild(eventoDiv);
+          tr.appendChild(td);
+          tbody.appendChild(tr);
+        });
 
         for (let hourIdx = 0; hourIdx < HOURS_COUNT; hourIdx++) {
           const currentHour = H_START + hourIdx;
