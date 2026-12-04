@@ -1023,6 +1023,24 @@ function buildCalendar(events) {
         table.dataset.day = key;
         const headerColspan = 1 + maxLaneCols;
         table.innerHTML = `<thead><tr><th colspan="${headerColspan}">${title}</th></tr></thead>`;
+
+        // Difini la larĝon de la kolumnoj
+        const colgroup = document.createElement("colgroup");
+
+        // Kolumno de la horoj
+        const hourCol = document.createElement("col");
+        hourCol.className = "hour-column";
+        colgroup.appendChild(hourCol);
+
+        // Samlarĝaj kolumnoj de la eventoj
+        for (let i = 0; i < maxLaneCols; i++) {
+          const col = document.createElement("col");
+          col.className = "event-column";
+          colgroup.appendChild(col);
+        }
+
+        table.prepend(colgroup);
+
         const tbody = document.createElement("tbody");
 
         // Montri tuttagajn eventojn super la horaro

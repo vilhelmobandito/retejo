@@ -905,6 +905,23 @@ tbody {
   }
 }
 
+/* ================================
+ * SAMLARĜAJ KOLUMNOJ
+ * ================================ */
+
+table.day-table {
+  table-layout: fixed;
+  width: 100%;
+}
+
+table.day-table col.hour-column {
+  width: 64px;
+}
+
+table.day-table .evento {
+  overflow-wrap: anywhere;
+}
+
 /* =========================
  *   REGULOJ POR PRESADO (A4, 1 tago je folio)
  *   ========================= */
@@ -1140,5 +1157,9 @@ tbody {
 
   .evento em {
     font-size: 9px !important;
+  }
+
+  table.day-table col.hour-column {
+    width: 55px;
   }
 }
