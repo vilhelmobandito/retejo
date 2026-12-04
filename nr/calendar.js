@@ -674,13 +674,13 @@ function initStarredEvents() {
   document.getElementById("showAllEvents").addEventListener("click", () => {
     activeEventView = "all";
     saveStarredEvents();
-    renderEventView();
+    renderEventViewKeepingDay();
   });
 
   document.getElementById("showStarredEvents").addEventListener("click", () => {
     activeEventView = "starred";
     saveStarredEvents();
-    renderEventView();
+    renderEventViewKeepingDay();
   });
 
   // Dum presado montri la kompletan programon
@@ -719,6 +719,57 @@ function updateStarredControls() {
 
   document.getElementById("noStarredEvents").hidden =
     activeEventView !== "starred" || count !== 0;
+}
+
+// Konservi la videblan tagon dum ŝanĝo de langeto
+function renderEventViewKeepingDay() {
+  const tabs = document.querySelector(".event-view-tabs");
+  const tables = Array.from(document.querySelectorAll("#calendar .day-table"));
+
+  // Se la langetoj ankoraŭ ne estas fiksitaj,
+  // ne ŝanĝi la rulpozicion.
+  if (!tabs || tabs.getBoundingClientRect().top > 1) {
+    renderEventView();
+    return;
+  }
+
+  const boundary = tabs.getBoundingClientRect().bottom;
+
+  const visibleTable = tables.find(
+    (table) => table.getBoundingClientRect().bottom > boundary,
+  );
+
+  const day = visibleTable?.dataset.day;
+
+  // Rekonstrui la kalendaron
+  renderEventView();
+
+  if (!day) return;
+
+  // Retrovi la saman tagon en la nova kalendaro
+  requestAnimationFrame(() => {
+    const newTables = Array.from(
+      document.querySelectorAll("#calendar .day-table"),
+    );
+
+    const target =
+      newTables.find((table) => table.dataset.day === day) ||
+      newTables.find((table) => table.dataset.day > day) ||
+      newTables[newTables.length - 1];
+
+    if (!target) return;
+
+    const position =
+      target.getBoundingClientRect().top +
+      window.scrollY -
+      tabs.offsetHeight -
+      8;
+
+    window.scrollTo({
+      top: Math.max(0, position),
+      behavior: "instant",
+    });
+  });
 }
 
 // Montri la elektitan programon
@@ -924,6 +975,7 @@ function buildCalendar(events) {
 
         const table = document.createElement("table");
         table.className = "day-table";
+        table.dataset.day = key;
         const headerColspan = 1 + maxLaneCols;
         table.innerHTML = `<thead><tr><th colspan="${headerColspan}">${title}</th></tr></thead>`;
         const tbody = document.createElement("tbody");
