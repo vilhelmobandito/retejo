@@ -700,17 +700,6 @@ function initStarredEvents() {
     renderEventViewKeepingDay();
   });
 
-  // Dum presado montri la kompletan programon
-  window.addEventListener("beforeprint", () => {
-    printingFullCalendar = true;
-    renderEventView();
-  });
-
-  window.addEventListener("afterprint", () => {
-    printingFullCalendar = false;
-    renderEventView();
-  });
-
   updateStarredControls();
 }
 
@@ -1368,4 +1357,155 @@ function showCopyFeedback(message) {
 document.addEventListener("DOMContentLoaded", () => {
   const copyBtn = document.getElementById("copyICS");
   copyBtn?.addEventListener("click", copyICSLink);
+});
+
+
+// ================================
+// --- AŬTOMATA ADAPTADO DE A4-PRESADO
+// ================================
+
+// A4 horizontala: 297 × 210 mm, kun marĝenoj de 5 mm.
+const PRINT_WIDTH_MM = 287;
+const PRINT_HEIGHT_MM = 198;
+const PRINT_SAFETY_MM = 1;
+
+// Uzi la samajn regulojn kiel dum presado, ankaŭ se la retumilo
+// ankoraŭ montras la ekranajn stilojn dum beforeprint.
+function collectPrintStyles() {
+  const chunks = [];
+  function isPrintMedia(media) {
+    return !media || media.split(",").some((part) =>
+      /^(all|print)?\s*$/.test(part.trim())
+    );
+  }
+  function collect(rules) {
+    for (const rule of rules) {
+      if (rule.type === CSSRule.MEDIA_RULE) {
+        if (isPrintMedia(rule.conditionText)) collect(rule.cssRules);
+      } else if (rule.type === CSSRule.IMPORT_RULE) {
+        if (isPrintMedia(rule.media.mediaText)) {
+          try { collect(rule.styleSheet.cssRules); } catch (error) {
+            console.warn("Ne eblis legi importitan presstilon:", error);
+          }
+        }
+      } else if (rule.type !== CSSRule.PAGE_RULE) {
+        chunks.push(rule.cssText);
+      }
+    }
+  }
+  for (const sheet of document.styleSheets) {
+    if (sheet.disabled || !isPrintMedia(sheet.media.mediaText)) continue;
+    try { collect(sheet.cssRules); } catch (error) {
+      console.warn("Ne eblis legi eksteran stilfolion:", error);
+    }
+  }
+  return chunks.join("\n");
+}
+
+// Mezuri ekster la videbla paĝo, je la efektiva larĝo de A4.
+function fitPrintTables() {
+  const tables = Array.from(document.querySelectorAll("#calendar .day-table"));
+  if (!tables.length) return;
+
+  const frame = document.createElement("iframe");
+  frame.setAttribute("aria-hidden", "true");
+  frame.tabIndex = -1;
+  frame.style.cssText = `position:fixed;left:-20000px;top:0;width:${PRINT_WIDTH_MM}mm;height:200mm;border:0;visibility:hidden;pointer-events:none;`;
+  document.body.appendChild(frame);
+  try {
+    const doc = frame.contentDocument;
+    doc.documentElement.setAttribute("lang", "eo");
+    const theme = document.documentElement.getAttribute("data-theme");
+    if (theme) doc.documentElement.setAttribute("data-theme", theme);
+    doc.body.className = document.body.className;
+    const style = doc.createElement("style");
+    style.textContent = collectPrintStyles() + `
+      html, body { margin:0 !important; padding:0 !important; width:${PRINT_WIDTH_MM}mm !important; }
+      body::before { display:none !important; }
+      #calendar { width:100% !important; margin:0 !important; padding:0 !important; }
+      table.day-table { height:auto !important; max-height:none !important; margin:0 !important; }
+    `;
+    doc.head.appendChild(style);
+    const container = doc.createElement("div");
+    container.id = "calendar";
+    doc.body.appendChild(container);
+    const ruler = doc.createElement("div");
+    ruler.style.height = `${PRINT_HEIGHT_MM - PRINT_SAFETY_MM}mm`;
+    doc.body.appendChild(ruler);
+    const available = ruler.getBoundingClientRect().height;
+    ruler.remove();
+    if (!available) throw new Error("Ne eblis mezuri la presareon");
+
+    for (const table of tables) {
+      const clone = doc.importNode(table, true);
+      container.replaceChildren(clone);
+      function measure(scale) {
+        clone.style.setProperty("--pres-skalo", String(scale));
+        clone.style.setProperty("zoom", String(scale), "important");
+        return clone.getBoundingClientRect().height;
+      }
+      let scale = 1;
+      const naturalHeight = measure(1);
+      if (!naturalHeight) throw new Error("Ne eblis mezuri la tabelon");
+      if (naturalHeight > available) {
+        // Serĉi la plej grandan skalon kiu ankoraŭ eniras la folion.
+        let low = 0.1;
+        let high = 1;
+        if (measure(low) > available) {
+          // Ne kaŝi enhavon se eĉ ekstrema malgrandigo ne sufiĉas.
+          console.warn("La tago estas tro longa por unu A4-folio:", table.dataset.day);
+          scale = low;
+        } else {
+          for (let i = 0; i < 13; i++) {
+            const mid = (low + high) / 2;
+            if (measure(mid) <= available) low = mid;
+            else high = mid;
+          }
+          scale = Math.floor(low * 1000) / 1000;
+        }
+      }
+      table.style.setProperty("--pres-skalo", String(scale));
+      if (scale < 0.65) {
+        console.warn("Tre malgranda presita teksto:", table.dataset.day, scale);
+      }
+      console.debug("A4:", table.dataset.day, "skalo:", scale);
+    }
+  } finally {
+    frame.remove();
+  }
+}
+
+// Nur calendar.js estas uzata de la ĉefa kalendaro kaj Kolora A4.
+// La ekrana stilo kaj la aparta A3-versio restas netuŝitaj.
+const printFitStyle = document.createElement("style");
+printFitStyle.textContent = `@media print {
+  body::before { display:none !important; }
+  table.day-table {
+    zoom: var(--pres-skalo, 1);
+    height: calc(${PRINT_HEIGHT_MM}mm / var(--pres-skalo, 1)) !important;
+    max-height: none !important;
+    width: 100% !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+  #calendar > table.day-table:last-child {
+    break-after: auto !important;
+    page-break-after: auto !important;
+  }
+}`;
+document.head.appendChild(printFitStyle);
+
+window.addEventListener("beforeprint", () => {
+  printingFullCalendar = true;
+  renderEventView();
+  try {
+    fitPrintTables();
+  } catch (error) {
+    console.error("Eraro dum adaptado de A4-presado:", error);
+  }
+});
+
+window.addEventListener("afterprint", () => {
+  printingFullCalendar = false;
+  renderEventView();
 });
