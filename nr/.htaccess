@@ -1,0 +1,2 @@
+# MIME-tipo por la retaplikaĵa manifesto
+AddType application/manifest+json .webmanifest
