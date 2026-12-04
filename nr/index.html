@@ -3,6 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <title>Novjara Renkontiĝo</title>
+    <!-- Retaplikaĵo (PWA) -->
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="theme-color" content="#dadcde" />
 
     <link rel="icon" href="favicon/favicon.svg" type="image/svg+xml" />
     <link
@@ -67,11 +70,11 @@
 
     <div class="event-view-tabs" role="group" aria-label="Montri eventojn">
       <button type="button" id="showAllEvents" aria-pressed="true">
-        Ĉiuj eventoj
+        Ĉiuj programeroj
       </button>
 
       <button type="button" id="showStarredEvents" aria-pressed="false">
-        ★ Miaj steligitaj eventoj (<span id="starredCount">0</span>)
+        ★ Miaj steligitaj programeroj (<span id="starredCount">0</span>)
       </button>
     </div>
 
