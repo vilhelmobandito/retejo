@@ -36,7 +36,7 @@ Per **Miaj steligitaj programeroj** vi povas trarigardi viajn elektitajn program
 
 Alklaku la sunon aŭ lunon por ŝanĝi inter hela kaj malhela reĝimo.
 
-![Hela reĝimo](images/05.png) ![Malhela reĝimo](images/05b.png)
+![Hela reĝimo](images/05.png) ![Malhela reĝimo](images/05a.png)
 
 
 ## Instali la retaplikaĵon en poŝtelefono
@@ -44,6 +44,25 @@ Alklaku la sunon aŭ lunon por ŝanĝi inter hela kaj malhela reĝimo.
 Per la menuo de via poŝtelefona retumilo vi povas aldoni la programon al la hejma ekrano aŭ instali ĝin kiel retaplikaĵon.
 
 ![Retaplikaĵo sur la hejma ekrano](images/06.png)
+
+
+### Ekz. paŝoj por instali ĝin per Chrome
+
+- Paŝo 1:
+
+![Paŝo 1](images/06a.png)
+
+- Paŝo 2:
+
+![Paŝo 2](images/06b.png)
+
+- Paŝo 3:
+
+![Paŝo 3](images/06c.png)
+
+- Paŝo 4:
+
+![Paŝo 4](images/06d.png)
 
 
 ## Alternativo: Uzi propran kalendaran programon
