@@ -1,2 +1,9 @@
 # MIME-tipo por la retaplikaĵa manifesto
 AddType application/manifest+json .webmanifest
+
+# Ĉiam kontroli ĉu ekzistas nova versio de la HTML-dosieroj
+<IfModule mod_headers.c>
+    <FilesMatch "\.html$">
+        Header set Cache-Control "no-cache, must-revalidate"
+    </FilesMatch>
+</IfModule>

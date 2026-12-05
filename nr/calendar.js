@@ -1375,7 +1375,6 @@ document.addEventListener("DOMContentLoaded", () => {
   copyBtn?.addEventListener("click", copyICSLink);
 });
 
-
 // ================================
 // --- AŬTOMATA ADAPTADO DE A4-PRESADO
 // ================================
@@ -1390,8 +1389,9 @@ const PRINT_SAFETY_MM = 1;
 function collectPrintStyles() {
   const chunks = [];
   function isPrintMedia(media) {
-    return !media || media.split(",").some((part) =>
-      /^(all|print)?\s*$/.test(part.trim())
+    return (
+      !media ||
+      media.split(",").some((part) => /^(all|print)?\s*$/.test(part.trim()))
     );
   }
   function collect(rules) {
@@ -1400,7 +1400,9 @@ function collectPrintStyles() {
         if (isPrintMedia(rule.conditionText)) collect(rule.cssRules);
       } else if (rule.type === CSSRule.IMPORT_RULE) {
         if (isPrintMedia(rule.media.mediaText)) {
-          try { collect(rule.styleSheet.cssRules); } catch (error) {
+          try {
+            collect(rule.styleSheet.cssRules);
+          } catch (error) {
             console.warn("Ne eblis legi importitan presstilon:", error);
           }
         }
@@ -1411,7 +1413,9 @@ function collectPrintStyles() {
   }
   for (const sheet of document.styleSheets) {
     if (sheet.disabled || !isPrintMedia(sheet.media.mediaText)) continue;
-    try { collect(sheet.cssRules); } catch (error) {
+    try {
+      collect(sheet.cssRules);
+    } catch (error) {
       console.warn("Ne eblis legi eksteran stilfolion:", error);
     }
   }
@@ -1435,7 +1439,9 @@ function fitPrintTables() {
     if (theme) doc.documentElement.setAttribute("data-theme", theme);
     doc.body.className = document.body.className;
     const style = doc.createElement("style");
-    style.textContent = collectPrintStyles() + `
+    style.textContent =
+      collectPrintStyles() +
+      `
       html, body { margin:0 !important; padding:0 !important; width:${PRINT_WIDTH_MM}mm !important; }
       body::before { display:none !important; }
       #calendar { width:100% !important; margin:0 !important; padding:0 !important; }
@@ -1469,7 +1475,10 @@ function fitPrintTables() {
         let high = 1;
         if (measure(low) > available) {
           // Ne kaŝi enhavon se eĉ ekstrema malgrandigo ne sufiĉas.
-          console.warn("La tago estas tro longa por unu A4-folio:", table.dataset.day);
+          console.warn(
+            "La tago estas tro longa por unu A4-folio:",
+            table.dataset.day,
+          );
           scale = low;
         } else {
           for (let i = 0; i < 13; i++) {

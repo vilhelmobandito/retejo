@@ -693,9 +693,9 @@ tbody {
  * STILO POR POŜTELEFONOJ
  * ================================ */
 
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 992px), screen and (pointer: coarse) {
   body {
-    font-size: 18px;
+    /* font-size: 16px; */
     margin: 8px;
   }
 
@@ -704,12 +704,16 @@ tbody {
   }
 
   td {
-    padding: 5px;
+    padding: 2px;
   }
 
   .evento {
-    font-size: 1em;
-    padding: 3px;
+    /* font-size: 0.9em; */
+    padding: 2px;
+  }
+
+  .event-view-tabs button {
+    padding: 3px 8px;
   }
 }
 
