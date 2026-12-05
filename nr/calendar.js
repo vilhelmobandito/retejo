@@ -640,8 +640,6 @@ function getEventKey(ev) {
 
 // Kontroli ĉu evento estas ĉiam montrata
 function isAlwaysVisible(ev) {
-  if (ev.allDay) return true;
-
   const title = (ev.summary || "").trim().toLowerCase();
 
   return ALWAYS_VISIBLE_PREFIXES.some((prefix) =>
@@ -808,20 +806,21 @@ function createStarButton(ev) {
   const button = document.createElement("button");
   button.type = "button";
   button.className = "event-star";
+  button.dataset.eventKey = key;
 
   button.setAttribute(
     "aria-label",
     "Steligi la eventon: " + (ev.summary || "(Sen titolo)"),
   );
 
-  function updateButton() {
+  function updateButton(target = button) {
     const starred = starredEvents.has(key);
 
-    button.textContent = starred ? "★" : "☆";
-    button.classList.toggle("steligita", starred);
-    button.setAttribute("aria-pressed", String(starred));
+    target.textContent = starred ? "★" : "☆";
+    target.classList.toggle("steligita", starred);
+    target.setAttribute("aria-pressed", String(starred));
 
-    button.title = starred ? "Malsteligi la eventon" : "Steligi la eventon";
+    target.title = starred ? "Malsteligi la eventon" : "Steligi la eventon";
   }
 
   button.addEventListener("click", () => {
@@ -833,6 +832,12 @@ function createStarButton(ev) {
 
     saveStarredEvents();
     updateButton();
+
+    // Ĝisdatigi ĉiujn aperojn de la sama evento (ankaŭ plurtagajn)
+    document.querySelectorAll(".event-star").forEach((otherButton) => {
+      if (otherButton.dataset.eventKey === key) updateButton(otherButton);
+    });
+
     updateStarredControls();
 
     // Rekonstrui la programon nur se necese
@@ -1077,6 +1082,17 @@ function buildCalendar(events) {
             descDiv.prepend(document.createTextNode(": "));
 
             eventoDiv.appendChild(descDiv);
+          }
+
+          // Stelo dekstre de la tuttaga evento
+          const starButton = createStarButton(ev);
+          if (starButton) {
+            const content = document.createElement("div");
+            content.className = "all-day-content";
+            while (eventoDiv.firstChild) {
+              content.appendChild(eventoDiv.firstChild);
+            }
+            eventoDiv.append(content, starButton);
           }
 
           td.appendChild(eventoDiv);

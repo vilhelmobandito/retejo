@@ -903,6 +903,28 @@ tbody {
     background-color: #394c64;
     color: #f1f5f9;
   }
+
+  /* Stelo dekstre de la tuttaga evento */
+  .all-day-event .evento:has(> .event-star) {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .all-day-event .all-day-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .all-day-event .event-star {
+    flex-shrink: 0;
+    min-width: 32px;
+    min-height: 26px;
+    font-size: 26px;
+    background: transparent;
+    padding: 0;
+    margin: 0;
+  }
 }
 
 /* ================================
