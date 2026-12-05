@@ -9,7 +9,11 @@ let EVENT_START;
 let EVENT_END;
 
 // Maksimuma longeco de mallongigitaj priskriboj
-const MAX_DESCRIPTION_LENGTH = 270;
+const MAX_DESCRIPTION_LENGTH = window.matchMedia(
+  "(max-width: 992px), (pointer: coarse)",
+).matches
+  ? 200
+  : 270;
 
 async function loadConfig() {
   const response = await fetch(new URL("config.json", BASE_URL), {

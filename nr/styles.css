@@ -1,30 +1,6 @@
-/* =========================
- *  FORMATITA PRISKRIBO - NUR BAZA
- *  ========================= */
-
-.desc {
-  margin-top: 8px;
-  /*   font-size: 1em; */
-  line-height: 1.4;
-}
-
-.desc strong,
-.desc b {
-  font-weight: bold;
-}
-
-.desc em,
-.desc i {
-  font-style: italic;
-}
-
-.desc u {
-  text-decoration: underline;
-}
-
-/* =========================
-   ĜENERALA STILO
-   ========================= */
+/* ================================
+ * ĜENERALA STILO
+ * ================================ */
 
 body {
   font-family:
@@ -35,7 +11,6 @@ body {
     sans-serif;
   background: #dadcde;
   color: #1e1e1e;
-  /*   line-height: 1.5; */
   margin: 20px;
 }
 
@@ -45,7 +20,6 @@ h1 {
   letter-spacing: -0.5px;
 }
 
-/* Tabeloj */
 table {
   border-collapse: separate;
   border-spacing: 5px;
@@ -66,11 +40,7 @@ th {
 td {
   vertical-align: top;
   border: none;
-  padding: 10px;
-}
-
-tbody tr:not(:last-child) td {
-  /*   border-bottom: 1px solid #eee; */
+  padding: 7px;
 }
 
 .hora {
@@ -80,10 +50,31 @@ tbody tr:not(:last-child) td {
   width: 80px;
 }
 
-/* Eventoj */
+tbody {
+  border: 1px solid #333;
+}
+
+.malplena,
+.malplena-dekstra {
+  border: none;
+}
+
+table.day-table {
+  table-layout: fixed;
+  width: 100%;
+}
+
+table.day-table col.hour-column {
+  width: 64px;
+}
+
+/* ================================
+ * EVENTOJ KAJ FORMATITAJ PRISKRIBOJ
+ * ================================ */
+
 .evento {
   vertical-align: top;
-  padding: 5px;
+  padding: 3px;
   margin-bottom: 6px;
   font-size: 0.9em;
   height: 100%;
@@ -93,56 +84,37 @@ tbody tr:not(:last-child) td {
   font-size: 1em;
 }
 
-.evento em {
-  /*   color: #333; */
-}
-
-/* Lanes / grid de eventoj (opcia se grid estas uzata) */
 .eventos-row {
   display: grid;
   gap: 6px;
 }
 
-/* =========================
-   SUPRA BRETO
-   ========================= */
-
-.top-bar {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-  margin-bottom: 10px;
+table.day-table .evento {
+  overflow-wrap: anywhere;
 }
 
-/* Komuna stilo por butonoj kaj abonligilo */
-/* Unuigi ĉiujn butonojn kaj ligilojn de la supra breto */
-.top-bar a,
-.top-bar button {
-  all: unset; /* Forigas ĉiujn defaŭltajn stilojn de la retumilo */
-  display: inline-block; /* Kondutas sin kiel butono */
-  padding: 8px 16px;
-  border-radius: 999px; /* rondigitaj randoj */
-  background: #374151;
-  color: white;
-  font-size: 0.9em; /* uniforma grandeco */
-  font-weight: 500;
-  text-align: center;
-  cursor: default; /* normala kursoro por butonoj */
-  text-decoration: none; /* forigi substrekojn de ligiloj */
-  transition: all 0.2s ease;
-  line-height: 1.2;
-  box-sizing: border-box;
+.desc {
+  margin-top: 8px;
+  line-height: 1.4;
 }
 
-.top-bar a:hover,
-.top-bar button:hover {
-  background: #4b5a6f;
-  /*   transform: translateY(-1px); */
+.desc strong,
+.desc b {
+  font-weight: bold;
 }
 
-/* =========================
- * Koloroj                   *
- * ========================= */
+.desc em,
+.desc i {
+  font-style: italic;
+}
+
+.desc u {
+  text-decoration: underline;
+}
+
+/* ================================
+ * KOLOROJ DE LA EVENTOJ — HELA REĜIMO
+ * ================================ */
 
 .cat-e {
   background-color: #f6bf26;
@@ -150,7 +122,6 @@ tbody tr:not(:last-child) td {
 
 .cat-mangho {
   background-color: #feeeff;
-  /*   background-color: #d50000; */
   color: green;
 }
 
@@ -180,6 +151,7 @@ tbody tr:not(:last-child) td {
 .cat-matena {
   background-color: #ffd685;
 }
+
 .cat-s {
   background-color: #8e24aa;
   color: white;
@@ -200,147 +172,40 @@ tbody tr:not(:last-child) td {
   color: white;
 }
 
-/* =========================
-   MALHELA REĜIMO
-   ========================= */
+/* ================================
+ * SUPRA BRETO KAJ TEMŜANĜILO
+ * ================================ */
 
-[data-theme="dark"] body {
-  /*   background: #001c23; */
-  background: linear-gradient(to right, #0b0216, #19061f);
-  color: #e5e7eb;
+.top-bar {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 10px;
 }
 
-body::before {
-  content: "";
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: -1;
-  background:
-    radial-gradient(
-      circle at 20% 30%,
-      rgba(99, 102, 241, 0.15),
-      transparent 60%
-    ),
-    radial-gradient(circle at 80% 70%, rgba(236, 72, 153, 0.1), transparent 60%);
+.top-bar a,
+.top-bar button {
+  all: unset;
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #374151;
+  color: white;
+  font-size: 0.9em;
+  font-weight: 500;
+  text-align: center;
+  cursor: default;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  line-height: 1.2;
+  box-sizing: border-box;
 }
 
-[data-theme="dark"] body table {
-  background: #334155;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+.top-bar a:hover,
+.top-bar button:hover {
+  background: #4b5a6f;
 }
 
-[data-theme="dark"] body th {
-  background: #283343;
-}
-
-[data-theme="dark"] body .hora {
-  background: #283343;
-  color: #94a3b8;
-}
-
-/* Supra breto malhela (butono toggle + abonligilo) */
-[data-theme="dark"] body .top-bar a,
-[data-theme="dark"] body .top-bar button {
-  background-color: #2a2a2a;
-  color: #e0e0e0;
-  border-color: #555;
-}
-
-[data-theme="dark"] body .top-bar a:hover,
-[data-theme="dark"] body .top-bar button:hover {
-  background-color: #3a3a3a;
-}
-
-tbody {
-  border: 1px solid #333;
-}
-
-[data-theme="dark"] body tbody {
-  outline: 1px solid #555;
-}
-.solo-evento {
-  /*   border-right: none; */
-}
-.malplena-dekstra {
-  border: none;
-}
-
-.malplena {
-  /*  border-right: none;
-  border-left: none;
-  border-top: none;*/
-  border: none;
-}
-
-/* =========================
- * KOLOROJ Malhela reĝimo
- *  ========================= */
-
-[data-theme="dark"] body .cat-e {
-  background-color: #a37c1a;
-  color: #d0d0d0;
-}
-
-[data-theme="dark"] body .cat-mangho {
-  background-color: #5a505a;
-  color: #ffffff;
-}
-
-[data-theme="dark"] body .cat-ml {
-  background-color: #a0514a;
-  color: #d0d0d0;
-}
-
-[data-theme="dark"] body .cat-p {
-  background-color: #7a0000;
-  color: #d0d0d0;
-}
-
-[data-theme="dark"] body .cat-k {
-  background-color: #1f6d48;
-  color: #d0d0d0;
-}
-
-[data-theme="dark"] body .cat-d {
-  background-color: #993010;
-  color: #d0d0d0;
-}
-
-[data-theme="dark"] body .cat-m {
-  background-color: #02608f;
-  color: #d0d0d0;
-}
-
-[data-theme="dark"] body .cat-matena {
-  background-color: #a37d45;
-  color: #d0d0d0;
-}
-
-[data-theme="dark"] body .cat-s {
-  background-color: #5b176f;
-  color: #d0d0d0;
-}
-
-[data-theme="dark"] body .cat-mu {
-  background-color: #405294;
-  color: #d0d0d0;
-}
-
-[data-theme="dark"] body .cat-vp {
-  background-color: #2a3675;
-  color: #d0d0d0;
-}
-
-[data-theme="dark"] body .cat-ludo {
-  background-color: #5b176f;
-  color: #d0d0d0;
-}
-
-/* --- Butono por ŝanĝi temon (luno + suno) --- */
 #theme-toggle {
   position: fixed;
   top: 1rem;
@@ -375,6 +240,7 @@ tbody {
   color: #fbbf24;
   opacity: 1;
 }
+
 [data-theme="light"] #theme-toggle .ikono-luno {
   color: #6b7280;
   opacity: 0.5;
@@ -384,6 +250,7 @@ tbody {
   color: #f59e0b;
   opacity: 1;
 }
+
 [data-theme="dark"] #theme-toggle .ikono-suno {
   color: #9ca3af;
   opacity: 0.5;
@@ -398,9 +265,9 @@ tbody {
   outline-offset: 2px;
 }
 
-/* =========================
+/* ================================
  * FALDADO DE TAGOJ
- * ========================= */
+ * ================================ */
 
 .day-toggle {
   all: unset;
@@ -413,7 +280,6 @@ tbody {
   cursor: pointer;
 }
 
-/* Indikilo de la falda stato */
 .day-toggle::before {
   content: "▾";
   position: absolute;
@@ -430,21 +296,6 @@ tbody {
   outline: 2px solid currentColor;
   outline-offset: 3px;
   border-radius: 4px;
-}
-
-/* Falditaj tagoj nur sur la ekrano */
-@media screen {
-  table.day-table.faldita tbody {
-    display: none;
-  }
-
-  table.day-table.faldita {
-    margin-bottom: 8px;
-  }
-
-  .day-toggle:hover {
-    opacity: 0.8;
-  }
 }
 
 /* ================================
@@ -542,19 +393,6 @@ tbody {
 }
 
 /* ================================
- * MALHELA REĜIMO
- * ================================ */
-
-[data-theme="dark"] .event-dialog {
-  background: #242424;
-  color: #eeeeee;
-}
-
-[data-theme="dark"] .event-dialog-description a {
-  color: #90bfff;
-}
-
-/* ================================
  * LANGETOJ DE LA PROGRAMO
  * ================================ */
 
@@ -602,40 +440,6 @@ tbody {
  * STELOJ DE LA EVENTOJ
  * ================================ */
 
-/* Stelo apud la horaro */
-@media screen {
-  .event-time-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 2px 6px;
-  }
-
-  .event-time-row .event-star {
-    margin-left: auto;
-  }
-
-  /* Stelo sub la loko */
-  .event-star-bottom {
-    display: flex;
-    justify-content: center;
-    margin-top: 4px;
-  }
-
-  .event-star-bottom .event-star {
-    flex: 1 1 0;
-    min-width: 0;
-    min-height: 36px;
-    background: rgba(128, 128, 128, 0.15);
-    border-radius: 6px;
-  }
-
-  .evento {
-    overflow-wrap: anywhere;
-  }
-}
-
 .event-title-row {
   display: flex;
   align-items: flex-start;
@@ -679,54 +483,108 @@ tbody {
   border-radius: 4px;
 }
 
-/* Pli mallarĝa horokolono sur la ekrano */
+/* ================================
+ * MALHELA REĜIMO — KOMUNAJ REGULOJ
+ * ================================ */
+
+[data-theme="dark"] body {
+  background: linear-gradient(to right, #0b0216, #19061f);
+  color: #e5e7eb;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(
+      circle at 20% 30%,
+      rgba(99, 102, 241, 0.15),
+      transparent 60%
+    ),
+    radial-gradient(circle at 80% 70%, rgba(236, 72, 153, 0.1), transparent 60%);
+}
+
+[data-theme="dark"] body table {
+  background: #334155;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="dark"] body th {
+  background: #283343;
+}
+
+[data-theme="dark"] body .hora {
+  background: #283343;
+  color: #94a3b8;
+}
+
+[data-theme="dark"] body .top-bar a,
+[data-theme="dark"] body .top-bar button {
+  background-color: #2a2a2a;
+  color: #e0e0e0;
+  border-color: #555;
+}
+
+[data-theme="dark"] body .top-bar a:hover,
+[data-theme="dark"] body .top-bar button:hover {
+  background-color: #3a3a3a;
+}
+
+[data-theme="dark"] body tbody {
+  outline: 1px solid #555;
+}
+
+[data-theme="dark"] .event-dialog {
+  background: #242424;
+  color: #eeeeee;
+}
+
+[data-theme="dark"] .event-dialog-description a {
+  color: #90bfff;
+}
+
+[data-theme="dark"] .event-view-tabs button[aria-pressed="true"] {
+  border-bottom-color: #90bfff;
+}
+
+/* ================================
+ * EKRANA STILO
+ * ================================ */
+
 @media screen {
+  /* ================================
+   * Faldado kaj horokolumno
+   * ================================ */
+
+  table.day-table.faldita tbody {
+    display: none;
+  }
+
+  table.day-table.faldita {
+    margin-bottom: 8px;
+  }
+
+  .day-toggle:hover {
+    opacity: 0.8;
+  }
+
   table.day-table td.hora {
     width: 1%;
     white-space: nowrap;
     padding-left: 6px;
     padding-right: 6px;
   }
-}
 
-/* ================================
- * STILO POR POŜTELEFONOJ
- * ================================ */
+  /* ================================
+   * Ikonaj butonoj kaj fiksitaj langetoj
+   * ================================ */
 
-@media screen and (max-width: 992px), screen and (pointer: coarse) {
-  body {
-    /* font-size: 16px; */
-    margin: 8px;
-  }
-
-  table {
-    border-spacing: 3px;
-  }
-
-  td {
-    padding: 2px;
-  }
-
-  .evento {
-    /* font-size: 0.9em; */
-    padding: 2px;
-  }
-
-  .event-view-tabs button {
-    padding: 3px 8px;
-  }
-}
-
-/* ================================
- * MALHELA REĜIMO
- * ================================ */
-
-[data-theme="dark"] .event-view-tabs button[aria-pressed="true"] {
-  border-bottom-color: #90bfff;
-}
-
-/* Ikonaj butonoj por la kalendaro */
-@media screen {
   .top-bar {
     justify-content: flex-start;
     gap: 8px;
@@ -767,10 +625,7 @@ tbody {
     outline: 2px solid currentColor;
     outline-offset: 2px;
   }
-}
 
-/* Fiksi la langetojn dum rulumado */
-@media screen {
   .event-view-tabs {
     position: sticky;
     top: 0;
@@ -785,13 +640,45 @@ tbody {
   #theme-toggle {
     position: absolute;
   }
-}
 
-/* ================================
- * PLI VIVAJ KOLOROJ EN MALHELA REĜIMO
- * ================================ */
+  /* ================================
+   * Steloj de la eventoj
+   * ================================ */
 
-@media screen {
+  .event-time-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2px 6px;
+  }
+
+  .event-time-row .event-star {
+    margin-left: auto;
+  }
+
+  .event-star-bottom {
+    display: flex;
+    justify-content: center;
+    margin-top: 4px;
+  }
+
+  .event-star-bottom .event-star {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 36px;
+    background: rgba(128, 128, 128, 0.15);
+    border-radius: 6px;
+  }
+
+  .evento {
+    overflow-wrap: anywhere;
+  }
+
+  /* ================================
+   * Koloroj de la eventoj — malhela reĝimo
+   * ================================ */
+
   [data-theme="dark"] body .cat-e {
     background-color: #cfb52c;
   }
@@ -840,22 +727,18 @@ tbody {
     background-color: #7939a6;
   }
 
-  /* Pli hela teksto */
   [data-theme="dark"] body .day-table td:has(.evento) {
     color: #f1f5f9;
   }
 
-  /* Malhela teksto sur helaj fonoj */
   [data-theme="dark"] body .day-table td:is(.cat-e, .cat-mangho) {
     color: #171717;
   }
 
-  /* Blanka teksto por AT */
   [data-theme="dark"] body .day-table td.cat-matena {
     color: #ffffff;
   }
 
-  /* Neŭtralaj tabelkoloroj */
   [data-theme="dark"] body table.day-table {
     background: #1e2433;
   }
@@ -865,13 +748,11 @@ tbody {
     background: #242c3d;
     color: #cbd5e1;
   }
-}
 
-/* ================================
- * TUTTAGAJ EVENTOJ
- * ================================ */
+  /* ================================
+   * Tuttagaj eventoj
+   * ================================ */
 
-@media screen {
   table.day-table td.all-day-event {
     background-color: #dbeafe;
     color: #1e3a5f;
@@ -908,7 +789,6 @@ tbody {
     color: #f1f5f9;
   }
 
-  /* Stelo dekstre de la tuttaga evento */
   .all-day-event .evento:has(> .event-star) {
     display: flex;
     align-items: center;
@@ -932,33 +812,45 @@ tbody {
 }
 
 /* ================================
- * SAMLARĜAJ KOLUMNOJ
+ * STILO POR POŜTELEFONOJ KAJ MALLARĜAJ FENESTROJ
  * ================================ */
 
-table.day-table {
-  table-layout: fixed;
-  width: 100%;
+@media screen and (max-width: 992px), screen and (pointer: coarse) {
+  body {
+    margin: 8px;
+  }
+
+  table {
+    border-spacing: 3px;
+  }
+
+  td {
+    padding: 2px;
+  }
+
+  .evento {
+    padding: 2px;
+  }
+
+  .event-view-tabs button {
+    padding: 3px 8px;
+  }
 }
 
-table.day-table col.hour-column {
-  width: 64px;
-}
+/* ================================
+ * REGULOJ POR PRESADO (A4, 1 tago je folio)
+ * ================================ */
 
-table.day-table .evento {
-  overflow-wrap: anywhere;
-}
-
-/* =========================
- *   REGULOJ POR PRESADO (A4, 1 tago je folio)
- *   ========================= */
 @media print {
-  /* Devigi A4 landscape */
+  /* Formato kaj marĝenoj de A4 */
+
   @page {
     size: A4 landscape;
     margin: 5mm;
   }
 
   /* Kaŝi kontrolojn kaj elementojn ne necesajn dum presado */
+
   .top-bar,
   #icsFile,
   #theme-toggle,
@@ -974,6 +866,7 @@ table.day-table .evento {
   }
 
   /* Devigi kolorojn de "hela reĝimo" dum presado */
+
   body {
     background: #ffffff !important;
     color: #000000 !important;
@@ -983,22 +876,21 @@ table.day-table .evento {
   }
 
   /* Tabeloj - baza stilo */
+
   table {
-    /* border-collapse: collapse !important; */
     border: 1px solid #333 !important;
     width: 100% !important;
-    /* page-break-after: always !important; */ /* FORIGITA - tio kaŭzis la problemon */
   }
 
   th,
   td {
     border: 1px solid #333 !important;
-    padding: 2px !important;
     vertical-align: top !important;
     background-color: #ffffff !important;
     color: #000000 !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
+    padding: 1px !important;
   }
 
   th {
@@ -1008,37 +900,43 @@ table.day-table .evento {
   }
 
   /* Kolono de horo */
+
   .hora {
     background-color: #f7f7f7 !important;
     color: #000 !important;
-    font-size: 13px !important;
-    padding: 2px !important;
+    width: 55px !important;
+    font-size: 11px !important;
+    padding: 1px !important;
   }
 
   /* Eventoj */
+
   .evento {
     vertical-align: top !important;
-    padding: 2px !important;
+    height: auto !important;
+    padding: 1px !important;
     margin: 0 !important;
-    font-size: 12px !important; /* más compacta */
-    line-height: 1.2 !important;
+    font-size: 10px !important;
+    line-height: 1.1 !important;
   }
 
   .evento strong {
-    font-size: 12px !important;
+    font-size: 10px !important;
   }
 
   .evento em {
-    font-size: 11px !important;
     color: #333 !important;
+    font-size: 9px !important;
   }
 
   /* kaŝi priskribojn */
+
   .evento .desc {
     display: none !important;
   }
 
   /* Presi priskribojn de tuttagaj eventoj */
+
   .all-day-event {
     padding: 2px 5px !important;
   }
@@ -1057,9 +955,8 @@ table.day-table .evento {
     white-space: normal;
   }
 
-  /* Por ke la vicoj okupu la tutan alton,
-   oni simple lasas la retumilon distribui
-   la spacon aŭtomate */
+  /* Ĉiu tago en sia propra folio */
+
   table.day-table {
     height: 198mm !important;
     max-height: 198mm !important;
@@ -1068,9 +965,12 @@ table.day-table .evento {
     page-break-before: auto;
     margin-bottom: 0 !important;
     box-shadow: none !important;
+    width: 100% !important;
+    border-spacing: 3px 1px !important;
   }
 
-  /* La vicoj aŭtomate streĉiĝos por plenigi la alton */
+  /* Aŭtomata distribuo de la vicoj */
+
   table.day-table tbody {
     height: auto !important;
     display: table-row-group !important;
@@ -1080,13 +980,15 @@ table.day-table .evento {
     height: auto !important;
   }
 
-  /* Tio ĉi estas kio igas la vicojn okupi la disponeblan spacon */
+  /* Neniu aldona vico fine de la tabelo */
+
   table.day-table tbody:after {
     content: "" !important;
-    display: none !important; /* Ni ne bezonas trukojn */
+    display: none !important;
   }
 
   /* Eviti ke vicoj disiĝu inter paĝoj */
+
   table,
   thead,
   tbody,
@@ -1097,14 +999,16 @@ table.day-table .evento {
     break-inside: avoid !important;
   }
 
-  /* ALDONITA - Devigi ke la thead montriĝu kompleta en ĉiu paĝo */
+  /* Konservi la tabelkapon */
+
   thead {
     display: table-header-group !important;
     page-break-after: avoid !important;
     break-after: avoid !important;
   }
 
-  /* ALDONITA - Certigi ke la unua vico de thead ĉiam estu videbla */
+  /* Kompakta tabelkapo */
+
   table.day-table thead tr {
     height: 1px !important;
     page-break-inside: avoid !important;
@@ -1113,25 +1017,14 @@ table.day-table .evento {
     break-after: avoid !important;
   }
 
-  /* Ĉiu tabelo (ĉiu tago) en sia propra paĝo */
-  table.day-table {
-    /* page-break-after: always; */ /* Ĝi jam estas supre */
-    /* break-after: page; */
-    width: 100% !important;
-    border-spacing: 5px 1px !important;
-  }
-
   .malplena,
   .malplena-dekstra {
     padding: 0 !important;
-  }
-
-  .malplena-dekstra,
-  .malplena {
     border: none !important;
   }
 
   /* Forigi la internan kadron de la tabelo */
+
   table.day-table thead,
   table.day-table tbody {
     border: none !important;
@@ -1139,6 +1032,7 @@ table.day-table .evento {
   }
 
   /* Presi ĉiujn tagojn sen faldindikiloj */
+
   .day-toggle::before {
     display: none !important;
   }
@@ -1149,40 +1043,6 @@ table.day-table .evento {
 
   .event-title-row {
     display: block !important;
-  }
-  /* ================================
- * KOMPAKTIGI LA PRESITAN PROGRAMON
- * ================================ */
-
-  table.day-table {
-    border-spacing: 3px 1px !important;
-  }
-
-  th,
-  td {
-    padding: 1px !important;
-  }
-
-  .hora {
-    width: 55px !important;
-    font-size: 11px !important;
-    padding: 1px !important;
-  }
-
-  .evento {
-    height: auto !important;
-    padding: 1px !important;
-    margin: 0 !important;
-    font-size: 10px !important;
-    line-height: 1.1 !important;
-  }
-
-  .evento strong {
-    font-size: 10px !important;
-  }
-
-  .evento em {
-    font-size: 9px !important;
   }
 
   table.day-table col.hour-column {

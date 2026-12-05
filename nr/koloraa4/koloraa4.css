@@ -235,6 +235,37 @@ table.day-table .evento {
   overflow-wrap: anywhere;
 }
 
+/* ================================
+ * TUTTAGAJ EVENTOJ SUR LA EKRANO
+ * ================================ */
+
+@media screen {
+  table.day-table td.all-day-event {
+    background-color: #dbeafe;
+    color: #1e3a5f;
+    padding: 4px 10px;
+    overflow-wrap: anywhere;
+  }
+
+  .all-day-event .evento {
+    height: auto;
+    margin: 0;
+    padding: 0;
+  }
+
+  .all-day-event .desc {
+    display: inline;
+    margin: 0;
+  }
+
+  .all-day-event .desc :is(p, div, ul, ol, li, pre) {
+    display: inline;
+    margin: 0;
+    padding: 0;
+    white-space: normal;
+  }
+}
+
 /* =========================
  * REGULOJ POR PRESADO (A4, 1 tago je folio)
  * ========================= */
