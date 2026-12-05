@@ -12,15 +12,21 @@ const projectsData = [
         subdomain: "printempe.retejo.org",
         url: "https://printempe.retejo.org/",
       },
+      {
+        subdomain: "Kiel uzi la programon?",
+        url: "https://retejo.org/programo/",
+      },
     ],
     description:
-      "<strong>Sistemo por moderna administrado de programoj ĉe eventoj</strong><br><br>" +
-      "Tiu ĉi projekto proponas novan fundamentan aliron al kiel oni kreas, distribuas kaj ĝisdatigas eventajn programojn. Anstataŭ la tradicia metodo (fiksi statikan tabelon en retejon, aŭ dissendi PDF-dosieron al partoprenantoj), la sistemo metas la kalendaron en la centron de la tuta procezo.<br><br>" +
-      "<strong>Por organizantoj:</strong> Oni administras la programon rekte per sia kutima kalendara programo (Thunderbird, Outlook, Apple Calendar, Google Calendar aŭ simila). Ĉiu evento estas simpla kalendara ero: oni enmetas titolon, lokon, komencan kaj finan horaron, kaj priskribon. Se io ŝanĝiĝas (ekzemple, salono aŭ horo), oni ĝisdatigas la eventon en la kalendaro, kaj ĉio aŭtomate sinkroniĝas. Neniu bezonas krei novan PDF-dosieron aŭ resendi tabelon retpoŝte.<br><br>" +
-      "<strong>Por partoprenantoj:</strong> La retejo aŭtomate legas la kalendaron kaj prezentas la programon en klara, homlegebla tabelo. La tabelo ĝisdatiĝas aŭtomate kiam la kalendaro ŝanĝiĝas. Ĝi estas same alirebla per komputilo aŭ poŝtelefono.<br><br>" +
-      "Krome, oni povas <strong>aboni la kalendaron</strong> per sia preferata aplikaĵo (Google Calendar, Apple Calendar, Outlook, ktp). Tiel la tuta programo aperas rekte en la kalendara aplikaĵo (poŝtelefone aŭ komputile), kun aŭtomataj ĝisdatigoj kiam ajn okazas ŝanĝo.<br><br>" +
-      "<strong>La avantaĝoj:</strong> Administrantoj ŝparas tempon, ĉar anstataŭ labori en pluraj iloj, ili uzas nur unu. Partoprenantoj ricevas fidindajn, ĉiam ĝisdatigitajn informojn rekte en siaj aparatoj. La sistemo forigas la bezonon mane aldoni eventojn al persona kalendaro kaj evitas la konfuzon kun pluraj versioj de la sama programo.<br><br>" +
-      "La celo estas simpligi la organizan laboron kaj samtempe plibonigi la sperton de ĉiuj partoprenantoj.",
+      "<strong>Sistemo por moderna administrado de eventaj programoj</strong><br><br>" +
+      "Tiu ĉi sistemo simpligas la kreadon, distribuadon kaj ĝisdatigadon de eventaj programoj. Anstataŭ administri statikajn tabelojn kaj plurajn PDF-dosierojn, oni uzas unu solan kalendaron kiel fonton de la tuta programo.<br><br>" +
+      "<strong>Por organizantoj:</strong> La programo estas administrata rekte per kutima kalendara aplikaĵo, ekzemple Thunderbird, Outlook, Apple Calendar aŭ Google Calendar. Ĉiu programero estas kalendara ero kun titolo, loko, horaro kaj priskribo. Ĉiuj ŝanĝoj aŭtomate aperas en la reta programo.<br><br>" +
+      "<strong>Por partoprenantoj:</strong> La programo aperas en klara, kolora kaj interaga tabelo, adaptebla al komputiloj, tabulkomputiloj kaj poŝtelefonoj. Oni povas faldi kaj malfaldi tagojn, legi plenajn priskribojn kaj elekti inter hela kaj malhela reĝimo.<br><br>" +
+      "<strong>Persona programo:</strong> Per steligado de interesaj programeroj ĉiu partoprenanto povas krei propran programon. La elektoj konserviĝas en la retumilo sen bezono registriĝi.<br><br>" +
+      "<strong>Retaplikaĵo:</strong> La programo estas instalebla en poŝtelefono kaj rekte alirebla de la hejma ekrano, simile al ordinara aplikaĵo.<br><br>" +
+      "<strong>Kalendara abono:</strong> Oni povas aboni la programon per sia preferata kalendara aplikaĵo aŭ elŝuti ĝin kiel ICS-dosieron.<br><br>" +
+      "<strong>Presado:</strong> La programo estas presebla en tri formatoj: nigrablanka A4, kolora A4 kaj kolora A3. La aranĝo aŭtomate adaptiĝas al la enhavo, kun unu tago sur ĉiu paĝo.<br><br>" +
+      "La celo estas simpligi la organizan laboron kaj doni al la partoprenantoj praktikan, flekseblan kaj ĉiam ĝisdatigatan programon.",
     image: "printempe/favicon/favicon.svg",
     imageEmoji: "📅",
   },

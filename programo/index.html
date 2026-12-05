@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="eo" data-temo="hela">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Programo</title>
+    <link rel="icon" href="favicon/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="icon"
+      href="favicon/favicon.ico"
+      sizes="any"
+      type="image/x-icon"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="192x192"
+      href="favicon/android-chrome-192.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="512x512"
+      href="favicon/android-chrome-512.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="120x120"
+      href="favicon/apple-touch-icon-120.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="favicon/apple-touch-icon-180.png"
+    />
+    <script>
+      // Apliku la temon antaŭ ol la paĝo pentriĝas (evitas fulmon)
+      (function () {
+        var konservita = localStorage.getItem("temo");
+        var preferasMalhela = window.matchMedia(
+          "(prefers-color-scheme: dark)",
+        ).matches;
+        var temo = konservita || (preferasMalhela ? "malhela" : "hela");
+        document.documentElement.setAttribute("data-temo", temo);
+      })();
+    </script>
+    <link rel="stylesheet" href="stilo.css" />
+  </head>
+  <body>
+    <a
+      id="download-md"
+      href="programo.md"
+      download="programo.md"
+      aria-label="Elŝuti la originalan Markdown-dosieron"
+      title="Elŝuti la originalan Markdown-dosieron (programo.md)"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+        <polyline points="7 10 12 15 17 10" />
+        <line x1="12" y1="15" x2="12" y2="3" />
+      </svg>
+    </a>
+    <button id="theme-toggle" aria-label="Ŝanĝi koloron"></button>
+    <main id="enhavo">
+      <p>Ŝargante la dokumenton…</p>
+    </main>
+
+    <script src="showdown.js"></script>
+    <script src="md-konvertilo.js"></script>
+    <script src="temo.js"></script>
+  </body>
+</html>
