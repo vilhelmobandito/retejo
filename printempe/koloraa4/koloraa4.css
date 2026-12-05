@@ -190,55 +190,20 @@ tbody tr:not(:last-child) td {
   color: white;
 }
 
-.cat-ludo {
-  background-color: #8e24aa;
+.cat-mu {
+  background-color: #6074cc;
   color: white;
 }
 
-/* =========================
-   MALHELA REĜIMO
-   ========================= */
-
-body.dark {
-  /*   background: #001c23; */
-  background: #0f172a;
-  color: #e5e7eb;
-}
-
-body.dark table {
-  background: #334155;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
-}
-
-body.dark th {
-  background: #283343;
-}
-
-body.dark .hora {
-  background: #283343;
-  color: #94a3b8;
-}
-
-/* Supra breto malhela (butono toggle + abonligilo) */
-body.dark .top-bar a,
-body.dark .top-bar button {
-  background-color: #2a2a2a;
-  color: #e0e0e0;
-  border-color: #555;
-}
-
-body.dark .top-bar a:hover,
-body.dark .top-bar button:hover {
-  background-color: #3a3a3a;
+.cat-ludo {
+  background-color: #8e24aa;
+  color: white;
 }
 
 tbody {
   border: 1px solid #333;
 }
 
-body.dark tbody {
-  outline: 1px solid #555;
-}
 .solo-evento {
   /*   border-right: none; */
 }
@@ -253,68 +218,58 @@ body.dark tbody {
   border: none;
 }
 
-/* =========================
- * KOLOROJ Malhela reĝimo
- *  ========================= */
+/* ================================
+ * SAMLARĜAJ KOLUMNOJ
+ * ================================ */
 
-body.dark .cat-e {
-  background-color: #a37c1a;
-  color: #d0d0d0;
+table.day-table {
+  table-layout: fixed;
+  width: 100%;
 }
 
-body.dark .cat-mangho {
-  background-color: #5a505a;
-  color: #ffffff;
+table.day-table col.hour-column {
+  width: 64px;
 }
 
-body.dark .cat-ml {
-  background-color: #a0514a;
-  color: #d0d0d0;
+table.day-table .evento {
+  overflow-wrap: anywhere;
 }
 
-body.dark .cat-p {
-  background-color: #7a0000;
-  color: #d0d0d0;
-}
+/* ================================
+ * TUTTAGAJ EVENTOJ SUR LA EKRANO
+ * ================================ */
 
-body.dark .cat-k {
-  background-color: #1f6d48;
-  color: #d0d0d0;
-}
+@media screen {
+  table.day-table td.all-day-event {
+    background-color: #dbeafe;
+    color: #1e3a5f;
+    padding: 4px 10px;
+    overflow-wrap: anywhere;
+  }
 
-body.dark .cat-d {
-  background-color: #993010;
-  color: #d0d0d0;
-}
+  .all-day-event .evento {
+    height: auto;
+    margin: 0;
+    padding: 0;
+  }
 
-body.dark .cat-m {
-  background-color: #02608f;
-  color: #d0d0d0;
-}
+  .all-day-event .desc {
+    display: inline;
+    margin: 0;
+  }
 
-body.dark .cat-matena {
-  background-color: #a37d45;
-  color: #d0d0d0;
-}
-
-body.dark .cat-s {
-  background-color: #5b176f;
-  color: #d0d0d0;
-}
-
-body.dark .cat-vp {
-  background-color: #2a3675;
-  color: #d0d0d0;
-}
-
-body.dark .cat-ludo {
-  background-color: #5b176f;
-  color: #d0d0d0;
+  .all-day-event .desc :is(p, div, ul, ol, li, pre) {
+    display: inline;
+    margin: 0;
+    padding: 0;
+    white-space: normal;
+  }
 }
 
 /* =========================
- *   REGULOJ POR PRESADO (A4, 1 tago je folio)
- *   ========================= */
+ * REGULOJ POR PRESADO (A4, 1 tago je folio)
+ * ========================= */
+
 @media print {
   /* Devigi A4 landscape */
   @page {
@@ -325,7 +280,6 @@ body.dark .cat-ludo {
   /* Kaŝi kontrolojn kaj elementojn ne necesajn dum presado */
   .top-bar,
   #icsFile,
-  #toggleTheme,
   #subscribeICS,
   h1 {
     display: none !important;
@@ -336,25 +290,21 @@ body.dark .cat-ludo {
     background: #ffffff !important;
     color: #000000 !important;
     font-size: 13px !important;
-    /* margin: 0 !important;
-    padding: 0 !important; */
+    margin: 0 !important;
+    padding: 0 !important;
   }
 
   /* Tabeloj - baza stilo */
   table {
-    /* border-collapse: collapse !important; */
-    /*     border: 1px solid #333 !important; */
+    border: none !important;
     width: 100% !important;
-    /* page-break-after: always !important; */ /* QUITADO - esto causaba el problema */
   }
 
   th,
   td {
-    /*     border: 1px solid #333 !important; */
+    border: none !important;
     padding: 2px !important;
     vertical-align: top !important;
-    /*     background-color: #ffffff !important; */
-    /*     color: #000000 !important; */
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
@@ -388,33 +338,57 @@ body.dark .cat-ludo {
 
   .evento em {
     font-size: 11px !important;
-    /*     color: #333 !important; */
   }
 
   /* kaŝi priskribojn */
   .evento .desc {
-    /*     display: none !important; */
+    display: none !important;
+  }
+
+  /* Presi priskribojn de tuttagaj eventoj */
+  .all-day-event {
+    background-color: #dbeafe !important;
+    color: #1e3a5f !important;
+    padding: 2px 5px !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .all-day-event .desc {
+    display: inline !important;
+    margin: 0 !important;
+    font-weight: normal;
+    line-height: 1.2;
+  }
+
+  .all-day-event .desc :is(p, div, ul, ol, li, pre) {
+    display: inline;
+    margin: 0;
+    padding: 0;
+    white-space: normal;
   }
 
   /* Por ke la vicoj okupu la tutan alton,
    oni simple lasas la retumilon distribui
    la spacon aŭtomate */
   table.day-table {
-    height: 180mm !important; /* Alteco totala disponebla (210mm - 2*10mm de margen) */
-    max-height: 180mm !important;
-    display: table !important; /* Oni certigu ke ĝi estu normala tabelo */
+    height: 198mm !important;
+    max-height: 198mm !important;
+    display: table !important;
     page-break-after: always;
     page-break-before: auto;
+    margin-bottom: 0 !important;
+    box-shadow: none !important;
   }
 
   /* La vicoj aŭtomate streĉiĝos por plenigi la alton */
   table.day-table tbody {
-    height: 100% !important;
+    height: auto !important;
     display: table-row-group !important;
   }
 
-  table.day-table tr {
-    height: auto !important; /* Ni lasas la retumilon kalkuli */
+  table.day-table tbody tr {
+    height: auto !important;
   }
 
   /* Tio ĉi estas kio igas la vicojn okupi la disponeblan spacon */
@@ -442,7 +416,8 @@ body.dark .cat-ludo {
   }
 
   /* ALDONITA - Certigi ke la unua vico de thead ĉiam estu videbla */
-  thead tr {
+  table.day-table thead tr {
+    height: 1px !important;
     page-break-inside: avoid !important;
     break-inside: avoid !important;
     page-break-after: avoid !important;
@@ -454,6 +429,7 @@ body.dark .cat-ludo {
     /* page-break-after: always; */ /* Ĝi jam estas supre */
     /* break-after: page; */
     width: 100% !important;
+    border-spacing: 5px 1px !important;
   }
 
   .malplena,
@@ -464,5 +440,51 @@ body.dark .cat-ludo {
   .malplena-dekstra,
   .malplena {
     border: none !important;
+  }
+
+  /* Forigi la internan kadron de la tabelo */
+  table.day-table thead,
+  table.day-table tbody {
+    border: none !important;
+    outline: none !important;
+  }
+
+  /* ================================
+ * KOMPAKTIGI LA PRESITAN PROGRAMON
+ * ================================ */
+
+  table.day-table {
+    border-spacing: 3px 1px !important;
+  }
+
+  th,
+  td {
+    padding: 1px !important;
+  }
+
+  .hora {
+    width: 55px !important;
+    font-size: 11px !important;
+    padding: 1px !important;
+  }
+
+  .evento {
+    height: auto !important;
+    padding: 1px !important;
+    margin: 0 !important;
+    font-size: 10px !important;
+    line-height: 1.1 !important;
+  }
+
+  .evento strong {
+    font-size: 10px !important;
+  }
+
+  .evento em {
+    font-size: 9px !important;
+  }
+
+  table.day-table col.hour-column {
+    width: 55px;
   }
 }
