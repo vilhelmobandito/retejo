@@ -468,7 +468,7 @@ table.day-table td.all-day-event {
   /* Presado de tuttagaj eventoj */
 
   table.day-table td.all-day-event {
-    background-color: #dbeafe !important;
+    background-color: #f9e1b6 !important;
     color: #1e3a5f !important;
     padding: 2px 5px !important;
     print-color-adjust: exact;
