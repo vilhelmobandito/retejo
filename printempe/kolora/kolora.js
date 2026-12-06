@@ -428,7 +428,10 @@ function buildCalendar(events) {
 
       // Tuttagaj eventoj: DTEND estas ekskluziva
       if (ev.allDay) {
-        const startDay = ev.start.replace(/^(\d{4})(\d{2})(\d{2})$/, "$1-$2-$3");
+        const startDay = ev.start.replace(
+          /^(\d{4})(\d{2})(\d{2})$/,
+          "$1-$2-$3",
+        );
         const endDay = ev.end
           ? ev.end.replace(/^(\d{4})(\d{2})(\d{2})$/, "$1-$2-$3")
           : nextCalendarDay(startDay);
@@ -694,10 +697,12 @@ function buildCalendar(events) {
                 colorClass = "cat-mu";
               else if (startsWithInsensitive(title, "VP:"))
                 colorClass = "cat-vp";
-              else if (startsWithInsensitive(title, "ludo:"))
+              else if (startsWithInsensitive(title, "Ludo:"))
                 colorClass = "cat-ludo";
+              else if (startsWithInsensitive(title, "Bruligo"))
+                colorClass = "cat-bruligo";
 
-              // Apliki klason al TD
+              // Apliki class al TD
               if (colorClass) td.classList.add(colorClass);
 
               // 1. Titolo

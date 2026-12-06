@@ -172,6 +172,16 @@ table.day-table .evento {
   color: #1e1e1e;
 }
 
+.cat-bruligo {
+  background-color: #000000;
+  color: #ff0000;
+}
+
+/* .cat-bruligo {
+  background-color: #171717;
+  color: #ff4500;
+} */
+
 /* ================================
  * SUPRA BRETO KAJ TEMŜANĜILO
  * ================================ */
@@ -727,6 +737,10 @@ body::before {
     background-color: #007584;
   }
 
+  [data-theme="dark"] body .cat-bruligo {
+    background-color: #700020;
+  }
+
   [data-theme="dark"] body .day-table td:has(.evento) {
     color: #f1f5f9;
   }
@@ -737,6 +751,10 @@ body::before {
 
   [data-theme="dark"] body .day-table td.cat-matena {
     color: #ffffff;
+  }
+
+  [data-theme="dark"] body .day-table td.cat-bruligo {
+    color: #ffd640;
   }
 
   [data-theme="dark"] body table.day-table {
