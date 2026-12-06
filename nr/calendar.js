@@ -1184,7 +1184,7 @@ function buildCalendar(events) {
                 colorClass = "cat-mu";
               else if (startsWithInsensitive(title, "VP:"))
                 colorClass = "cat-vp";
-              else if (startsWithInsensitive(title, "ludo:"))
+              else if (startsWithInsensitive(title, "Ludo:"))
                 colorClass = "cat-ludo";
 
               // Apliki class al TD

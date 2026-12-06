@@ -150,7 +150,7 @@ td {
 }
 
 .cat-ml {
-  background-color: #e67c73;
+  background-color: #ee80bf;
 }
 
 .cat-p {
@@ -173,7 +173,7 @@ td {
 }
 
 .cat-matena {
-  background-color: #ffd685;
+  background-color: #d8b4fe;
 }
 
 .cat-s {
@@ -192,8 +192,8 @@ td {
 }
 
 .cat-ludo {
-  background-color: #8e24aa;
-  color: white;
+  background-color: #00d0dc;
+  color: #1e1e1e;
 }
 
 /* =========================
@@ -219,7 +219,7 @@ tbody {
  * ================================ */
 
 table.day-table td.all-day-event {
-  background-color: #dbeafe;
+  background-color: #f9e1b6;
   color: #1e3a5f;
   padding: 4px 10px;
   overflow-wrap: anywhere;
@@ -468,7 +468,7 @@ table.day-table td.all-day-event {
   /* Presado de tuttagaj eventoj */
 
   table.day-table td.all-day-event {
-    background-color: #dbeafe !important;
+    background-color: #f9e1b6 !important;
     color: #1e3a5f !important;
     padding: 2px 5px !important;
     print-color-adjust: exact;

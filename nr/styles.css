@@ -168,8 +168,8 @@ table.day-table .evento {
 }
 
 .cat-ludo {
-  background-color: #8e24aa;
-  color: white;
+  background-color: #00d0dc;
+  color: #1e1e1e;
 }
 
 /* ================================
@@ -724,7 +724,7 @@ body::before {
   }
 
   [data-theme="dark"] body .cat-ludo {
-    background-color: #7939a6;
+    background-color: #007584;
   }
 
   [data-theme="dark"] body .day-table td:has(.evento) {
