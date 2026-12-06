@@ -4,7 +4,7 @@
 
 .desc {
   margin-top: 8px;
-  /*   font-size: 1em; */
+
   line-height: 1.4;
 }
 
@@ -69,10 +69,6 @@ td {
   padding: 10px;
 }
 
-tbody tr:not(:last-child) td {
-  /*   border-bottom: 1px solid #eee; */
-}
-
 .hora {
   background: #f9fafb;
   font-weight: 600;
@@ -91,10 +87,6 @@ tbody tr:not(:last-child) td {
 
 .evento strong {
   font-size: 1em;
-}
-
-.evento em {
-  /*   color: #333; */
 }
 
 /* Lanes / grid de eventoj (opcia se grid estas uzata) */
@@ -200,13 +192,15 @@ tbody tr:not(:last-child) td {
   color: #1e1e1e;
 }
 
+.cat-bruligo {
+  background-color: #ff9f1c;
+  color: #b30000;
+}
+
 tbody {
   border: 1px solid #333;
 }
 
-.solo-evento {
-  /*   border-right: none; */
-}
 .malplena-dekstra {
   border: none;
 }
