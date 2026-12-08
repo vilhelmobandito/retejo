@@ -55,19 +55,19 @@ Per la menuo de via poŝtelefona retumilo vi povas aldoni la programon al la hej
 
 ### Ekz. paŝoj por instali ĝin per Chrome
 
-- Paŝo 1:
+#### Paŝo 1:
 
 ![Paŝo 1](images/09.png)
 
-- Paŝo 2:
+#### Paŝo 2:
 
 ![Paŝo 2](images/10.png)
 
-- Paŝo 3:
+#### Paŝo 3:
 
 ![Paŝo 3](images/11.png)
 
-- Paŝo 4:
+#### Paŝo 4:
 
 ![Paŝo 4](images/12.png)
 
