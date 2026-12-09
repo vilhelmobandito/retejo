@@ -1,11 +1,42 @@
 // konvertilo.js
-// Legas truko.md, konvertas ĝin per Showdown
+// Legas enhavo.md, konvertas ĝin per Showdown
 // kaj enigas la rezulton en <main id="enhavo">.
 
 (function () {
   "use strict";
 
-  const DOSIERO = "programo.md";
+  const DOSIERO = "enhavo.md";
+
+  // Nomo de la dosierujo
+  const DOSIERUJO = decodeURIComponent(
+    window.location.pathname
+      .replace(/\/index\.html$/, "/")
+      .split("/")
+      .filter(Boolean)
+      .pop() || "dokumento",
+  );
+
+  // Aŭtomata titolo laŭ la dosierujo
+  const AUTOMATA_TITOLO =
+    DOSIERUJO.charAt(0).toUpperCase() + DOSIERUJO.slice(1);
+
+  // Uzi la propran titolon, se ĝi ekzistas
+  const TITOLO = document.title.trim() || AUTOMATA_TITOLO;
+
+  document.title = TITOLO;
+
+  // Dosiernomo por elŝutado
+  const ELSHUTA_NOMO = TITOLO.toLowerCase() + ".md";
+
+  // Aŭtomate agordi la elŝutbutonon
+  const elshutButono = document.getElementById("download-md");
+
+  if (elshutButono) {
+    elshutButono.href = DOSIERO;
+    elshutButono.download = ELSHUTA_NOMO;
+    elshutButono.title =
+      "Elŝuti la originalan Markdown-dosieron (" + ELSHUTA_NOMO + ")";
+  }
 
   const KONVERTILO = new showdown.Converter({
     tables: true,
