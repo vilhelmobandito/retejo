@@ -320,13 +320,23 @@ body {
   color: #e9d5ff;
 }
 
-/* Footer */
-.footer {
+/* --- Piedlinio --- */
+#piedlinio {
+  margin-top: 2rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--border-color);
   text-align: center;
-  padding-top: 2rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-  color: #6b7280;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: #555;
+}
+
+#piedlinio a {
+  color: inherit;
+}
+
+[data-theme="dark"] #piedlinio {
+  color: #aaa;
 }
 
 /* Animacioj */

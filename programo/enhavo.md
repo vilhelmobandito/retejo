@@ -79,3 +79,8 @@ Kopiu la kalendaran ligilon por aboni la programon en via kalendara programo aŭ
 ![Butonoj por kopii kaj elŝuti la kalendaron](images/13.png)
 
 
+---
+
+© 2026 Vilhelmo Badino
+
+Ĉi tiu dokumento estas publikigita laŭ la permesilo <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.

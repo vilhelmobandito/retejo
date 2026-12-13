@@ -261,25 +261,54 @@ table.day-table .evento {
 }
 
 /* =========================
+ * PIEDLINIO
+ * ========================= */
+
+#piedlinio {
+  margin-top: 2rem;
+  padding: 1rem 0;
+  border-top: 1px solid rgba(128, 128, 128, 0.4);
+  text-align: center;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: #555;
+}
+
+#piedlinio a {
+  color: inherit;
+}
+
+/* =========================
  * REGULOJ POR PRESADO (A4, 1 tago je folio)
  * ========================= */
 
 @media print {
-  /* Devigi A4 landscape */
+  /* Formato kaj marĝenoj de A4 */
+
   @page {
     size: A4 landscape;
     margin: 5mm;
   }
 
   /* Kaŝi kontrolojn kaj elementojn ne necesajn dum presado */
+
   .top-bar,
   #icsFile,
+  #theme-toggle,
   #subscribeICS,
+  .event-dialog,
+  .event-dialog::backdrop,
+  .description-read-more,
+  .event-view-tabs,
+  .event-star,
+  #noStarredEvents,
+  #piedlinio,
   h1 {
     display: none !important;
   }
 
   /* Devigi kolorojn de "hela reĝimo" dum presado */
+
   body {
     background: #ffffff !important;
     color: #000000 !important;
@@ -289,18 +318,19 @@ table.day-table .evento {
   }
 
   /* Tabeloj - baza stilo */
+
   table {
-    border: none !important;
+    border: 1px solid transparent !important;
     width: 100% !important;
   }
 
   th,
   td {
-    border: none !important;
-    padding: 2px !important;
+    border: 1px solid transparent !important;
     vertical-align: top !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
+    padding: 1px !important;
   }
 
   th {
@@ -310,42 +340,46 @@ table.day-table .evento {
   }
 
   /* Kolono de horo */
+
   .hora {
     background-color: #f7f7f7 !important;
     color: #000 !important;
-    font-size: 13px !important;
-    padding: 2px !important;
+    width: 55px !important;
+    font-size: 11px !important;
+    padding: 1px !important;
   }
 
   /* Eventoj */
+
   .evento {
     vertical-align: top !important;
-    padding: 2px !important;
+    height: auto !important;
+    padding: 1px !important;
     margin: 0 !important;
-    font-size: 12px !important; /* más compacta */
-    line-height: 1.2 !important;
+    font-size: 10px !important;
+    line-height: 1.1 !important;
   }
 
   .evento strong {
-    font-size: 12px !important;
+    font-size: 10px !important;
   }
 
   .evento em {
-    font-size: 11px !important;
+    font-size: 9px !important;
   }
 
   /* kaŝi priskribojn */
+
   .evento .desc {
     display: none !important;
   }
 
   /* Presi priskribojn de tuttagaj eventoj */
+
   .all-day-event {
     background-color: #f9e1b6 !important;
     color: #1e3a5f !important;
     padding: 2px 5px !important;
-    print-color-adjust: exact;
-    -webkit-print-color-adjust: exact;
   }
 
   .all-day-event .desc {
@@ -362,9 +396,8 @@ table.day-table .evento {
     white-space: normal;
   }
 
-  /* Por ke la vicoj okupu la tutan alton,
-   oni simple lasas la retumilon distribui
-   la spacon aŭtomate */
+  /* Ĉiu tago en sia propra folio */
+
   table.day-table {
     height: 198mm !important;
     max-height: 198mm !important;
@@ -373,9 +406,12 @@ table.day-table .evento {
     page-break-before: auto;
     margin-bottom: 0 !important;
     box-shadow: none !important;
+    width: 100% !important;
+    border-spacing: 3px 1px !important;
   }
 
-  /* La vicoj aŭtomate streĉiĝos por plenigi la alton */
+  /* Aŭtomata distribuo de la vicoj */
+
   table.day-table tbody {
     height: auto !important;
     display: table-row-group !important;
@@ -385,13 +421,15 @@ table.day-table .evento {
     height: auto !important;
   }
 
-  /* Tio ĉi estas kio igas la vicojn okupi la disponeblan spacon */
+  /* Neniu aldona vico fine de la tabelo */
+
   table.day-table tbody:after {
     content: "" !important;
-    display: none !important; /* Ni ne bezonas trukojn */
+    display: none !important;
   }
 
   /* Eviti ke vicoj disiĝu inter paĝoj */
+
   table,
   thead,
   tbody,
@@ -402,14 +440,16 @@ table.day-table .evento {
     break-inside: avoid !important;
   }
 
-  /* ALDONITA - Devigi ke la thead montriĝu kompleta en ĉiu paĝo */
+  /* Konservi la tabelkapon */
+
   thead {
     display: table-header-group !important;
     page-break-after: avoid !important;
     break-after: avoid !important;
   }
 
-  /* ALDONITA - Certigi ke la unua vico de thead ĉiam estu videbla */
+  /* Kompakta tabelkapo */
+
   table.day-table thead tr {
     height: 1px !important;
     page-break-inside: avoid !important;
@@ -418,64 +458,32 @@ table.day-table .evento {
     break-after: avoid !important;
   }
 
-  /* Ĉiu tabelo (ĉiu tago) en sia propra paĝo */
-  table.day-table {
-    /* page-break-after: always; */ /* Ĝi jam estas supre */
-    /* break-after: page; */
-    width: 100% !important;
-    border-spacing: 5px 1px !important;
-  }
-
   .malplena,
   .malplena-dekstra {
     padding: 0 !important;
-  }
-
-  .malplena-dekstra,
-  .malplena {
     border: none !important;
   }
 
   /* Forigi la internan kadron de la tabelo */
+
   table.day-table thead,
   table.day-table tbody {
     border: none !important;
     outline: none !important;
   }
 
-  /* ================================
- * KOMPAKTIGI LA PRESITAN PROGRAMON
- * ================================ */
+  /* Presi ĉiujn tagojn sen faldindikiloj */
 
-  table.day-table {
-    border-spacing: 3px 1px !important;
+  .day-toggle::before {
+    display: none !important;
   }
 
-  th,
-  td {
-    padding: 1px !important;
+  .day-toggle {
+    padding: 0 !important;
   }
 
-  .hora {
-    width: 55px !important;
-    font-size: 11px !important;
-    padding: 1px !important;
-  }
-
-  .evento {
-    height: auto !important;
-    padding: 1px !important;
-    margin: 0 !important;
-    font-size: 10px !important;
-    line-height: 1.1 !important;
-  }
-
-  .evento strong {
-    font-size: 10px !important;
-  }
-
-  .evento em {
-    font-size: 9px !important;
+  .event-title-row {
+    display: block !important;
   }
 
   table.day-table col.hour-column {

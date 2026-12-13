@@ -109,6 +109,7 @@ body {
   min-height: 100vh;
   overflow-x: hidden;
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
   padding: 20px;
@@ -141,6 +142,7 @@ body::before {
   width: 100%;
   max-width: 800px;
   overflow: hidden;
+  margin: auto 0;
 }
 
 .header {
@@ -349,4 +351,27 @@ button i {
 
 .footer a:hover {
   text-decoration: underline;
+}
+
+/* --- Piedlinio --- */
+#piedlinio {
+  width: 100%;
+  max-width: 800px;
+  margin-top: 2rem;
+  padding: 1rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  text-align: center;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: #ddd;
+  flex-shrink: 0;
+}
+
+#piedlinio a {
+  color: inherit;
+}
+
+[data-theme="dark"] #piedlinio {
+  border-top-color: #333;
+  color: #aaa;
 }

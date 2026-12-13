@@ -20,10 +20,6 @@
 - [Ĵo](#ĵo)
 - [Ĝo](#ĝo)
 
-© Vilhelmo Badino 2026  
-Ĉi tiu verko estas disponebla laŭ la permesilo  
-Krea Komunaĵo Atribuite-Samkondiĉe 4.0 Tutmonda (CC BY-SA 4.0)
-
 
 ## ENKONDUKO
 
@@ -410,3 +406,10 @@ En Hispanujo kaj en multaj regionoj de Latinameriko oni elparolas la hispanan li
 La ĝustan Esperantan sonon oni trovas en Hispanujo kiam la "Y" venas post la "N", kiel ekzemple en la hispana vorto "enyesar".
 
 En la angla tiu ĉi sono troviĝas ekzemple en la vorto "jump" kaj en la nomo "John".
+
+
+---
+
+© 2026 Vilhelmo Badino
+
+Ĉi tiu dokumento estas publikigita laŭ la permesilo <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.

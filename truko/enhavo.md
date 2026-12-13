@@ -341,4 +341,4 @@ Oni uzu ilin atente kaj diskrete, ĉar ankaŭ la kontraŭuloj povas rimarki ilin
 
 © 2026 Vilhelmo Badino
 
-Ĉi tiu dokumento estas publikigita laŭ la permesilo [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+Ĉi tiu dokumento estas publikigita laŭ la permesilo <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.

@@ -58,6 +58,13 @@ body {
   padding-bottom: 0.3em;
 }
 
+/* --- Horizontalaj apartigiloj --- */
+#enhavo hr {
+  border: none;
+  border-top: 1px solid var(--bordero-mola);
+  margin: 2rem 0 1rem;
+}
+
 /* --- Ligiloj --- */
 #enhavo a {
   color: var(--ligilo);
@@ -237,4 +244,18 @@ body {
   body {
     margin-top: 4rem;
   }
+}
+
+/* --- Piedlinio --- */
+#piedlinio {
+  margin-top: 2rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--bordero-mola);
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--citaĵo);
+}
+
+#piedlinio a {
+  color: inherit;
 }

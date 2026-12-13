@@ -1,0 +1,42 @@
+/* --- Defaŭltaj koloroj --- */
+:root {
+  --fono: #fafafa;
+  --teksto: #222;
+  --bordero-mola: #ddd;
+  --citaĵo: #555;
+}
+
+/* --- Ĝenerala stilo --- */
+body {
+  box-sizing: border-box;
+  font-family: system-ui, sans-serif;
+  background: var(--fono);
+  color: var(--teksto);
+  line-height: 1.6;
+  max-width: 800px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 2rem 1rem 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- Ĉefa enhavo --- */
+main {
+  flex: 1;
+}
+
+/* --- Piedlinio --- */
+#piedlinio {
+  margin-top: 2rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--bordero-mola);
+  text-align: center;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--citaĵo);
+}
+
+#piedlinio a {
+  color: inherit;
+}

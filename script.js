@@ -96,14 +96,6 @@ function escapeHtml(str) {
     .replace(/'/g, "&#39;");
 }
 
-function updateYear() {
-  const yearSpan = document.getElementById("current-year");
-  if (yearSpan) {
-    yearSpan.textContent = new Date().getFullYear();
-  }
-}
-
 document.addEventListener("DOMContentLoaded", () => {
   renderProjects();
-  updateYear();
 });
