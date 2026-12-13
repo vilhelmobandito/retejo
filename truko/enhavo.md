@@ -31,6 +31,8 @@ Ekzemple, havi 20 poentojn signifas havi 5 bonajn poentojn.
 
 Ĉi tiu manlibro priskribas la argentinan varianton **sen floro**.
 
+La reguloj de la argentina truko povas iom varii laŭ la regiono kaj la ludantoj. Ĉi tiu manlibro priskribas unu el la kutimaj variantoj.
+
 
 ## 2. La kartoj
 
@@ -52,22 +54,22 @@ Oni ne uzas la kartojn 8 kaj 9, nek ĵokerojn.
 
 Jen la ordo, **de la plej forta ĝis la plej malforta**:
 
-| Ordo | Karto                               |
-| ---  | ---                                 |
-| 1    | Larĝa de glavo (1 de glavo)         |
-| 2    | Larĝa de bastono (1 de bastono)     |
-| 3    | Sep de glavo                        |
-| 4    | Sep de oro                          |
-| 5    | Ĉiuj trioj                          |
-| 6    | Ĉiuj duoj                           |
-| 7    | Falsaj unuoj (1 de oro kaj pokalo)  |
-| 8    | Ĉiuj reĝoj (12)                     |
-| 9    | Ĉiuj ĉevaloj (11)                   |
-| 10   | Ĉiuj buboj (10)                     |
-| 11   | Aliaj sep (7 de bastono kaj pokalo) |
-| 12   | Ĉiuj sesoj                          |
-| 13   | Ĉiuj kvinoj                         |
-| 14   | Ĉiuj kvaroj                         |
+| Ordo | Karto                                 |
+| ---  | ---                                   |
+| 1    | Larĝa de glavo (1 de glavo)           |
+| 2    | Larĝa de bastono (1 de bastono)       |
+| 3    | Sep de glavo                          |
+| 4    | Sep de oro                            |
+| 5    | Ĉiuj trioj                            |
+| 6    | Ĉiuj duoj                             |
+| 7    | Falsaj unuoj (1 de oro kaj pokalo)    |
+| 8    | Ĉiuj reĝoj (12)                       |
+| 9    | Ĉiuj ĉevaloj (11)                     |
+| 10   | Ĉiuj buboj (10)                       |
+| 11   | Aliaj sepoj (7 de bastono kaj pokalo) |
+| 12   | Ĉiuj sesoj                            |
+| 13   | Ĉiuj kvinoj                           |
+| 14   | Ĉiuj kvaroj                           |
 
 
 Ekzemple:
@@ -82,7 +84,7 @@ Ekzemple:
 ## 3. Kiel komenci ludon
 
 1. Oni miksas la kartojn.
-2. La disdonanto disdonas **tri kartojn al ĉiu ludanto**, po unu karto samtempe. Oni nomas la disdonanton **piedo**.
+2. La disdonanto disdonas **tri kartojn al ĉiu ludanto**, po unu karto laŭvice. Oni nomas la disdonanton **piedo**.
 3. La ludanto dekstre de la disdonanto komencas. Oni nomas tiun ludanton **mano**.
 4. Oni ludas laŭ la direkto kontraŭa al tiu de horloĝo.
 5. Post ĉiu ludmano, la rajto disdoni transiras al la sekva ludanto.
@@ -108,12 +110,14 @@ Ekzemple:
 
 La gajninto de kartĵeto komencas la sekvan.
 
+
 ### Kio okazas, se la kartoj samvaloras?
 
 Kiam la plej fortaj kartoj de ambaŭ teamoj estas egalfortaj, okazas **samvaloro** (*parda*).
 
 La reguloj estas:
 
+- Se la unua kartĵeto estas samvalora, la mano komencas ankaŭ la duan.
 - Se la unua kartĵeto estas samvalora, venkas tiu, kiu gajnas la duan.
 - Se unu teamo gajnas la unuan kartĵeton kaj la dua estas samvalora, venkas la teamo, kiu gajnis la unuan.
 - Se la unua kaj dua kartĵetoj estas samvaloraj, decidas la tria.
@@ -131,11 +135,11 @@ Oni povas defii antaŭ ol ludi sian karton, ankaŭ dum la dua aŭ tria kartĵeto
 
 Estas tri niveloj:
 
-| Defio     | Se akceptita | Se neakceptita |
-| ---       | ---          | ---            |
-| Truko!    | 2 poentoj    | 1 poento       |
-| Retrukon! | 3 poentoj    | 2 poentoj      |
-| Po kvar!  | 4 poentoj    | 3 poentoj      |
+| Defio          | Se akceptita | Se neakceptita |
+| ---            | ---          | ---            |
+| Truko!         | 2 poentoj    | 1 poento       |
+| Retrukon!      | 3 poentoj    | 2 poentoj      |
+| Valoras kvar!  | 4 poentoj    | 3 poentoj      |
 
 
 ### Kiel funkcias la defioj?
@@ -156,7 +160,7 @@ Nun la ludmano valoras 3 poentojn.
 
 Teamo A povas plialtigi ĝin denove:
 
-- Ludanto A: **Po kvar!**
+- Ludanto A: **Valoras kvar!**
 - Ludanto B: **Mi akceptas!**
 
 Nun la ludmano valoras 4 poentojn.
@@ -165,7 +169,7 @@ Nun la ludmano valoras 4 poentojn.
 ### Gravaj reguloj
 
 - Nur la kontraŭa teamo, nome tiu, kiu akceptis la antaŭan defion, povas plialtigi ĝin.
-- Oni ne povas salti rekte de *Truko* al *Po kvar*.
+- Oni ne povas salti rekte de *Truko* al *Valoras kvar*.
 - La defio povas esti farita ankaŭ per malfortaj kartoj, por trompi la kontraŭulojn.
 - Se la kontraŭulo ne akceptas, la ludmano tuj finiĝas.
 - La gajninto ricevas la poentojn laŭ la lasta akceptita nivelo.
@@ -176,7 +180,7 @@ Nun la ludmano valoras 4 poentojn.
 
 La **envido** estas aparta veto pri la poentvaloro de la kartoj, sendependa de ilia forto en truko.
 
-Ĝi okazas dum la unua kartĵeto, antaŭ ol ĉiuj ludantoj ludis sian unuan karton.
+Oni povas defii per envido nur dum la unua kartĵeto, antaŭ ol oni ludis sian unuan karton.
 
 Oni povas gajni la envidon kaj poste perdi la trukon, aŭ inverse.
 
@@ -213,11 +217,11 @@ La maksimuma ebla envido estas **33**.
 
 Estas tri ĉefaj defioj:
 
-| Defio           | Se akceptita | Se neakceptita |
-| ---             | ---          | ---            |
-| Envido!         | 2 poentoj    | 1 poento       |
-| Reĝa envido!    | 3 poentoj    | 1 poento       |
-| Mankata envido! | Vidu sube    | 1 poento       |
+| Defio         | Se akceptita | Se neakceptita |
+| ---           | ---          | ---            |
+| Envido!       | 2 poentoj    | 1 poento       |
+| Reĝa envido!  | 3 poentoj    | 1 poento       |
+| Manka envido! | Vidu sube    | 1 poento       |
 
 La defioj povas esti kombinitaj por altigi la veton.
 
@@ -234,12 +238,15 @@ La *Mankata envido* povas esti aldonita al tiuj defioj. Se ĝi estas akceptita, 
 
 Se la kontraŭulo rifuzas novan defion, la alia teamo ricevas la poentojn de la antaŭa veto.
 
+Oni povas anonci envidon maksimume dufoje kaj reĝan envidon nur unufoje. La manka envido estas la lasta kaj plej alta ebla envidodefio.
+
+
 ### Kiel decidi, kiu gajnas la envidon?
 
 Post kiam la defio estas akceptita:
 
 1. La mano anoncas sian envidovaloron.
-2. La kontraŭuloj respondas per pli alta valoro aŭ per **Ili bonas!**, se oni havas pli malaltan aŭ egalan valoron.
+2. La aliaj ludantoj laŭvice anoncas pli altan valoron aŭ diras **Ili bonas!**, se ili ne povas superi la jam anoncitan valoron.
 3. La teamo kun la plej alta envidovaloro gajnas la poentojn.
 4. Se ludantoj de kontraŭaj teamoj havas la saman plej altan envidovaloron, venkas la teamo de la mano.
 
@@ -256,7 +263,7 @@ La gajninto de la envido devas montri la kartojn, kiuj pravigas ĝian anoncitan 
 Se la gajninto forgesas montri la kartojn, kiuj pravigas la anoncitan poentvaloron, tiuj poentoj iras al la kontraŭa teamo.
 
 
-### La mankata envido
+### La manka envido
 
 La **Mankata envido** estas la plej riska envidodefio.
 
@@ -299,15 +306,18 @@ Post kiam oni finis la unuan kartĵeton, ne plu eblas komenci envidon.
 
 Se vi opinias, ke viaj kartoj estas tro malfortaj, vi povas diri:
 
-**Mi iras al la mazo!**
+**Mi iras al la kartaro!**
 
-Tio signifas, ke vi rezignas kaj ne plu partoprenas en tiu ludmano.
+Tio signifas, ke vi rezignas pri la aktuala ludmano kaj metas viajn restantajn kartojn sur la kartaron kun la bildflanko malsupren.
+
+*Se vi gajnis la envidon kaj ankoraŭ ne montris la kartojn, kiuj pravigas vian anoncitan envidovaloron, vi devas montri ilin antaŭ ol meti ilin sur la kartaron. Alie la poentoj de la envido iras al la kontraŭa teamo.*
 
 Se vi ludas kun partnero, tiu povas plu ludi.
 
 Se la tuta teamo rezignas, la kontraŭa teamo gajnas la poentojn de la ludmano laŭ la jam akceptitaj defioj.
 
 Se neniu defio estis farita, tio kutime kostas 1 poenton. Tamen, rezigni antaŭ la unua karto, kiam la envido ankoraŭ eblis, kostas 2 poentojn: unu pro la envido kaj unu pro la ludmano.
+
 
 ## 9. Gestoj inter partneroj
 
@@ -324,4 +334,11 @@ En teamludo, la partneroj rajtas komuniki per vizaĝgestoj, por sciigi unu al la
 | Falsaj unuoj     | Malfermi buŝon            |
 | Malbonaj kartoj  | Malfermi okulojn          |
 
-Oni uzu ilin atente kaj sekrete, ĉar ankaŭ la kontraŭuloj povas rimarki ilin.
+Oni uzu ilin atente kaj diskrete, ĉar ankaŭ la kontraŭuloj povas rimarki ilin.
+
+
+---
+
+© 2026 Vilhelmo Badino
+
+Ĉi tiu dokumento estas publikigita laŭ la permesilo [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
