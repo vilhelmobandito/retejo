@@ -1,7 +1,8 @@
 // Datumoj de la projektoj
 const projectsData = [
   {
-    id: 1,
+    id: "programo",
+    category: "programaro",
     title: "Programo",
     links: [
       {
@@ -31,7 +32,30 @@ const projectsData = [
     imageEmoji: "📅",
   },
   {
-    id: 2,
+    id: "publikigilo",
+    category: "programaro",
+    title: "Publikigilo",
+    links: [],
+    description:
+      "<strong>Sistemo por publikigi Markdown-dokumentojn en la reto</strong><br><br>" +
+      "Tiu ĉi sistemo ebligas publikigi tekstojn verkitajn en Markdown kiel HTML-paĝojn.<br><br>" +
+      "<strong>ĈEFAJ AVANTAĴOJ:</strong><br>" +
+      "<strong>Simpla verkado</strong>: oni povas koncentriĝi pri la enhavo sen devi skribi HTML-kodon.<br>" +
+      "<strong>Facila prizorgado</strong>: la teksto restas en legebla kaj facile redaktebla formato.<br>" +
+      "<strong>Apartigo de enhavo kaj aspekto</strong>: oni povas reuzi la saman sistemon por diversaj verkoj.<br><br>" +
+      "La celo estas simpligi la publikigadon de tekstoj en la reto.",
+    image: "images/publikigilo/favicon/favicon.svg",
+    imageEmoji: "📝",
+    related: {
+      id: "truko",
+      category: "verkoj",
+      prefix: "Ekzemplo de praktika uzo: ",
+      label: "Truko",
+    },
+  },
+  {
+    id: "konvertilo",
+    category: "programaro",
     title: "Konvertilo",
     links: [
       {
@@ -50,45 +74,106 @@ const projectsData = [
     image: "konvertilo/favicon/favicon.svg",
     imageEmoji: "🎨",
   },
+  {
+    id: "truko",
+    category: "verkoj",
+    title: "Truko",
+    links: [{ subdomain: "Legi la verkon", url: "https://retejo.org/truko/" }],
+    description:
+      "<strong>Tradicia argentina kartludo</strong><br><br>Tiu ĉi verko prezentas la ludregulojn de la argentina truko en Esperanto kaj celas konigi la ludon al la esperantlingva publiko.",
+    image: "truko/favicon/favicon.svg",
+    imageEmoji: "🃏",
+    related: {
+      id: "publikigilo",
+      category: "programaro",
+      prefix: "Publikigita per ",
+      label: "Publikigilo",
+    },
+  },
 ];
 
+const categories = ["programaro", "verkoj"];
+const narrowScreen = window.matchMedia("(max-width: 1099px)");
+let activeCategory = "programaro";
+try {
+  const saved = localStorage.getItem("retejo-category");
+  if (categories.includes(saved)) activeCategory = saved;
+} catch (_) {}
+
 function renderProjects() {
-  const container = document.getElementById("projects-container");
-  if (!container) return;
+  for (const category of categories) {
+    const panel = document.getElementById(`panel-${category}`);
+    panel.innerHTML = projectsData
+      .filter((p) => p.category === category)
+      .map((project) => {
+        const imageHtml = project.image
+          ? `<img class="project-image" src="${project.image}" alt="" loading="lazy">`
+          : `<span class="image-placeholder" aria-hidden="true">${project.imageEmoji}</span>`;
+        return `<article class="project-card" id="${project.id}">
+        <header class="project-header">${imageHtml}<h3 class="project-title" tabindex="-1">${escapeHtml(project.title)}</h3></header>
+        ${project.links.length ? `<div class="project-links">${project.links.map((link) => `<a href="${escapeHtml(link.url)}" class="project-domain" target="_blank" rel="noopener noreferrer">${escapeHtml(link.subdomain)}</a>`).join("")}</div>` : ""}
+        <div class="project-description">${project.description}</div>
+        ${project.related ? `<p class="project-related">${project.related.prefix}<a href="#${project.related.id}" data-related="${project.related.category}">${project.related.label}</a>.</p>` : ""}
+      </article>`;
+      })
+      .join("");
+  }
+}
 
-  const cardsHTML = projectsData
-    .map((project) => {
-      let imageHtml = project.image
-        ? `<img class="project-image" src="${project.image}" alt="${project.title} bildo" loading="lazy">`
-        : `<div class="image-placeholder">${project.imageEmoji || "🚀"}</div>`;
+function updateCategories() {
+  const narrow = narrowScreen.matches;
+  const headings = document.getElementById("category-headings");
+  if (narrow) {
+    headings.setAttribute("role", "tablist");
+    headings.setAttribute("aria-label", "Projektkategorioj");
+  } else {
+    headings.removeAttribute("role");
+    headings.removeAttribute("aria-label");
+  }
+  for (const category of categories) {
+    const heading = document.getElementById(`heading-${category}`);
+    const tab = document.getElementById(`tab-${category}`);
+    const panel = document.getElementById(`panel-${category}`);
+    const selected = category === activeCategory;
+    panel.hidden = narrow && !selected;
+    tab.classList.toggle("active", !narrow || selected);
+    if (narrow) {
+      heading.setAttribute("role", "presentation");
+      tab.setAttribute("role", "tab");
+      tab.setAttribute("aria-selected", String(selected));
+      tab.setAttribute("aria-controls", panel.id);
+      tab.tabIndex = selected ? 0 : -1;
+      panel.setAttribute("role", "tabpanel");
+      panel.setAttribute("aria-labelledby", tab.id);
+    } else {
+      heading.removeAttribute("role");
+      tab.removeAttribute("role");
+      tab.removeAttribute("aria-selected");
+      tab.removeAttribute("aria-controls");
+      tab.tabIndex = -1;
+      panel.removeAttribute("role");
+      panel.setAttribute("aria-labelledby", heading.id);
+    }
+  }
+}
 
-      return `
-    <article class="project-card">
-    ${imageHtml}
-    <div class="project-content">
-    <h2 class="project-title">${escapeHtml(project.title)}</h2>
-    ${project.links
-      .map(
-        (link) => `
-      <a href="${link.url}" class="project-domain" target="_blank" rel="noopener noreferrer">
-        ${escapeHtml(link.subdomain)}
-      </a>
-    `,
-      )
-      .join("<br>")}
-    <div class="project-description">${project.description}</div>
-    </div>
-    </article>
-    `;
-    })
-    .join("");
+function selectCategory(category) {
+  activeCategory = category;
+  try {
+    localStorage.setItem("retejo-category", category);
+  } catch (_) {}
+  updateCategories();
+}
 
-  container.innerHTML = cardsHTML;
+function revealHash() {
+  const project = projectsData.find((p) => `#${p.id}` === location.hash);
+  if (!project) return;
+  selectCategory(project.category);
+  document.getElementById(project.id).scrollIntoView({ block: "start" });
 }
 
 function escapeHtml(str) {
-  if (!str) return "";
-  return str
+  return String(str || "")
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
@@ -98,4 +183,47 @@ function escapeHtml(str) {
 
 document.addEventListener("DOMContentLoaded", () => {
   renderProjects();
+  updateCategories();
+  for (const category of categories) {
+    const tab = document.getElementById(`tab-${category}`);
+    tab.addEventListener("click", () => {
+      if (narrowScreen.matches) selectCategory(category);
+    });
+    tab.addEventListener("keydown", (event) => {
+      if (
+        !narrowScreen.matches ||
+        !["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)
+      )
+        return;
+      event.preventDefault();
+      const next =
+        event.key === "Home"
+          ? categories[0]
+          : event.key === "End"
+            ? categories[1]
+            : categories.find((c) => c !== category);
+      selectCategory(next);
+      document.getElementById(`tab-${next}`).focus();
+    });
+  }
+  document
+    .getElementById("projects-container")
+    .addEventListener("click", (event) => {
+      const link = event.target.closest("a[data-related]");
+      if (
+        !link ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.shiftKey ||
+        event.altKey
+      )
+        return;
+      selectCategory(link.dataset.related);
+      document
+        .querySelector(`${link.hash} .project-title`)
+        .focus({ preventScroll: true });
+    });
+  narrowScreen.addEventListener("change", updateCategories);
+  window.addEventListener("hashchange", revealHash);
+  revealHash();
 });

@@ -1,6 +1,7 @@
 /* Defaŭltaj variabloj (hela reĝimo) */
 :root {
   --bg-color: #ffffff;
+  --bg3-color: #f5f2fa;
   --bg2-color: #9299ee;
   /*   --bg3-color: linear-gradient(135deg, #470b8b 0%, #8e24aa 100%); */
   --bg4-color: linear-gradient(to right, #1b48c4, #8e24aa);
@@ -145,42 +146,22 @@ body {
     radial-gradient(circle at 80% 70%, rgba(236, 72, 153, 0.1), transparent 60%);
 }
 
+/* Kompakta kaplinio */
 .container {
-  max-width: 1280px;
+  max-width: 1440px;
   margin: 0 auto;
-  padding: 3rem 2rem;
+  padding: 1.5rem 2rem;
 }
-
-/* Hero sekcio */
-.hero {
-  text-align: center;
-  margin-bottom: 5rem;
-  /*   animation: fadeInUp 0.8s ease-out; */
-}
-
-.hero-badge {
-  display: inline-block;
-  background: rgba(99, 102, 241, 0.2);
-  backdrop-filter: blur(4px);
-  padding: 0.4rem 1rem;
-  border-radius: 100px;
-  font-size: 0.85rem;
-  font-weight: 500;
-  letter-spacing: 0.3px;
-  color: #a5b4fc;
-  margin-bottom: 1.5rem;
-  border: 1px solid rgba(99, 102, 241, 0.3);
-}
-
-.hero-title {
-  font-size: clamp(2.5rem, 8vw, 4.5rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
+.site-header {
+  min-height: 48px;
   margin-bottom: 1.25rem;
-  line-height: 1.2;
-  /*   color: #4f487a; */
+  padding-right: 88px;
 }
-
+.hero-title {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
 .gradient-text {
   background: var(--text5-color);
   background-clip: text;
@@ -188,136 +169,158 @@ body {
   color: transparent;
   display: inline-block;
 }
-
-.hero-description {
-  font-size: 1.125rem;
-  color: var(--text6-color);
-  max-width: 640px;
-  margin: 0 auto;
-  font-weight: 400;
-}
-
-/* Krado de projektoj */
+/* Kategorioj kaj projektkolonoj */
+.category-headings,
 .projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+.category-headings {
+  margin-bottom: 1rem;
+}
+.category-heading {
+  min-width: 0;
+  font-size: 1.25rem;
+}
+.category-heading button {
+  width: 100%;
+  font: inherit;
+  font-weight: 700;
+  padding: 0.5rem 0.25rem 0.65rem;
+  color: var(--text6-color);
+  background: transparent;
+  border: 0;
+  border-bottom: 3px solid var(--border-color);
+  cursor: default;
+}
+.category-heading button.active {
+  color: var(--text3-color);
+  border-color: var(--text4-color);
+}
+[data-theme="light"] .category-heading button.active {
+  border-color: var(--text3-color);
+}
+.category-heading button:focus-visible {
+  outline: 2px solid var(--text4-color);
+  outline-offset: 3px;
+}
+.project-column {
   display: flex;
   flex-direction: column;
-  gap: 3rem;
-  margin: 3rem 0 4rem;
-  max-width: 1000px;
-  margin-left: auto;
-  margin-right: auto;
+  gap: 1rem;
+  min-width: 0;
 }
-
-/* Projektkarto */
+.project-column[hidden] {
+  display: none;
+}
 .project-card {
   background: var(--bg-color);
-  backdrop-filter: blur(12px);
-  border-radius: 2rem;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
-  cursor: default !important;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1rem;
   box-shadow: var(--shadow-cont);
-  display: flex;
-  flex-direction: row;
-  align-items: stretch;
-  padding: 1.5rem;
-  position: relative;
-  /*   gap: 1rem; */
+  min-width: 0;
+  scroll-margin-top: 1rem;
+  transition: box-shadow 0.2s ease;
 }
-
 .project-card:hover {
-  border-color: var(--linio2-color);
   box-shadow: var(--shadow2-cont);
 }
-
-.project-image,
-.image-placeholder {
-  width: 200px;
-  height: auto;
-  min-height: 200px;
-  flex-shrink: 0;
-}
-
-.image-placeholder {
+.project-header {
   display: flex;
   align-items: center;
-  justify-content: center;
-  font-size: 4rem;
-  background: linear-gradient(135deg, #1e1b2e, #0f0f1a);
-}
-
-.project-content {
-  flex: 1;
-  padding: 2rem;
-}
-
-.project-title {
-  font-size: 2.5rem;
-  font-weight: 700;
+  gap: 0.75rem;
   margin-bottom: 0.75rem;
-  letter-spacing: -0.01em;
-  /*   background: linear-gradient(to right, #f0f3ff, #cbd5e6); */
-  /*   background-clip: text; */
-  /*   -webkit-background-clip: text; */
-  color: var(--text-color);
 }
-
+.project-image,
+.image-placeholder {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+.image-placeholder {
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+  background: var(--bg2-color);
+  border-radius: 10px;
+}
+.project-title {
+  font-size: 1.5rem;
+  line-height: 1.25;
+  color: var(--text-color);
+  overflow-wrap: anywhere;
+}
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.85rem;
+}
 .project-domain {
   font-family: monospace;
   font-size: 0.9rem;
   color: var(--text-domain);
   background: rgba(129, 140, 248, 0.15);
-  display: inline-block;
   padding: 0.2rem 0.7rem;
   border-radius: 30px;
-  margin-bottom: 1.25rem;
   border: 1px solid rgba(129, 140, 248, 0.25);
   text-decoration: none;
-  transition: all 0.2s ease;
-  cursor: pointer;
-  position: relative;
+  overflow-wrap: anywhere;
 }
-
 .project-domain:hover {
   background: rgba(129, 140, 248, 0.3);
-  border-color: var(--linio2-color);
   color: var(--hover-domain);
 }
-
 .project-description {
   color: var(--text2-color);
   font-size: 1rem;
   line-height: 1.6;
-  margin-bottom: 1.5rem;
-  white-space: pre-line;
+  overflow-wrap: anywhere;
 }
-
 .project-description strong {
   color: var(--text3-color);
   font-weight: 600;
 }
-
 .project-description em {
   font-style: italic;
-  color: #a5b4fc;
+  color: var(--text3-color);
 }
-
-.card-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  color: #c084fc;
-  font-weight: 500;
-  text-decoration: none;
+.project-related {
+  margin-top: 0.9rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-color);
+  color: var(--text2-color);
   font-size: 0.9rem;
-  transition: gap 0.2s ease;
-  border-bottom: 1px solid transparent;
 }
-
-.card-link:hover {
-  gap: 0.75rem;
-  color: #e9d5ff;
+.project-related a {
+  color: var(--text-domain);
+}
+@media (max-width: 1099px) {
+  .projects-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .category-heading button {
+    cursor: pointer;
+  }
+}
+@media (max-width: 600px) {
+  .container {
+    padding: 1rem 0.75rem;
+  }
+  .category-headings {
+    gap: 0.75rem;
+  }
+  .project-card {
+    padding: 0.85rem;
+  }
+  .project-image,
+  .image-placeholder {
+    width: 48px;
+    height: 48px;
+  }
 }
 
 /* --- Piedlinio --- */
@@ -337,55 +340,4 @@ body {
 
 [data-theme="dark"] #piedlinio {
   color: #aaa;
-}
-
-/* Animacioj */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Adaptiĝo por poŝtelefonoj */
-@media (max-width: 768px) {
-  .container {
-    padding: 1.5rem;
-  }
-
-  .hero {
-    margin-bottom: 3rem;
-  }
-
-  .project-card {
-    flex-direction: column;
-    cursor: default;
-  }
-
-  .project-image,
-  .image-placeholder {
-    width: 100%;
-    height: 180px;
-  }
-
-  .projects-grid {
-    max-width: 100%;
-    gap: 1.5rem;
-  }
-
-  .project-content {
-    padding: 1.5rem;
-  }
-
-  .project-title {
-    font-size: 1.75rem;
-  }
-
-  .project-description {
-    font-size: 0.95rem;
-  }
 }

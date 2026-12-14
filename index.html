@@ -50,29 +50,26 @@
       })();
     </script>
 
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=20261214-1" />
 
-    <script src="script.js" defer></script>
+    <script src="script.js?v=20261214-1" defer></script>
     <script src="temo.js" defer></script>
   </head>
   <body>
     <div class="background-glow"></div>
     <button id="theme-toggle" aria-label="Ŝanĝi koloron"></button>
     <main class="container">
-      <header class="hero">
-        <!--   <div class="hero-badge">★ Aro de projektoj</div>-->
-        <h1 class="hero-title">
-          <span class="gradient-text">Retejo</span>
-        </h1>
-        <p class="hero-description">
-          Bonvenon al la centra nodo de tiu ĉi cifereca universo.<br />
-          Ĉiu projekto havas sian propran mondon kaj celon.<br />
-          Malsupre troviĝas ĉiuj aktivaj subdomajnoj.
-        </p>
+      <header class="site-header">
+        <h1 class="hero-title"><span class="gradient-text">Retejo</span></h1>
       </header>
 
+      <div class="category-headings" id="category-headings">
+        <h2 class="category-heading" id="heading-programaro"><button type="button" id="tab-programaro" data-category="programaro">Programaro</button></h2>
+        <h2 class="category-heading" id="heading-verkoj"><button type="button" id="tab-verkoj" data-category="verkoj">Verkoj</button></h2>
+      </div>
       <div class="projects-grid" id="projects-container">
-        <!-- Projektoj estos enmetitaj dinamike per JS -->
+        <section class="project-column" id="panel-programaro" aria-labelledby="heading-programaro"></section>
+        <section class="project-column" id="panel-verkoj" aria-labelledby="heading-verkoj"></section>
       </div>
 
       <footer id="piedlinio">

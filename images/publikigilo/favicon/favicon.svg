@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs><clipPath id="globe"><circle cx="94" cy="94" r="24"/></clipPath></defs>
+  <path d="M16 8H74L101 35V107Q101 116 92 116H16Q7 116 7 107V17Q7 8 16 8Z" fill="#fff" stroke="#090909" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M74 8V28Q74 35 81 35H101Z" fill="#cd9af7" stroke="#090909" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M20 47H86M20 62H77M20 77H67M20 92H52" fill="none" stroke="#7216a8" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="94" cy="94" r="25" fill="#cd9af7" stroke="#090909" stroke-width="4"/>
+  <g clip-path="url(#globe)" fill="none" stroke="#4e107d" stroke-width="3.5">
+    <ellipse cx="94" cy="94" rx="11" ry="25"/>
+    <path d="M69 81Q94 88 119 81M69 94Q94 99 119 94M69 107Q94 114 119 107"/>
+  </g>
+</svg>
