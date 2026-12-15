@@ -4,6 +4,7 @@ const projectsData = [
     id: "programo",
     category: "programaro",
     title: "Programo",
+    source: "https://github.com/vilhelmobandito/retejo/tree/main/nr",
     links: [
       {
         subdomain: "nr.retejo.org",
@@ -35,6 +36,7 @@ const projectsData = [
     id: "publikigilo",
     category: "programaro",
     title: "Publikigilo",
+    source: "https://github.com/vilhelmobandito/retejo/tree/main/truko",
     links: [],
     description:
       "<strong>Sistemo por publikigi Markdown-dokumentojn en la reto</strong><br><br>" +
@@ -57,6 +59,7 @@ const projectsData = [
     id: "konvertilo",
     category: "programaro",
     title: "Konvertilo",
+    source: "https://github.com/vilhelmobandito/retejo/tree/main/konvertilo",
     links: [
       {
         subdomain: "konvertilo.retejo.org",
@@ -110,7 +113,28 @@ function renderProjects() {
           ? `<img class="project-image" src="${project.image}" alt="" loading="lazy">`
           : `<span class="image-placeholder" aria-hidden="true">${project.imageEmoji}</span>`;
         return `<article class="project-card" id="${project.id}">
-        <header class="project-header">${imageHtml}<h3 class="project-title" tabindex="-1">${escapeHtml(project.title)}</h3></header>
+   <header class="project-header">
+  ${imageHtml}
+  <h3 class="project-title" tabindex="-1">${escapeHtml(project.title)}</h3>
+  ${
+    project.source
+      ? `
+    <a
+      class="project-source"
+      href="${escapeHtml(project.source)}"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Fontkodo de ${escapeHtml(project.title)}"
+    >
+      <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+      </svg>
+      Fontkodo
+    </a>
+  `
+      : ""
+  }
+</header>
         ${project.links.length ? `<div class="project-links">${project.links.map((link) => `<a href="${escapeHtml(link.url)}" class="project-domain" target="_blank" rel="noopener noreferrer">${escapeHtml(link.subdomain)}</a>`).join("")}</div>` : ""}
         <div class="project-description">${project.description}</div>
         ${project.related ? `<p class="project-related">${project.related.prefix}<a href="#${project.related.id}" data-related="${project.related.category}">${project.related.label}</a>.</p>` : ""}
