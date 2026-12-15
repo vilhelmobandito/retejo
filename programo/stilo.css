@@ -259,3 +259,27 @@ body {
 #piedlinio a {
   color: inherit;
 }
+
+/* ================================
+ * PIEDLINIO ĈE LA FUNDO DE LA FENESTRO
+ * ================================ */
+
+@media screen {
+  body {
+    min-height: calc(100vh - 4rem);
+    min-height: calc(100dvh - 4rem);
+    display: flex;
+    flex-direction: column;
+  }
+
+  #enhavo {
+    flex: 1;
+  }
+}
+
+@media screen and (max-width: 900px) {
+  body {
+    min-height: calc(100vh - 6rem);
+    min-height: calc(100dvh - 6rem);
+  }
+}

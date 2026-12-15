@@ -1086,3 +1086,27 @@ body::before {
     width: 55px;
   }
 }
+
+/* ================================
+ * PIEDLINIO ĈE LA FUNDO DE LA FENESTRO
+ * ================================ */
+
+@media screen {
+  body {
+    min-height: calc(100vh - 40px);
+    min-height: calc(100dvh - 40px);
+    display: flex;
+    flex-direction: column;
+  }
+
+  #calendar {
+    flex: 1;
+  }
+}
+
+@media screen and (max-width: 992px), screen and (pointer: coarse) {
+  body {
+    min-height: calc(100vh - 16px);
+    min-height: calc(100dvh - 16px);
+  }
+}
