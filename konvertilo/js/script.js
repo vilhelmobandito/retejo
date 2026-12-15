@@ -84,10 +84,3 @@ document.addEventListener("DOMContentLoaded", function () {
   charCountInput.textContent = eniro.value.length;
   charCountOutput.textContent = eliro.value.length;
 });
-
-setTimeout(() => {
-  if (eniro.value.trim() === "") {
-    eniro.value = ekzemplo;
-    konvertiTekston();
-  }
-}, 500);

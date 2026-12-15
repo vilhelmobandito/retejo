@@ -1,6 +1,6 @@
 // ================================
 // --- ĈEFA AGORDO
-const BASE_URL = new URL(".", document.currentScript.src);
+const BASE_URL = new URL("../", document.currentScript.src);
 
 let EVENT_TIMEZONE;
 let ICS_PUBLIC_URL;
@@ -617,8 +617,8 @@ function shortenDescription(descDiv, item) {
 // --- STELIGITAJ EVENTOJ
 // ================================
 
-const STARRED_STORAGE_KEY = "nr-starred-events";
-const EVENT_VIEW_STORAGE_KEY = "nr-event-view";
+const STARRED_STORAGE_KEY = "printempe-starred-events";
+const EVENT_VIEW_STORAGE_KEY = "printempe-event-view";
 
 const STAR_POSITION = "bottom";
 

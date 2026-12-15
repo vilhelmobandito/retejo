@@ -1,4 +1,4 @@
-# Elparolado
+# Truko
 
 [Esperanto](#esperanto) | [English](#english)
 

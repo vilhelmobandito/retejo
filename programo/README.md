@@ -1,4 +1,4 @@
-# Programo
+# Truko
 
 [Esperanto](#esperanto) | [English](#english)
 

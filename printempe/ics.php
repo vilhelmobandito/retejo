@@ -23,7 +23,7 @@ if ($ics === false) {
     echo "PRODID:-//Programo//ICS Proxy Error//EO\r\n";
     echo "BEGIN:VEVENT\r\n";
     echo "SUMMARY:Eraro ŝarĝante la kalendaron\r\n";
-    echo "DESCRIPTION:Ne povis konekti al Nextcloud\r\n";
+    echo "DESCRIPTION:Ne povis konekti\r\n";
     echo "DTSTART:19700101T000000Z\r\n";
     echo "DTEND:19700101T010000Z\r\n";
     echo "END:VEVENT\r\n";
