@@ -39,44 +39,54 @@ Per **Miaj steligitaj programeroj** vi povas trarigardi viajn elektitajn program
 ![Mia persona programo](images/05.png)
 
 
+## Serĉi programerojn
+
+Vi povas serĉi laŭ **titolo**, **nomo** de la preleganto aŭ **enhavo**.  
+Nur tajpu vorton aŭ parton de vorto en la serĉkampon supre de la paĝo.
+
+Vi povas serĉi ankaŭ inter viaj steligitaj programeroj.
+
+![Serĉado de programeroj](images/06.png)
+
+
 ## Elekti la aspekton
 
 Alklaku la sunon aŭ lunon por ŝanĝi inter hela kaj malhela reĝimo.
 
-![Hela reĝimo](images/06.png) ![Malhela reĝimo](images/07.png)
+![Hela reĝimo](images/07.png) ![Malhela reĝimo](images/08.png)
 
 
 ## Instali la retaplikaĵon en poŝtelefono
 
 Per la menuo de via poŝtelefona retumilo vi povas aldoni la programon al la hejma ekrano aŭ instali ĝin kiel retaplikaĵon.
 
-![Retaplikaĵo sur la hejma ekrano](images/08.png)
+![Retaplikaĵo sur la hejma ekrano](images/09.png)
 
 
 ### Ekz. paŝoj por instali ĝin per Chrome
 
 #### Paŝo 1:
 
-![Paŝo 1](images/09.png)
+![Paŝo 1](images/10.png)
 
 #### Paŝo 2:
 
-![Paŝo 2](images/10.png)
+![Paŝo 2](images/11.png)
 
 #### Paŝo 3:
 
-![Paŝo 3](images/11.png)
+![Paŝo 3](images/12.png)
 
 #### Paŝo 4:
 
-![Paŝo 4](images/12.png)
+![Paŝo 4](images/13.png)
 
 
 ## Alternativo: Uzi propran kalendaran programon
 
 Kopiu la kalendaran ligilon por aboni la programon en via kalendara programo aŭ aplikaĵo.
 
-![Butonoj por kopii kaj elŝuti la kalendaron](images/13.png)
+![Butonoj por kopii kaj elŝuti la kalendaron](images/14.png)
 
 
 ---

@@ -1,4 +1,3 @@
-
 # Argentina truko - Ludreguloj
 
 ## Enhavo
