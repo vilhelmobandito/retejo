@@ -67,6 +67,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     await loadConfig();
 
     initStarredEvents();
+    initEventSearch();
 
     updateSubscribeLink();
     await loadDefaultICS();
@@ -480,7 +481,10 @@ function setupDayFolding(table, key) {
   if (!header) return;
 
   // Konservi la staton elektitan de la uzanto
-  let folded = dayFoldStates.has(key) ? dayFoldStates.get(key) : key < today;
+  const searching = Boolean(getEventSearchPattern());
+  let folded =
+    !searching &&
+    (dayFoldStates.has(key) ? dayFoldStates.get(key) : key < today);
 
   // Krei butonon por faldi kaj malfaldi la tagon
   const button = document.createElement("button");
@@ -497,7 +501,7 @@ function setupDayFolding(table, key) {
 
   button.addEventListener("click", () => {
     folded = !folded;
-    dayFoldStates.set(key, folded);
+    if (!searching) dayFoldStates.set(key, folded);
     updateFoldState();
   });
 
@@ -564,7 +568,10 @@ function showEventDescription(item, trigger) {
 
 function shortenDescription(descDiv, item) {
   // Nur en la ĉefa kalendaro
-  if (!document.body.classList.contains("faldebla-kalendaro")) {
+  if (
+    !document.body.classList.contains("faldebla-kalendaro") ||
+    getEventSearchPattern()
+  ) {
     return;
   }
 
@@ -726,7 +733,9 @@ function updateStarredControls() {
     .setAttribute("aria-pressed", String(activeEventView === "starred"));
 
   document.getElementById("noStarredEvents").hidden =
-    activeEventView !== "starred" || count !== 0;
+    activeEventView !== "starred" ||
+    count !== 0 ||
+    Boolean(getEventSearchPattern());
 }
 
 // Konservi la videblan tagon dum ŝanĝo de langeto
@@ -780,6 +789,140 @@ function renderEventViewKeepingDay() {
   });
 }
 
+// ================================
+// --- SERĈADO EN LA PROGRAMEROJ
+// ================================
+
+let eventSearchText = "";
+
+function getEventSearchPattern() {
+  if (printingFullCalendar || !starredEventsEnabled()) return null;
+
+  const query = eventSearchText.trim();
+  if (!query) return null;
+
+  // La serĉteksto estas laŭvorta, ne regula esprimo.
+  const pattern = query
+    .split(/\s+/u)
+    .map((word) => word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+    .join("\\s+");
+  return new RegExp(pattern, "giu");
+}
+
+// Eltiri tekston kun spacoj inter blokoj, konservante la tekstnodojn.
+function searchTextNodes(root) {
+  let text = "";
+  const nodes = [];
+  const blocks = new Set(["P", "DIV", "LI", "UL", "OL", "PRE"]);
+
+  function visit(node) {
+    if (node.nodeType === Node.TEXT_NODE) {
+      const start = text.length;
+      text += node.data;
+      nodes.push({ node, start, end: text.length });
+      return;
+    }
+    if (
+      node.nodeType !== Node.ELEMENT_NODE &&
+      node.nodeType !== Node.DOCUMENT_FRAGMENT_NODE
+    )
+      return;
+    if (node.nodeName === "BR") {
+      text += " ";
+      return;
+    }
+    const block = blocks.has(node.nodeName);
+    if (block) text += " ";
+    node.childNodes.forEach(visit);
+    if (block) text += " ";
+  }
+
+  visit(root);
+  return { text, nodes };
+}
+
+function eventMatchesSearch(ev, pattern) {
+  const fields = [ev.summary || "(Sen titolo)", ev.location || ""];
+
+  if (!ev.allDay) {
+    const s = parseDate(ev.start);
+    let e = parseDate(ev.end);
+    if (s && !isNaN(s)) {
+      if (!e || isNaN(e)) e = new Date(s.getTime() + 60 * 60 * 1000);
+      fields.push(`${formatTime(s)} - ${formatTime(e)}`);
+    }
+  }
+
+  if (ev.description) {
+    const description = document.createElement("template");
+    description.innerHTML = ev.description;
+    fields.push(searchTextNodes(description.content).text);
+  }
+
+  return fields.some((text) => text.search(pattern) !== -1);
+}
+
+// Emfazi kongruojn sen forigi ligilojn aŭ la formatadon de la teksto.
+function highlightEventSearch(root) {
+  const pattern = getEventSearchPattern();
+  if (!pattern) return;
+
+  const { text, nodes } = searchTextNodes(root);
+  const matches = Array.from(text.matchAll(pattern), (match) => ({
+    start: match.index,
+    end: match.index + match[0].length,
+  }));
+
+  for (const { node, start, end } of nodes) {
+    const ranges = matches.filter(
+      (match) => match.start < end && match.end > start,
+    );
+    if (!ranges.length) continue;
+
+    const fragment = document.createDocumentFragment();
+    let offset = 0;
+    for (const match of ranges) {
+      const from = Math.max(0, match.start - start);
+      const to = Math.min(node.length, match.end - start);
+      fragment.append(node.data.slice(offset, from));
+      const mark = document.createElement("mark");
+      mark.className = "event-search-match";
+      mark.textContent = node.data.slice(from, to);
+      fragment.append(mark);
+      offset = to;
+    }
+    fragment.append(node.data.slice(offset));
+    node.replaceWith(fragment);
+  }
+}
+
+function initEventSearch() {
+  const input = document.getElementById("eventSearch");
+  const clear = document.getElementById("clearEventSearch");
+  if (!input || !clear) return;
+
+  function update() {
+    eventSearchText = input.value;
+    clear.hidden = input.value.length === 0;
+    renderEventView();
+  }
+
+  input.addEventListener("input", update);
+  clear.addEventListener("click", () => {
+    input.value = "";
+    input.focus({ preventScroll: true });
+    update();
+  });
+  input.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") event.preventDefault();
+    if (event.key === "Escape" && input.value) {
+      event.preventDefault();
+      clear.click();
+    }
+  });
+  update();
+}
+
 // Montri la elektitan programon
 function renderEventView() {
   if (allCalendarEvents === null) return;
@@ -795,6 +938,29 @@ function renderEventView() {
   }
 
   updateStarredControls();
+
+  const pattern = getEventSearchPattern();
+  if (pattern) events = events.filter((ev) => eventMatchesSearch(ev, pattern));
+
+  const status = document.getElementById("eventSearchStatus");
+  if (status) {
+    status.hidden = !pattern;
+    status.textContent = pattern
+      ? events.length
+        ? `${events.length} trovitaj programeroj`
+        : "Neniu programero trovita."
+      : "";
+  }
+
+  if (pattern) {
+    const noStarred = document.getElementById("noStarredEvents");
+    if (noStarred) noStarred.hidden = true;
+    if (!events.length) {
+      document.getElementById("calendar").replaceChildren();
+      return;
+    }
+  }
+
   buildCalendar(events);
 }
 
@@ -1055,12 +1221,14 @@ function buildCalendar(events) {
           // Titolo
           const strong = document.createElement("strong");
           strong.textContent = ev.summary || "(Sen titolo)";
+          highlightEventSearch(strong);
           eventoDiv.appendChild(strong);
 
           // Loko inter krampoj
           if (ev.location) {
             const em = document.createElement("em");
             em.textContent = ` (${ev.location})`;
+            highlightEventSearch(em);
             eventoDiv.appendChild(em);
           }
 
@@ -1083,6 +1251,7 @@ function buildCalendar(events) {
               shortenDescription(descDiv, { ev });
             }
 
+            highlightEventSearch(descDiv);
             descDiv.prepend(document.createTextNode(": "));
 
             eventoDiv.appendChild(descDiv);
@@ -1195,6 +1364,7 @@ function buildCalendar(events) {
               // 1. Titolo
               const strong = document.createElement("strong");
               strong.textContent = item.ev.summary || "(Sen titolo)";
+              highlightEventSearch(strong);
               eventoDiv.appendChild(strong);
               eventoDiv.appendChild(document.createElement("br"));
 
@@ -1203,6 +1373,7 @@ function buildCalendar(events) {
               // 2. Horaro
               const horario = document.createElement("span");
               horario.textContent = `${formatTime(item.s)} - ${formatTime(item.e)}`;
+              highlightEventSearch(horario);
 
               if (starButton && STAR_POSITION === "time") {
                 const timeRow = document.createElement("div");
@@ -1219,6 +1390,7 @@ function buildCalendar(events) {
               if (item.ev.location) {
                 const em = document.createElement("em");
                 em.textContent = item.ev.location;
+                highlightEventSearch(em);
                 eventoDiv.appendChild(em);
                 eventoDiv.appendChild(document.createElement("br"));
               }
@@ -1240,6 +1412,7 @@ function buildCalendar(events) {
                 descDiv.innerHTML = item.ev.description;
 
                 shortenDescription(descDiv, item);
+                highlightEventSearch(descDiv);
 
                 eventoDiv.appendChild(descDiv);
               }
