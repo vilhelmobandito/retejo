@@ -242,10 +242,15 @@ document.addEventListener("DOMContentLoaded", () => {
         event.altKey
       )
         return;
+      event.preventDefault();
+
       selectCategory(link.dataset.related);
-      document
-        .querySelector(`${link.hash} .project-title`)
-        .focus({ preventScroll: true });
+
+      const target = document.getElementById(link.hash.slice(1));
+
+      target.querySelector(".project-title").focus({ preventScroll: true });
+
+      target.scrollIntoView({ block: "start" });
     });
   narrowScreen.addEventListener("change", updateCategories);
   window.addEventListener("hashchange", revealHash);

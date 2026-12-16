@@ -67,6 +67,25 @@
       });
   }
 
+  // Internaj ligiloj sen ŝanĝi la URL
+  document.addEventListener("click", function (event) {
+    const ligilo = event.target.closest('#enhavo a[href^="#"]');
+
+    if (!ligilo) return;
+
+    if (event.ctrlKey || event.shiftKey || event.altKey || event.metaKey) {
+      return;
+    }
+
+    const identigilo = decodeURIComponent(ligilo.hash.slice(1));
+    const celo = document.getElementById(identigilo);
+
+    if (!celo) return;
+
+    event.preventDefault();
+    celo.scrollIntoView({ block: "start" });
+  });
+
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", sxargiDokumenton);
   } else {
