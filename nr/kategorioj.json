@@ -89,19 +89,6 @@
       "always_visible": false
     },
     {
-      "name": "M",
-      "prefixes": ["M:"],
-      "light": {
-        "background": "#039be5",
-        "text": "#ffffff"
-      },
-      "dark": {
-        "background": "#006c9e",
-        "text": "#f1f5f9"
-      },
-      "always_visible": false
-    },
-    {
       "name": "Sporto",
       "prefixes": ["S:"],
       "light": {
