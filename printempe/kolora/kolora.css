@@ -136,75 +136,11 @@ td {
  * KOLOROJ
  * ========================= */
 
-.cat-e {
-  background-color: #f6bf26;
+td.event-category {
+  background-color: var(--category-light-background);
+  color: var(--category-light-text, inherit);
 }
 
-.cat-elt {
-  background-color: #f6bf26;
-}
-
-.cat-mangho {
-  background-color: #feeeff;
-  color: green;
-}
-
-.cat-ml {
-  background-color: #ee80bf;
-}
-
-.cat-p {
-  background-color: #d50000;
-  color: white;
-}
-
-.cat-k {
-  background-color: #33b679;
-}
-
-.cat-d {
-  background-color: #f4511e;
-  color: white;
-}
-
-.cat-m {
-  background-color: #039be5;
-  color: white;
-}
-
-.cat-matena {
-  background-color: #d8b4fe;
-}
-
-.cat-s {
-  background-color: #8e24aa;
-  color: white;
-}
-
-.cat-vp {
-  background-color: #3f51b5;
-  color: white;
-}
-
-.cat-mu {
-  background-color: #6074cc;
-  color: white;
-}
-
-.cat-ludo {
-  background-color: #00d0dc;
-  color: #1e1e1e;
-}
-
-.cat-bruligo {
-  background-color: #ff9f1c;
-  color: #b30000;
-}
-
-/* .cat-bruligo {
-  background-color: #171717;
-  color: #ff4500;
-} */
 
 /* =========================
  * STILOJ DE TABELĈELOJ
@@ -229,8 +165,8 @@ tbody {
  * ================================ */
 
 table.day-table td.all-day-event {
-  background-color: #f9e1b6;
-  color: #1e3a5f;
+  background-color: var(--category-light-background);
+  color: var(--category-light-text, inherit);
   padding: 4px 10px;
   overflow-wrap: anywhere;
 }
@@ -497,8 +433,8 @@ table.day-table td.all-day-event {
   /* Presado de tuttagaj eventoj */
 
   table.day-table td.all-day-event {
-    background-color: #f9e1b6 !important;
-    color: #1e3a5f !important;
+    background-color: var(--category-light-background) !important;
+    color: var(--category-light-text, inherit) !important;
     padding: 2px 5px !important;
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;

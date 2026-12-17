@@ -7,6 +7,7 @@ let ICS_PUBLIC_URL;
 let REFRESH_INTERVAL;
 let EVENT_START;
 let EVENT_END;
+let categorySettings;
 
 // Maksimuma longeco de mallongigitaj priskriboj
 const MAX_DESCRIPTION_LENGTH = window.matchMedia(
@@ -31,6 +32,11 @@ async function loadConfig() {
   REFRESH_INTERVAL = config.refresh_interval;
   EVENT_START = config.event_start;
   EVENT_END = config.event_end;
+
+  const { loadCategories } = await import(
+    new URL("js/kategorioj.js?v=20261217-1", BASE_URL)
+  );
+  categorySettings = await loadCategories(BASE_URL);
 }
 
 // ================================
@@ -629,9 +635,6 @@ const EVENT_VIEW_STORAGE_KEY = "printempe-event-view";
 
 const STAR_POSITION = "bottom";
 
-// Eventoj ĉiam montrataj
-const ALWAYS_VISIBLE_PREFIXES = ["Matenman", "Tagman", "Vesperman", "Forlasi"];
-
 let starredEvents = new Set();
 let allCalendarEvents = null;
 let activeEventView = "all";
@@ -651,11 +654,7 @@ function getEventKey(ev) {
 
 // Kontroli ĉu evento estas ĉiam montrata
 function isAlwaysVisible(ev) {
-  const title = (ev.summary || "").trim().toLowerCase();
-
-  return ALWAYS_VISIBLE_PREFIXES.some((prefix) =>
-    title.startsWith(prefix.toLowerCase()),
-  );
+  return categorySettings.isAlwaysVisible(ev.summary);
 }
 
 // Kontroli ĉu evento estas steligita
@@ -1214,6 +1213,7 @@ function buildCalendar(events) {
           const td = document.createElement("td");
           td.colSpan = headerColspan;
           td.className = "all-day-event";
+          categorySettings.applyAllDay(td);
 
           const eventoDiv = document.createElement("div");
           eventoDiv.className = "evento";
@@ -1318,48 +1318,7 @@ function buildCalendar(events) {
               // ================================
               // --- ASIGNI KOLOROJN LAŬ PREFIKSOJ
               // ================================
-              const title = (item.ev.summary || "").trim();
-
-              function startsWithInsensitive(text, prefix) {
-                return text.toLowerCase().startsWith(prefix.toLowerCase());
-              }
-
-              let colorClass = "";
-
-              if (startsWithInsensitive(title, "E:")) colorClass = "cat-e";
-              else if (startsWithInsensitive(title, "Matenman"))
-                colorClass = "cat-mangho";
-              else if (startsWithInsensitive(title, "Tagman"))
-                colorClass = "cat-mangho";
-              else if (startsWithInsensitive(title, "Vesperman"))
-                colorClass = "cat-mangho";
-              else if (startsWithInsensitive(title, "ML"))
-                colorClass = "cat-ml";
-              else if (startsWithInsensitive(title, "P:")) colorClass = "cat-p";
-              else if (
-                startsWithInsensitive(title, "Libro") ||
-                startsWithInsensitive(title, "K:")
-              )
-                colorClass = "cat-k";
-              else if (startsWithInsensitive(title, "D:")) colorClass = "cat-d";
-              else if (startsWithInsensitive(title, "M:")) colorClass = "cat-m";
-              else if (startsWithInsensitive(title, "S:")) colorClass = "cat-s";
-              else if (
-                startsWithInsensitive(title, "AT:") ||
-                startsWithInsensitive(title, "Forlasi")
-              )
-                colorClass = "cat-matena";
-              else if (startsWithInsensitive(title, "MU:"))
-                colorClass = "cat-mu";
-              else if (startsWithInsensitive(title, "VP:"))
-                colorClass = "cat-vp";
-              else if (startsWithInsensitive(title, "Ludo:"))
-                colorClass = "cat-ludo";
-              else if (startsWithInsensitive(title, "Bruligo"))
-                colorClass = "cat-bruligo";
-
-              // Apliki class al TD
-              if (colorClass) td.classList.add(colorClass);
+              categorySettings.apply(td, item.ev.summary);
 
               // 1. Titolo
               const strong = document.createElement("strong");
@@ -1680,7 +1639,7 @@ function fitPrintTables() {
 }
 
 // Nur calendar.js estas uzata de la ĉefa kalendaro kaj Kolora A4.
-// La ekrana stilo kaj la aparta A3-versio restas netuŝitaj.
+// La ekrana stilo kaj la aparta A3-versio restas aparte.
 const printFitStyle = document.createElement("style");
 printFitStyle.textContent = `@media print {
   body::before { display:none !important; }
