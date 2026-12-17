@@ -116,65 +116,9 @@ table.day-table .evento {
  * KOLOROJ DE LA EVENTOJ — HELA REĜIMO
  * ================================ */
 
-.cat-e {
-  background-color: #f6bf26;
-}
-
-.cat-mangho {
-  background-color: #feeeff;
-  color: green;
-}
-
-.cat-ml {
-  background-color: #ee80bf;
-}
-
-.cat-p {
-  background-color: #d50000;
-  color: white;
-}
-
-.cat-k {
-  background-color: #33b679;
-}
-
-.cat-d {
-  background-color: #f4511e;
-  color: white;
-}
-
-.cat-m {
-  background-color: #039be5;
-  color: white;
-}
-
-.cat-matena {
-  background-color: #d8b4fe;
-}
-
-.cat-s {
-  background-color: #8e24aa;
-  color: white;
-}
-
-.cat-vp {
-  background-color: #3f51b5;
-  color: white;
-}
-
-.cat-mu {
-  background-color: #6074cc;
-  color: white;
-}
-
-.cat-ludo {
-  background-color: #00d0dc;
-  color: #1e1e1e;
-}
-
-.cat-bruligo {
-  background-color: #ff9f1c;
-  color: #b30000;
+td.event-category {
+  background-color: var(--category-light-background);
+  color: var(--category-light-text, inherit);
 }
 
 /* ================================
@@ -706,72 +650,13 @@ body::before {
    * Koloroj de la eventoj — malhela reĝimo
    * ================================ */
 
-  [data-theme="dark"] body .cat-e {
-    background-color: #cfb52c;
-  }
-
-  [data-theme="dark"] body .cat-mangho {
-    background-color: #a69bc4;
-  }
-
-  [data-theme="dark"] body .cat-ml {
-    background-color: #a34560;
-  }
-
-  [data-theme="dark"] body .cat-p {
-    background-color: #a61b42;
-  }
-
-  [data-theme="dark"] body .cat-k {
-    background-color: #08754e;
-  }
-
-  [data-theme="dark"] body .cat-d {
-    background-color: #ac421c;
-  }
-
-  [data-theme="dark"] body .cat-m {
-    background-color: #006c9e;
-  }
-
-  [data-theme="dark"] body .cat-matena {
-    background-color: #9e608b;
-  }
-
-  [data-theme="dark"] body .cat-s {
-    background-color: #7939a6;
-  }
-
-  [data-theme="dark"] body .cat-mu {
-    background-color: #5059b5;
-  }
-
-  [data-theme="dark"] body .cat-vp {
-    background-color: #343eb0;
-  }
-
-  [data-theme="dark"] body .cat-ludo {
-    background-color: #007584;
-  }
-
-  [data-theme="dark"] body .cat-bruligo {
-    background-color: #cc781a;
-  }
-
   [data-theme="dark"] body .day-table td:has(.evento) {
     color: #f1f5f9;
   }
 
-  [data-theme="dark"] body .day-table td:is(.cat-e, .cat-mangho) {
-    color: #171717;
-  }
-
-  [data-theme="dark"] body .day-table td.cat-matena {
-    color: #ffffff;
-  }
-
-  [data-theme="dark"] body .day-table td.cat-bruligo {
-    color: #600000;
+  [data-theme="dark"] body .day-table td.event-category {
+    background-color: var(--category-dark-background);
+    color: var(--category-dark-text, inherit);
   }
 
   [data-theme="dark"] body table.day-table {
@@ -789,9 +674,8 @@ body::before {
    * ================================ */
 
   table.day-table td.all-day-event {
-    background-color: #f9e1b6;
-    /* background-color: #dbeafe; */
-    color: #1e3a5f;
+    background-color: var(--category-light-background);
+    color: var(--category-light-text, inherit);
     padding: 4px 10px;
     overflow-wrap: anywhere;
   }
@@ -821,8 +705,8 @@ body::before {
   }
 
   [data-theme="dark"] body .day-table td.all-day-event {
-    background-color: #394c64;
-    color: #f1f5f9;
+    background-color: var(--category-dark-background);
+    color: var(--category-dark-text, inherit);
   }
 
   .all-day-event .evento:has(> .event-star) {

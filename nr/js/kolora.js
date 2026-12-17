@@ -8,6 +8,7 @@ let ICS_PUBLIC_URL;
 let REFRESH_INTERVAL;
 let EVENT_START;
 let EVENT_END;
+let categorySettings;
 
 async function loadConfig() {
   const response = await fetch(new URL("config.json", BASE_URL), {
@@ -25,6 +26,11 @@ async function loadConfig() {
   REFRESH_INTERVAL = config.refresh_interval;
   EVENT_START = config.event_start;
   EVENT_END = config.event_end;
+
+  const { loadCategories } = await import(
+    new URL("js/kategorioj.js?v=20261217-1", BASE_URL)
+  );
+  categorySettings = await loadCategories(BASE_URL);
 }
 
 // ================================
@@ -575,6 +581,7 @@ function buildCalendar(events) {
           const td = document.createElement("td");
           td.colSpan = headerColspan;
           td.className = "all-day-event";
+          categorySettings.applyAllDay(td);
 
           const eventoDiv = document.createElement("div");
           eventoDiv.className = "evento";
@@ -660,50 +667,7 @@ function buildCalendar(events) {
               // ================================
               // --- ASIGNI KOLOROJN LAŬ PREFIKSOJ
               // ================================
-              const title = (item.ev.summary || "").trim();
-
-              function startsWithInsensitive(text, prefix) {
-                return text.toLowerCase().startsWith(prefix.toLowerCase());
-              }
-
-              let colorClass = "";
-
-              if (startsWithInsensitive(title, "E: Eltville"))
-                colorClass = "cat-elt";
-              else if (startsWithInsensitive(title, "E:")) colorClass = "cat-e";
-              else if (startsWithInsensitive(title, "Matenman"))
-                colorClass = "cat-mangho";
-              else if (startsWithInsensitive(title, "Tagman"))
-                colorClass = "cat-mangho";
-              else if (startsWithInsensitive(title, "Vesperman"))
-                colorClass = "cat-mangho";
-              else if (startsWithInsensitive(title, "ML"))
-                colorClass = "cat-ml";
-              else if (startsWithInsensitive(title, "P:")) colorClass = "cat-p";
-              else if (
-                startsWithInsensitive(title, "Libro") ||
-                startsWithInsensitive(title, "K:")
-              )
-                colorClass = "cat-k";
-              else if (startsWithInsensitive(title, "D:")) colorClass = "cat-d";
-              else if (startsWithInsensitive(title, "M:")) colorClass = "cat-m";
-              else if (startsWithInsensitive(title, "S:")) colorClass = "cat-s";
-              else if (
-                startsWithInsensitive(title, "AT:") ||
-                startsWithInsensitive(title, "Forlasi")
-              )
-                colorClass = "cat-matena";
-              else if (startsWithInsensitive(title, "MU:"))
-                colorClass = "cat-mu";
-              else if (startsWithInsensitive(title, "VP:"))
-                colorClass = "cat-vp";
-              else if (startsWithInsensitive(title, "Ludo:"))
-                colorClass = "cat-ludo";
-              else if (startsWithInsensitive(title, "Bruligo"))
-                colorClass = "cat-bruligo";
-
-              // Apliki class al TD
-              if (colorClass) td.classList.add(colorClass);
+              categorySettings.apply(td, item.ev.summary);
 
               // 1. Titolo
               const strong = document.createElement("strong");
