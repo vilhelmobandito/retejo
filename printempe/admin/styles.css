@@ -373,3 +373,24 @@ input[type="checkbox"] { accent-color: var(--accent); width: 18px; height: 18px;
   .category-swatch { width: 32px; }
   .category-actions .secondary { padding: 6px 12px; }
 }
+
+/* BILDSIMBOLO DE LA RETAPLIKAĴO */
+.admin-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.icon-settings { display: grid; gap: 20px; }
+.icon-settings h2 { margin: 0; font-size: 1.1rem; font-weight: 600; }
+.icon-previews { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.icon-preview {
+  min-height: 135px; display: flex; flex-direction: column; justify-content: center;
+  align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 8px; padding: 10px;
+}
+.icon-preview img, .icon-new-preview img {
+  object-fit: contain; max-width: 100%; background: #dce0e4; border-radius: 6px;
+}
+.icon-preview span { color: var(--muted); font-size: .82rem; }
+.icon-new-preview { display: flex; align-items: center; gap: 14px; }
+.icon-new-preview[hidden] { display: none; }
+.icon-reset { border-top: 1px solid var(--line); padding-top: 14px; justify-items: start; }
+@media (max-width: 480px) {
+  .admin-tabs a { font-size: .83rem; }
+  .icon-preview { min-height: 110px; padding: 6px; }
+}

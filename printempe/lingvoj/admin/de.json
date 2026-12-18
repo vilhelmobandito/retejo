@@ -68,5 +68,22 @@
   "max_categories": "Maximal 200 Kategorien.",
   "new_category": "Neue Kategorie",
   "category_color_picker": "Farbauswahl",
-  "eyedropper_error": "Die Farbe konnte nicht vom Bildschirm ausgewählt werden. Verwenden Sie die Farbauswahl oder den Hexadezimalcode."
+  "eyedropper_error": "Die Farbe konnte nicht vom Bildschirm ausgewählt werden. Verwenden Sie die Farbauswahl oder den Hexadezimalcode.",
+  "source_section": "Quellcode und Installation",
+  "source_code_url_label": "Adresse des Quellcodes",
+  "error_source_code_url": "Geben Sie eine gültige HTTP- oder HTTPS-Adresse ein.",
+  "namespace_hint": "Automatische Installationskennung: {namespace}.",
+  "icon_settings": "App-Symbol",
+  "icon_current": "Aktuelles Symbol",
+  "icon_upload_label": "Neues PNG-Bild hochladen",
+  "icon_upload_hint": "Quadratisches PNG, 512–2048 Pixel pro Seite, maximal 2 MB. Die benötigten Größen werden automatisch erstellt.",
+  "icon_new_preview": "Vorschau",
+  "icon_reset_hint": "Die mit dem Programm gelieferten Symbole wiederherstellen.",
+  "icon_reset_confirm": "Das ursprüngliche Symbol wiederherstellen?",
+  "icon_reset": "Original wiederherstellen",
+  "icon_gd_required": "Zum Hochladen von Bildern wird die PHP-Erweiterung GD benötigt.",
+  "icon_invalid_upload": "Wählen Sie ein gültiges quadratisches PNG (512–2048 Pixel, maximal 2 MB).",
+  "icon_conflict": "Das Symbol wurde während der Bearbeitung geändert. Laden Sie die Seite neu.",
+  "icon_save_error": "Das Symbol konnte nicht gespeichert werden.",
+  "icon_saved": "Das Symbol wurde gespeichert."
 }

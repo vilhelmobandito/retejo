@@ -174,6 +174,16 @@ page_open('settings', true);
     </div>
   </fieldset>
 
+  <fieldset>
+    <legend><?= e('source_section') ?></legend>
+    <div class="field">
+      <label for="source_code_url"><?= e('source_code_url_label') ?></label>
+      <input id="source_code_url" name="source_code_url" type="url" maxlength="2048" value="<?= h($values['source_code_url']) ?>" required<?= field_attributes('source_code_url', $errors) ?>>
+      <?php field_error('source_code_url', $errors); ?>
+    </div>
+    <p class="hint"><?= e('namespace_hint', ['namespace' => installation_namespace()]) ?></p>
+  </fieldset>
+
   <div class="form-actions">
     <a class="secondary cancel-link" href="index.php"><?= e('discard_changes') ?></a>
     <button class="primary" type="submit"><?= e('save_changes') ?></button>

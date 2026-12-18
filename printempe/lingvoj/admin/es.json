@@ -68,5 +68,22 @@
   "max_categories": "Máximo de 200 categorías.",
   "new_category": "Nueva categoría",
   "category_color_picker": "Selector de color",
-  "eyedropper_error": "No se pudo seleccionar un color de la pantalla. Usá el selector de color o el código hexadecimal."
+  "eyedropper_error": "No se pudo seleccionar un color de la pantalla. Usá el selector de color o el código hexadecimal.",
+  "source_section": "Código fuente e instalación",
+  "source_code_url_label": "Dirección del código fuente",
+  "error_source_code_url": "Ingresá una dirección HTTP o HTTPS válida.",
+  "namespace_hint": "Identificador automático de la instalación: {namespace}.",
+  "icon_settings": "Icono",
+  "icon_current": "Icono actual",
+  "icon_upload_label": "Subir una nueva imagen PNG",
+  "icon_upload_hint": "PNG cuadrado, de 512 a 2048 píxeles por lado, máximo 2 MB. Los tamaños necesarios se generan automáticamente.",
+  "icon_new_preview": "Vista previa",
+  "icon_reset_hint": "Restaurá los iconos suministrados con el programa.",
+  "icon_reset_confirm": "¿Restaurar el icono original?",
+  "icon_reset": "Restaurar original",
+  "icon_gd_required": "Para subir imágenes se requiere la extensión PHP GD.",
+  "icon_invalid_upload": "Elegí un PNG cuadrado válido (512 a 2048 píxeles, máximo 2 MB).",
+  "icon_conflict": "El icono cambió mientras lo editabas. Recargá y volvé a intentar.",
+  "icon_save_error": "No se pudo guardar el icono.",
+  "icon_saved": "Se guardó el icono."
 }

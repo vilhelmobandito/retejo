@@ -68,5 +68,22 @@
   "max_categories": "Maksimume 200 kategorioj.",
   "new_category": "Nova kategorio",
   "category_color_picker": "Kolorelektilo",
-  "eyedropper_error": "Ne eblis elekti koloron de la ekrano. Uzu la kolorelektilon aŭ la deksesuman kodon."
+  "eyedropper_error": "Ne eblis elekti koloron de la ekrano. Uzu la kolorelektilon aŭ la deksesuman kodon.",
+  "source_section": "Fontkodo kaj instalado",
+  "source_code_url_label": "Adreso de la fontkodo",
+  "error_source_code_url": "Enigu validan HTTP- aŭ HTTPS-adreson.",
+  "namespace_hint": "Aŭtomata identigilo de la instalado: {namespace}.",
+  "icon_settings": "Bildsimbolo",
+  "icon_current": "Aktuala bildsimbolo",
+  "icon_upload_label": "Alŝuti novan PNG-bildon",
+  "icon_upload_hint": "Kvadrata PNG-bildo, 512–2048 rastrumeroj ĉiuflanke, maksimume 2 MB. La bezonataj grandecoj estas kreataj aŭtomate.",
+  "icon_new_preview": "Antaŭrigardo",
+  "icon_reset_hint": "Restarigu la bildsimbolojn liveritajn kun la programo.",
+  "icon_reset_confirm": "Ĉu restarigi la originalan bildsimbolon?",
+  "icon_reset": "Restarigi originalon",
+  "icon_gd_required": "Por alŝuti bildojn necesas la PHP-etendaĵo GD.",
+  "icon_invalid_upload": "Elektu validan kvadratan PNG-bildon (512–2048 rastrumeroj, maksimume 2 MB).",
+  "icon_conflict": "La bildsimbolo ŝanĝiĝis dum vi redaktis. Reŝargu kaj reprovu.",
+  "icon_save_error": "Ne eblis konservi la bildsimbolon.",
+  "icon_saved": "La bildsimbolo estas konservita."
 }

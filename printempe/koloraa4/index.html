@@ -2,12 +2,12 @@
 <html lang="eo">
   <head>
     <meta charset="UTF-8" />
-    <title data-i18n="page_title_color">Printempe</title>
+    <title data-i18n="page_title_color">Programo</title>
 
-    <link rel="icon" href="../favicon/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="../favicon.php?size=svg" type="image/svg+xml" />
     <link
       rel="icon"
-      href="../favicon/favicon.ico"
+      href="../favicon.php?size=ico"
       sizes="any"
       type="image/x-icon"
     />
@@ -15,31 +15,31 @@
       rel="icon"
       type="image/png"
       sizes="192x192"
-      href="../favicon/android-chrome-192.png"
+      href="../favicon.php?size=192"
     />
     <link
       rel="icon"
       type="image/png"
       sizes="512x512"
-      href="../favicon/android-chrome-512.png"
+      href="../favicon.php?size=512"
     />
     <link
       rel="apple-touch-icon"
       sizes="120x120"
-      href="../favicon/apple-touch-icon-120.png"
+      href="../favicon.php?size=120"
     />
     <link
       rel="apple-touch-icon"
       sizes="180x180"
-      href="../favicon/apple-touch-icon-180.png"
+      href="../favicon.php?size=180"
     />
     <script src="https://unpkg.com/ical.js@2.2.1/dist/ical.es5.min.cjs"></script>
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
     <!-- Cache-busting per versinumero -->
     <link rel="stylesheet" href="koloraa4.css?v=20261213-1" />
-    <script src="../js/calendar.js?v=20261218-1" defer></script>
-    <script src="../js/fontkodo.js?v=20261213-1" defer></script>
+    <script src="../js/calendar.js?v=20261218-2" defer></script>
+
   </head>
   <body>
     <div class="top-bar">
@@ -51,13 +51,12 @@
     <input type="file" id="icsFile" accept=".ics" style="display: none" />
 
     <footer id="piedlinio">
-      <p>
+      <p id="organizationCredit" hidden>
         <span data-i18n="organization_credit">Organizado kaj respondeco pri la enhavo:</span>
-        <span id="organizerName">EsperantoLand&nbsp;e.&nbsp;V.</span> ·
+        <span id="organizerName"></span> ·
         <a
           id="impressumLink"
           data-i18n="legal_notice"
-          href="https://esperanto.land/de/kontakto.html"
           target="_blank"
           rel="noopener noreferrer"
           >Impressum</a

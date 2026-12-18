@@ -6,11 +6,13 @@ if (!defined('PROGRAMO_ADMIN')) {
     exit;
 }
 
+define('PROGRAMO_INSTALLATION', true);
+require dirname(__DIR__) . '/php/instalo.php';
+
 // Privataj datumoj restas ekster la reta dosierujo kaj Git.
 function private_dir(): string
 {
-    $repository = dirname(__DIR__, 2);
-    return dirname($repository) . '/' . basename(dirname(__DIR__)) . '-private';
+    return installation_private_dir();
 }
 
 function inside_dir(string $path, string $parent): bool
@@ -288,8 +290,8 @@ function page_open(string $title, bool $wide = false): void
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#dadcde">
   <title><?= e($title) ?></title>
-  <link rel="icon" href="../favicon/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="icon" href="../<?= h(installation_icon_url('svg', installation_icon_version())) ?>" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=5">
   <script src="../js/temo.js?v=2" defer></script>
 </head>
 <body>
@@ -303,7 +305,7 @@ function page_open(string $title, bool $wide = false): void
           <button class="secondary" type="submit"><?= e('logout') ?></button>
         </form>
       <?php endif; ?>
-     <button id="theme-toggle" data-theme-storage="admin-theme" class="theme-toggle"type="button" aria-label="<?= e('theme_toggle') ?>" title="<?= e('theme_toggle') ?>">☀︎ / ☾</button>
+      <button id="theme-toggle" data-theme-storage="admin-theme" class="theme-toggle" type="button" aria-label="<?= e('theme_toggle') ?>" title="<?= e('theme_toggle') ?>">☀︎ / ☾</button>
     </div>
   </header>
   <main<?= $wide ? ' class="admin-main"' : '' ?>>
@@ -313,6 +315,7 @@ function page_open(string $title, bool $wide = false): void
         <nav class="admin-tabs" aria-label="<?= e('administration') ?>">
           <a href="index.php"<?= $title === 'settings' ? ' aria-current="page"' : '' ?>><?= e('settings') ?></a>
           <a href="kategorioj.php"<?= $title === 'categories' ? ' aria-current="page"' : '' ?>><?= e('categories') ?></a>
+          <a href="bildsimbolo.php"<?= $title === 'icon_settings' ? ' aria-current="page"' : '' ?>><?= e('icon_settings') ?></a>
         </nav>
       <?php endif; ?>
 <?php

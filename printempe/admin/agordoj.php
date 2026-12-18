@@ -14,7 +14,7 @@ const LANGUAGE_CODES = ['eo', 'en', 'es', 'de'];
 const CONFIG_FIELDS = [
     'event_name', 'ics_url', 'event_timezone', 'event_start', 'event_end',
     'refresh_seconds', 'frontend_language', 'backend_language',
-    'organizer_name', 'impressum_url',
+    'organizer_name', 'impressum_url', 'source_code_url',
 ];
 
 function config_snapshot(): array
@@ -37,7 +37,7 @@ function config_form_values(array $config): array
 {
     $values = [];
     foreach (CONFIG_FIELDS as $key) {
-        $value = $config[$key] ?? '';
+        $value = $config[$key] ?? ($key === 'source_code_url' ? installation_source_default() : '');
         $values[$key] = is_string($value) ? $value : '';
     }
     $interval = $config['refresh_interval'] ?? null;
@@ -176,6 +176,9 @@ function validate_settings(array $values, array $original): array
     if (!valid_web_url($values['impressum_url'])) {
         $errors['impressum_url'] = 'error_impressum';
     }
+    if (!valid_web_url($values['source_code_url'])) {
+        $errors['source_code_url'] = 'error_source_code_url';
+    }
     return $errors;
 }
 
@@ -227,7 +230,9 @@ function update_settings(array $values, string $revision): string
                 $config[$key] = $values[$key];
             }
         }
-        // Konservu nekonatajn/agordajn kampojn (ekz. storage_namespace) kaj
+        // La identigilo devenas de la dosieruja nomo, ne de kopiita agordo.
+        $config['storage_namespace'] = installation_namespace();
+        // Konservu nekonatajn/agordajn kampojn kaj
         // ankaŭ unu antaŭan version en la privata dosierujo.
         if ($config !== $snapshot['config']) {
             write_json($d . '/config-previous.json', $snapshot['config']);

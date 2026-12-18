@@ -98,15 +98,37 @@ export async function loadLanguage(baseUrl, requestedLanguage) {
       organizer.textContent = config.organizer_name.trim().replace(/\s+/gu, "\u00a0");
     }
 
+    const fontkodo = document.getElementById("fontkodo");
+    if (fontkodo && isText(config.source_code_url)) {
+      try {
+        const url = new URL(config.source_code_url);
+        if (["https:", "http:"].includes(url.protocol)) fontkodo.href = url.href;
+      } catch {
+        // La komuna deponeja ligilo restas valida.
+      }
+    }
+
+    if (isText(config.icon_version)) {
+      for (const link of document.querySelectorAll('link[href*="favicon.php?size="]')) {
+        const url = new URL(link.href);
+        url.searchParams.set("v", config.icon_version);
+        if (link.href !== url.href) link.href = url.href;
+      }
+    }
+
     const impressum = document.getElementById("impressumLink");
     if (impressum && isText(config.impressum_url)) {
       try {
         const url = new URL(config.impressum_url);
         if (["https:", "http:"].includes(url.protocol)) {
           impressum.href = url.href;
+          if (isText(config.organizer_name)) {
+            const credit = document.getElementById("organizationCredit");
+            if (credit) credit.hidden = false;
+          }
         }
       } catch {
-        // Konservi la originalan ligilon se la agordo estas nevalida.
+        // Ne montru nekonfirmitajn organizajn informojn.
       }
     }
   }

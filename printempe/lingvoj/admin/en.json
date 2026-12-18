@@ -68,5 +68,22 @@
   "max_categories": "Maximum 200 categories.",
   "new_category": "New category",
   "category_color_picker": "Color picker",
-  "eyedropper_error": "Could not pick a color from the screen. Use the color picker or hexadecimal code."
+  "eyedropper_error": "Could not pick a color from the screen. Use the color picker or hexadecimal code.",
+  "source_section": "Source code and installation",
+  "source_code_url_label": "Source code URL",
+  "error_source_code_url": "Enter a valid HTTP or HTTPS URL.",
+  "namespace_hint": "Automatic installation identifier: {namespace}.",
+  "icon_settings": "App icon",
+  "icon_current": "Current icon",
+  "icon_upload_label": "Upload a new PNG image",
+  "icon_upload_hint": "Square PNG, 512–2048 pixels per side, maximum 2 MB. The required sizes are generated automatically.",
+  "icon_new_preview": "Preview",
+  "icon_reset_hint": "Restore the icons supplied with the program.",
+  "icon_reset_confirm": "Restore the original icon?",
+  "icon_reset": "Restore original",
+  "icon_gd_required": "The PHP GD extension is required for image uploads.",
+  "icon_invalid_upload": "Choose a valid square PNG (512–2048 pixels, maximum 2 MB).",
+  "icon_conflict": "The icon changed while you were editing. Reload and try again.",
+  "icon_save_error": "Could not save the icon.",
+  "icon_saved": "The icon was saved."
 }

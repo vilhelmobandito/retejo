@@ -29,7 +29,7 @@ const MAX_DESCRIPTION_LENGTH = window.matchMedia(
   : 270;
 
 async function loadConfig() {
-  const response = await fetch(new URL("config.json", BASE_URL), {
+  const response = await fetch(new URL("config.php", BASE_URL), {
     cache: "no-store",
   });
 
@@ -40,7 +40,7 @@ async function loadConfig() {
   const config = await response.json();
 
   const { loadLanguage } = await import(
-    new URL("js/lingvoj.js?v=20261218-1", BASE_URL)
+    new URL("js/lingvoj.js?v=20261218-2", BASE_URL)
   );
   languageSettings = await loadLanguage(BASE_URL, config.frontend_language);
   languageSettings.applyDocument(config);
