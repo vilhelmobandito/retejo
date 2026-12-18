@@ -1,0 +1,7 @@
+DirectoryIndex index.php
+Options -Indexes
+
+# La interna kodo kaj la agorda skripto ne estas publikaj paĝoj.
+<FilesMatch "^(komuna\.php|krei-uzanton\.(php|sh))$">
+    Require all denied
+</FilesMatch>

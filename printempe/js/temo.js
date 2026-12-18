@@ -28,19 +28,27 @@
     <span class="ikono ikono-luno" aria-hidden="true">${SVG_MOON}</span>
   `;
 
-  const konservita = localStorage.getItem("theme");
+  const konservaKlavo = butono.dataset.themeStorage || "theme";
+  const konservita = localStorage.getItem(konservaKlavo);
   const preferasMalhela = window.matchMedia(
     "(prefers-color-scheme: dark)",
   ).matches;
-  const komencaTemo = konservita || (preferasMalhela ? "dark" : "light");
+  const komencaTemo =
+    konservita ||
+    localStorage.getItem("theme") ||
+    (preferasMalhela ? "dark" : "light");
 
   aplikiTemon(komencaTemo);
+
+  if (!konservita && konservaKlavo !== "theme") {
+    localStorage.setItem(konservaKlavo, komencaTemo);
+  }
 
   butono.addEventListener("click", function () {
     const nuna = document.documentElement.getAttribute("data-theme");
     const nova = nuna === "dark" ? "light" : "dark";
     aplikiTemon(nova);
-    localStorage.setItem("theme", nova);
+    localStorage.setItem(konservaKlavo, nova);
   });
 
   function aplikiTemon(temo) {

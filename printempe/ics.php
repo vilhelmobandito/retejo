@@ -1,34 +1,31 @@
 <?php
-// ================================
-// --- PROXY ICS POR KALENDARA SERVO
-// ================================
+declare(strict_types=1);
 
-// Publika URL de la kalendaro (nur legado)
-$config = json_decode(file_get_contents(__DIR__ . '/config.json'), true);
-$ICS_URL = $config['ics_url'];
+ini_set('display_errors', '0');
 
-// Ĝustaj kaplinioj
-header("Content-Type: text/calendar; charset=utf-8");
-header("Cache-Control: no-cache, no-store, must-revalidate");
-header("Pragma: no-cache");
-header("Expires: 0");
+define('PROGRAMO_SERVER', true);
+require __DIR__ . '/php/kalendaro.php';
 
-// Elŝuti kaj re-sendigi la ICS
-$ics = @file_get_contents($ICS_URL);
+header('Content-Type: text/calendar; charset=utf-8');
+header('Cache-Control: no-cache, no-store, must-revalidate');
+header('Pragma: no-cache');
+header('Expires: 0');
+header('X-Content-Type-Options: nosniff');
 
-if ($ics === false) {
+try {
+    $raw = file_get_contents(__DIR__ . '/config.json');
+    if ($raw === false) {
+        throw new RuntimeException('Nelegebla agordo.');
+    }
+    $config = json_decode($raw, true, 64, JSON_THROW_ON_ERROR);
+    $url = $config['ics_url'] ?? null;
+    if (!is_string($url)) {
+        throw new RuntimeException('Nevalida kalendara adreso.');
+    }
+    echo fetch_calendar($url);
+} catch (Throwable $error) {
+    // Ne publikigu servilajn detalojn aŭ kalendarajn URL-adresojn.
+    error_log('Programo ICS: ' . $error->getMessage());
     http_response_code(502);
-    echo "BEGIN:VCALENDAR\r\n";
-    echo "VERSION:2.0\r\n";
-    echo "PRODID:-//Programo//ICS Proxy Error//EO\r\n";
-    echo "BEGIN:VEVENT\r\n";
-    echo "SUMMARY:Eraro ŝarĝante la kalendaron\r\n";
-    echo "DESCRIPTION:Ne povis konekti\r\n";
-    echo "DTSTART:19700101T000000Z\r\n";
-    echo "DTEND:19700101T010000Z\r\n";
-    echo "END:VEVENT\r\n";
-    echo "END:VCALENDAR\r\n";
-    exit;
+    echo "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Programo//ICS Proxy Error//EO\r\nEND:VCALENDAR\r\n";
 }
-
-echo $ics;

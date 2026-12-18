@@ -8,6 +8,18 @@ let REFRESH_INTERVAL;
 let EVENT_START;
 let EVENT_END;
 let categorySettings;
+let languageSettings;
+
+// La tradukoj ŝargiĝas antaŭ la kalendaro.
+const t = (key, params) => languageSettings.t(key, params);
+
+function showCalendarMessage(container, key, isError = false) {
+  const message = document.createElement("p");
+  message.style.padding = "20px";
+  if (isError) message.style.color = "red";
+  message.textContent = t(key);
+  container.replaceChildren(message);
+}
 
 // Maksimuma longeco de mallongigitaj priskriboj
 const MAX_DESCRIPTION_LENGTH = window.matchMedia(
@@ -26,6 +38,21 @@ async function loadConfig() {
   }
 
   const config = await response.json();
+
+  const { loadLanguage } = await import(
+    new URL("js/lingvoj.js?v=20261218-1", BASE_URL)
+  );
+  languageSettings = await loadLanguage(BASE_URL, config.frontend_language);
+  languageSettings.applyDocument(config);
+
+  // Ne kunhavigi la steligitajn eventojn kun aliaj instalaĵoj.
+  const namespace =
+    typeof config.storage_namespace === "string" &&
+    /^[a-z0-9][a-z0-9_-]{0,80}$/i.test(config.storage_namespace)
+      ? config.storage_namespace
+      : `programo:${BASE_URL.pathname}`;
+  STARRED_STORAGE_KEY = `${namespace}-starred-events`;
+  EVENT_VIEW_STORAGE_KEY = `${namespace}-event-view`;
 
   EVENT_TIMEZONE = config.event_timezone;
   ICS_PUBLIC_URL = config.ics_url;
@@ -60,7 +87,7 @@ async function loadDefaultICS() {
     const container = document.getElementById("calendar");
 
     if (container) {
-      container.textContent = "Eraro: la eventoj ne povis esti ŝarĝitaj";
+      container.textContent = t("error_events");
     }
   }
 }
@@ -85,7 +112,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     const container = document.getElementById("calendar");
 
     if (container) {
-      container.textContent = "Eraro: la agordo ne povis esti ŝarĝita";
+      container.textContent = languageSettings?.t("error_config") ??
+        "Eraro: la agordo ne povis esti ŝarĝita";
     }
   }
 });
@@ -317,9 +345,7 @@ function parseICS(text) {
   } catch (e) {
     console.error("Eraro en parseICS:", e);
     const container = document.getElementById("calendar");
-    if (container)
-      container.innerHTML =
-        '<p style="color:red; padding:20px;">Eraro dum prilaborado de la .ics: kontrolu la konzolon.</p>';
+    if (container) showCalendarMessage(container, "error_ics", true);
   }
 }
 
@@ -392,7 +418,7 @@ function getHourDecimal(date) {
 function formatTime(date) {
   if (!date || !(date instanceof Date) || isNaN(date)) return "";
   try {
-    return date.toLocaleTimeString("eo", {
+    return date.toLocaleTimeString("en-GB", {
       hour: "2-digit",
       minute: "2-digit",
       hourCycle: "h23",
@@ -403,42 +429,6 @@ function formatTime(date) {
       date.getMinutes(),
     ).padStart(2, "0")}`;
   }
-}
-
-// ================================
-// --- FORMATO DE DATO EN ESPERANTO
-// ================================
-const weekdaysEO = [
-  "dimanĉo",
-  "lundo",
-  "mardo",
-  "merkredo",
-  "ĵaŭdo",
-  "vendredo",
-  "sabato",
-];
-
-function formatDateEO(date) {
-  const parts = new Intl.DateTimeFormat("en-CA", {
-    timeZone: EVENT_TIMEZONE,
-    weekday: "short",
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-  }).formatToParts(date);
-
-  const weekday =
-    weekdaysEO[
-      new Date(
-        date.toLocaleString("en-US", { timeZone: EVENT_TIMEZONE }),
-      ).getDay()
-    ];
-
-  const day = parts.find((p) => p.type === "day").value;
-  const month = parts.find((p) => p.type === "month").value;
-  const year = parts.find((p) => p.type === "year").value;
-
-  return `${weekday} ${day}.${month}.${year}`;
 }
 
 // ================================
@@ -528,13 +518,13 @@ function showEventDescription(item, trigger) {
 
   const title = document.createElement("h2");
   title.id = "event-dialog-title";
-  title.textContent = item.ev.summary || "(Sen titolo)";
+  title.textContent = item.ev.summary || t("no_title");
 
   const closeButton = document.createElement("button");
   closeButton.type = "button";
   closeButton.className = "event-dialog-close";
   closeButton.textContent = "×";
-  closeButton.setAttribute("aria-label", "Fermi");
+  closeButton.setAttribute("aria-label", t("close"));
 
   header.append(title, closeButton);
 
@@ -542,7 +532,7 @@ function showEventDescription(item, trigger) {
   info.className = "event-dialog-info";
   info.textContent =
     (item.ev.allDay
-      ? "Tuttaga evento"
+      ? t("all_day_event")
       : `${formatTime(item.s)} – ${formatTime(item.e)}`) +
     (item.ev.location ? ` · ${item.ev.location}` : "");
 
@@ -615,7 +605,7 @@ function shortenDescription(descDiv, item) {
 
   const readMore = document.createElement("span");
   readMore.className = "description-read-more";
-  readMore.textContent = "Legi pli…";
+  readMore.textContent = t("read_more");
 
   button.appendChild(readMore);
 
@@ -630,8 +620,8 @@ function shortenDescription(descDiv, item) {
 // --- STELIGITAJ EVENTOJ
 // ================================
 
-const STARRED_STORAGE_KEY = "printempe-starred-events";
-const EVENT_VIEW_STORAGE_KEY = "printempe-event-view";
+let STARRED_STORAGE_KEY;
+let EVENT_VIEW_STORAGE_KEY;
 
 const STAR_POSITION = "bottom";
 
@@ -841,7 +831,7 @@ function searchTextNodes(root) {
 }
 
 function eventMatchesSearch(ev, pattern) {
-  const fields = [ev.summary || "(Sen titolo)", ev.location || ""];
+  const fields = [ev.summary || t("no_title"), ev.location || ""];
 
   if (!ev.allDay) {
     const s = parseDate(ev.start);
@@ -946,8 +936,10 @@ function renderEventView() {
     status.hidden = !pattern;
     status.textContent = pattern
       ? events.length
-        ? `${events.length} trovitaj programeroj`
-        : "Neniu programero trovita."
+        ? t(events.length === 1 ? "search_matches_one" : "search_matches_other", {
+            count: events.length,
+          })
+        : t("search_no_matches")
       : "";
   }
 
@@ -977,11 +969,6 @@ function createStarButton(ev) {
   button.className = "event-star";
   button.dataset.eventKey = key;
 
-  button.setAttribute(
-    "aria-label",
-    "Steligi la eventon: " + (ev.summary || "(Sen titolo)"),
-  );
-
   function updateButton(target = button) {
     const starred = starredEvents.has(key);
 
@@ -989,7 +976,13 @@ function createStarButton(ev) {
     target.classList.toggle("steligita", starred);
     target.setAttribute("aria-pressed", String(starred));
 
-    target.title = starred ? "Malsteligi la eventon" : "Steligi la eventon";
+    target.title = t(starred ? "unstar_event" : "star_event");
+    target.setAttribute(
+      "aria-label",
+      t(starred ? "unstar_event_label" : "star_event_label", {
+        title: ev.summary || t("no_title"),
+      }),
+    );
   }
 
   button.addEventListener("click", () => {
@@ -1074,8 +1067,7 @@ function buildCalendar(events) {
     });
 
     if (Object.keys(days).length === 0) {
-      container.innerHTML =
-        '<p style="padding:20px;">Neniuj eventoj en la dosiero.</p>';
+      showCalendarMessage(container, "no_events");
       return;
     }
 
@@ -1083,8 +1075,7 @@ function buildCalendar(events) {
     Object.keys(days)
       .sort()
       .forEach((key) => {
-        const date = new Date(key);
-        const title = formatDateEO(date);
+        const title = languageSettings.formatDate(key);
 
         const allDayEvents = (days[key] || []).filter((ev) => ev.allDay);
         const dayEvents = (days[key] || []).filter((ev) => !ev.allDay);
@@ -1185,7 +1176,8 @@ function buildCalendar(events) {
         table.className = "day-table";
         table.dataset.day = key;
         const headerColspan = 1 + maxLaneCols;
-        table.innerHTML = `<thead><tr><th colspan="${headerColspan}">${title}</th></tr></thead>`;
+        table.innerHTML = `<thead><tr><th colspan="${headerColspan}"></th></tr></thead>`;
+        table.querySelector("th").textContent = title;
 
         // Difini la larĝon de la kolumnoj
         const colgroup = document.createElement("colgroup");
@@ -1220,7 +1212,7 @@ function buildCalendar(events) {
 
           // Titolo
           const strong = document.createElement("strong");
-          strong.textContent = ev.summary || "(Sen titolo)";
+          strong.textContent = ev.summary || t("no_title");
           highlightEventSearch(strong);
           eventoDiv.appendChild(strong);
 
@@ -1322,7 +1314,7 @@ function buildCalendar(events) {
 
               // 1. Titolo
               const strong = document.createElement("strong");
-              strong.textContent = item.ev.summary || "(Sen titolo)";
+              strong.textContent = item.ev.summary || t("no_title");
               highlightEventSearch(strong);
               eventoDiv.appendChild(strong);
               eventoDiv.appendChild(document.createElement("br"));
@@ -1449,13 +1441,14 @@ function buildCalendar(events) {
 // --- KOPII ICS-LIGILON AL TONDUJO
 // ================================
 function copyICSLink() {
+  if (!ICS_PUBLIC_URL || !languageSettings) return;
   const icsURL = ICS_PUBLIC_URL;
 
   if (navigator.clipboard && window.isSecureContext) {
     navigator.clipboard
       .writeText(icsURL)
       .then(() => {
-        showCopyFeedback("Ligilo kopiita!");
+        showCopyFeedback(t("link_copied"));
       })
       .catch((err) => {
         console.error("Eraro kopiante:", err);
@@ -1468,7 +1461,7 @@ function copyICSLink() {
     tempInput.select();
     document.execCommand("copy");
     document.body.removeChild(tempInput);
-    showCopyFeedback("Ligilo kopiita!");
+    showCopyFeedback(t("link_copied"));
   }
 }
 
@@ -1483,11 +1476,11 @@ function showCopyFeedback(message) {
 
   // Konservi la antaŭan konduton en la aliaj versioj
   if (!btn.querySelector(".copy-icon")) {
-    const originalText = btn.textContent;
+    clearTimeout(copyFeedbackTimeout);
     btn.textContent = message;
 
-    setTimeout(() => {
-      btn.textContent = originalText;
+    copyFeedbackTimeout = setTimeout(() => {
+      btn.textContent = t("copy_calendar_text");
     }, 2000);
 
     return;
@@ -1502,8 +1495,8 @@ function showCopyFeedback(message) {
 
   copyFeedbackTimeout = setTimeout(() => {
     btn.classList.remove("kopiita");
-    btn.title = "Kopii la kalendaran ligilon";
-    btn.setAttribute("aria-label", "Kopii la kalendaran ligilon");
+    btn.title = t("copy_calendar");
+    btn.setAttribute("aria-label", t("copy_calendar"));
   }, 2000);
 }
 
@@ -1572,7 +1565,7 @@ function fitPrintTables() {
   document.body.appendChild(frame);
   try {
     const doc = frame.contentDocument;
-    doc.documentElement.setAttribute("lang", "eo");
+    doc.documentElement.setAttribute("lang", languageSettings.language);
     const theme = document.documentElement.getAttribute("data-theme");
     if (theme) doc.documentElement.setAttribute("data-theme", theme);
     doc.body.className = document.body.className;

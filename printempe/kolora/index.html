@@ -2,7 +2,7 @@
 <html lang="eo">
   <head>
     <meta charset="UTF-8" />
-    <title>Printempe</title>
+    <title data-i18n="page_title_color">Printempe</title>
 
     <link rel="icon" href="../favicon/favicon.svg" type="image/svg+xml" />
     <link
@@ -38,22 +38,25 @@
     <script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
     <!-- Cache-busting per versinumero -->
     <link rel="stylesheet" href="kolora.css?v=20261213-1" />
-    <script src="../js/kolora.js?v=20261205-1" defer></script>
+    <script src="../js/kolora.js?v=20261218-1" defer></script>
     <script src="../js/fontkodo.js?v=20261213-1" defer></script>
   </head>
   <body>
     <div class="top-bar">
-      <button id="copyICS">Kopii ligilon por aboni kalendaron</button>
-      <a id="subscribeICS" href="#" target="_blank"> Elŝuti kalendaron </a>
+      <button id="copyICS" data-i18n="copy_calendar_text">Kopii ligilon por aboni kalendaron</button>
+      <a id="subscribeICS" data-i18n="download_calendar_text" href="#" target="_blank" rel="noopener noreferrer"> Elŝuti kalendaron </a>
     </div>
-    <h1>Programo por printi kolore</h1>
+    <h1 data-i18n="color_print_heading">Programo por printi kolore</h1>
     <div id="calendar"></div>
     <input type="file" id="icsFile" accept=".ics" style="display: none" />
 
     <footer id="piedlinio">
       <p>
-        Organizado kaj respondeco pri la enhavo: EsperantoLand&nbsp;e.&nbsp;V. ·
+        <span data-i18n="organization_credit">Organizado kaj respondeco pri la enhavo:</span>
+        <span id="organizerName">EsperantoLand&nbsp;e.&nbsp;V.</span> ·
         <a
+          id="impressumLink"
+          data-i18n="legal_notice"
           href="https://esperanto.land/de/kontakto.html"
           target="_blank"
           rel="noopener noreferrer"
@@ -61,8 +64,8 @@
         >
       </p>
       <p>
-        Teĥnika realigo: © 2026 Vilhelmo Badino<br />
-        Libera programaro laŭ la
+        <span data-i18n="technical_credit">Teĥnika realigo:</span> © 2026 Vilhelmo Badino<br />
+        <span data-i18n="software_license">Libera programaro laŭ la</span>
         <a
           href="https://www.gnu.org/licenses/agpl-3.0.html"
           target="_blank"
@@ -72,6 +75,7 @@
         ·
         <a
           id="fontkodo"
+          data-i18n="source_code"
           href="https://github.com/vilhelmobandito/retejo"
           target="_blank"
           rel="noopener noreferrer"

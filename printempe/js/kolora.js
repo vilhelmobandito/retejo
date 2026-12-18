@@ -9,6 +9,18 @@ let REFRESH_INTERVAL;
 let EVENT_START;
 let EVENT_END;
 let categorySettings;
+let languageSettings;
+
+// La tradukoj ŝargiĝas antaŭ la kalendaro.
+const t = (key, params) => languageSettings.t(key, params);
+
+function showCalendarMessage(container, key, isError = false) {
+  const message = document.createElement("p");
+  message.style.padding = "20px";
+  if (isError) message.style.color = "red";
+  message.textContent = t(key);
+  container.replaceChildren(message);
+}
 
 async function loadConfig() {
   const response = await fetch(new URL("config.json", BASE_URL), {
@@ -20,6 +32,12 @@ async function loadConfig() {
   }
 
   const config = await response.json();
+
+  const { loadLanguage } = await import(
+    new URL("js/lingvoj.js?v=20261218-1", BASE_URL)
+  );
+  languageSettings = await loadLanguage(BASE_URL, config.frontend_language);
+  languageSettings.applyDocument(config);
 
   EVENT_TIMEZONE = config.event_timezone;
   ICS_PUBLIC_URL = config.ics_url;
@@ -54,7 +72,7 @@ async function loadDefaultICS() {
     const container = document.getElementById("calendar");
 
     if (container) {
-      container.textContent = "Eraro: la eventoj ne povis esti ŝarĝitaj";
+      container.textContent = t("error_events");
     }
   }
 }
@@ -76,7 +94,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     const container = document.getElementById("calendar");
 
     if (container) {
-      container.textContent = "Eraro: la agordo ne povis esti ŝarĝita";
+      container.textContent = languageSettings?.t("error_config") ??
+        "Eraro: la agordo ne povis esti ŝarĝita";
     }
   }
 });
@@ -287,9 +306,7 @@ function parseICS(text) {
   } catch (e) {
     console.error("Eraro en parseICS:", e);
     const container = document.getElementById("calendar");
-    if (container)
-      container.innerHTML =
-        '<p style="color:red; padding:20px;">Eraro dum prilaborado de la .ics: kontrolu la konzolon.</p>';
+    if (container) showCalendarMessage(container, "error_ics", true);
   }
 }
 
@@ -362,7 +379,7 @@ function getHourDecimal(date) {
 function formatTime(date) {
   if (!date || !(date instanceof Date) || isNaN(date)) return "";
   try {
-    return date.toLocaleTimeString("eo", {
+    return date.toLocaleTimeString("en-GB", {
       hour: "2-digit",
       minute: "2-digit",
       hourCycle: "h23",
@@ -373,42 +390,6 @@ function formatTime(date) {
       date.getMinutes(),
     ).padStart(2, "0")}`;
   }
-}
-
-// ================================
-// --- FORMATO DE DATO EN ESPERANTO
-// ================================
-const weekdaysEO = [
-  "dimanĉo",
-  "lundo",
-  "mardo",
-  "merkredo",
-  "ĵaŭdo",
-  "vendredo",
-  "sabato",
-];
-
-function formatDateEO(date) {
-  const parts = new Intl.DateTimeFormat("en-CA", {
-    timeZone: EVENT_TIMEZONE,
-    weekday: "short",
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-  }).formatToParts(date);
-
-  const weekday =
-    weekdaysEO[
-      new Date(
-        date.toLocaleString("en-US", { timeZone: EVENT_TIMEZONE }),
-      ).getDay()
-    ];
-
-  const day = parts.find((p) => p.type === "day").value;
-  const month = parts.find((p) => p.type === "month").value;
-  const year = parts.find((p) => p.type === "year").value;
-
-  return `${weekday} ${day}.${month}.${year}`;
 }
 
 // ================================
@@ -461,8 +442,7 @@ function buildCalendar(events) {
     });
 
     if (Object.keys(days).length === 0) {
-      container.innerHTML =
-        '<p style="padding:20px;">Neniuj eventoj en la dosiero.</p>';
+      showCalendarMessage(container, "no_events");
       return;
     }
 
@@ -470,8 +450,7 @@ function buildCalendar(events) {
     Object.keys(days)
       .sort()
       .forEach((key) => {
-        const date = new Date(key);
-        const title = formatDateEO(date);
+        const title = languageSettings.formatDate(key);
 
         const allDayEvents = (days[key] || []).filter((ev) => ev.allDay);
         const dayEvents = (days[key] || []).filter((ev) => !ev.allDay);
@@ -571,7 +550,8 @@ function buildCalendar(events) {
         const table = document.createElement("table");
         table.className = "day-table";
         const headerColspan = 1 + maxLaneCols;
-        table.innerHTML = `<thead><tr><th colspan="${headerColspan}">${title}</th></tr></thead>`;
+        table.innerHTML = `<thead><tr><th colspan="${headerColspan}"></th></tr></thead>`;
+        table.querySelector("th").textContent = title;
         const tbody = document.createElement("tbody");
 
         // Montri tuttagajn eventojn super la horaro
@@ -588,7 +568,7 @@ function buildCalendar(events) {
 
           // Titolo
           const strong = document.createElement("strong");
-          strong.textContent = ev.summary || "(Sen titolo)";
+          strong.textContent = ev.summary || t("no_title");
           eventoDiv.appendChild(strong);
 
           // Loko inter krampoj
@@ -671,7 +651,7 @@ function buildCalendar(events) {
 
               // 1. Titolo
               const strong = document.createElement("strong");
-              strong.textContent = item.ev.summary || "(Sen titolo)";
+              strong.textContent = item.ev.summary || t("no_title");
               eventoDiv.appendChild(strong);
               eventoDiv.appendChild(document.createElement("br"));
 
@@ -787,13 +767,14 @@ function buildCalendar(events) {
 // --- KOPII ICS-LIGILON AL TONDUJO
 // ================================
 function copyICSLink() {
+  if (!ICS_PUBLIC_URL || !languageSettings) return;
   const icsURL = ICS_PUBLIC_URL;
 
   if (navigator.clipboard && window.isSecureContext) {
     navigator.clipboard
       .writeText(icsURL)
       .then(() => {
-        showCopyFeedback("Ligilo kopiita!");
+        showCopyFeedback(t("link_copied"));
       })
       .catch((err) => {
         console.error("Eraro kopiante:", err);
@@ -806,22 +787,24 @@ function copyICSLink() {
     tempInput.select();
     document.execCommand("copy");
     document.body.removeChild(tempInput);
-    showCopyFeedback("Ligilo kopiita!");
+    showCopyFeedback(t("link_copied"));
   }
 }
 
 // ================================
 // --- VIDEBLA FEEDBACK
 // ================================
+let copyFeedbackTimeout;
+
 function showCopyFeedback(message) {
   const btn = document.getElementById("copyICS");
   if (!btn) return;
 
-  const originalText = btn.textContent;
+  clearTimeout(copyFeedbackTimeout);
   btn.textContent = message;
 
-  setTimeout(() => {
-    btn.textContent = originalText;
+  copyFeedbackTimeout = setTimeout(() => {
+    btn.textContent = t("copy_calendar_text");
   }, 2000);
 }
 
