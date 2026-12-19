@@ -7,9 +7,9 @@ case "${1:-}" in
     '') action=create ;;
     --change-password) action=change ;;
     --remove) action=remove ;;
-    --list) exec php "$script_dir/krei-uzanton.php" list ;;
+    --list) exec php "$script_dir/uzantoj.php" list ;;
     *)
-        printf '%s\n' 'Uzo: krei-uzanton.sh [--list | --change-password | --remove]' >&2
+        printf '%s\n' 'Uzo: uzantoj.sh [--list | --change-password | --remove]' >&2
         exit 1
         ;;
 esac
@@ -39,8 +39,8 @@ if [[ "$answer" != j && "$answer" != J ]]; then
 fi
 
 if [[ "$action" == remove ]]; then
-    php "$script_dir/krei-uzanton.php" "$action" "$username"
+    php "$script_dir/uzantoj.php" "$action" "$username"
 else
-    printf '%s\n' "$password" | php "$script_dir/krei-uzanton.php" "$action" "$username"
+    printf '%s\n' "$password" | php "$script_dir/uzantoj.php" "$action" "$username"
     unset password confirmation
 fi

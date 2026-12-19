@@ -11,6 +11,30 @@
 Ĉi tiu projekto estas parto de [Retejo](https://retejo.org/), kolekto de liberaj retaplikaĵoj, iloj kaj dokumentoj.
 
 
+La programo montras la horaron de aranĝoj surbaze de ekstera ICS-kalendaro. Ĝi estas reuzebla por malsamaj aranĝoj; la individuaj agordoj estas administrataj per aparta administra interfaco.
+
+### Funkcioj
+
+- Interaga taga programo kun kategorikoloroj en hela kaj malhela reĝimoj.
+- Tuja serĉado kaj persona programo kun steligitaj programeroj.
+- Abonligilo kaj elŝuto de la ICS-kalendaro.
+- Koloraj presaj versioj (A3 kaj A4).
+- Instalebla retaplikaĵo kun agordebla bildsimbolo (laŭ retumila subteno).
+- Pluruzanta administrado de kalendara fonto, datoj, horzono, lingvoj, kategorioj kaj bildsimbolo.
+- Apartaj interfacaj lingvoj: Esperanto, la angla, la hispana kaj la germana.
+
+### Sistemaj postuloj
+
+PHP 8.2 aŭ pli nova kun cURL, GD por generi bildsimbolojn, Bash kaj komandlinia PHP por administri uzantojn, kaj moderna retumilo kun JavaScript. Por produktada administrado necesas HTTPS. Ne necesas datumbaza servilo.
+
+### Dokumentaro
+
+- [Instalado](docs/eo/instalado.md)
+- [Administrado](docs/eo/administrado.md)
+- [Administrado de uzantoj](docs/eo/uzantadministrado.md)
+- [Uzado de la programo](docs/eo/uzado.md)
+
+
 ### Aŭtoro
 
 Copyright © 2026 Vilhelmo Badino
@@ -65,6 +89,30 @@ https://github.com/vilhelmobandito/retejo
 ### About the project
 
 This project is part of [Retejo](https://retejo.org/), a collection of free web applications, tools and documents.
+
+
+The application displays event schedules based on an external ICS calendar. It can be reused for different events; individual settings are managed through a separate administration interface.
+
+### Features
+
+- Interactive daily programme with category colours in light and dark modes.
+- Live search and a personal programme with starred activities.
+- ICS calendar subscription link and download.
+- Colour print layouts (A3 and A4).
+- Installable web application with a configurable icon (subject to browser support).
+- Multi-user administration of calendar source, dates, time zone, languages, categories and application icon.
+- Separate interface language settings: Esperanto, English, Spanish and German.
+
+### System requirements
+
+PHP 8.2 or newer with cURL, GD for generating application icons, Bash and command-line PHP for user management, and a modern browser with JavaScript. HTTPS is required for production administration. No database server is required.
+
+### Documentation
+
+- [Installation](docs/en/instalado.md)
+- [Administration](docs/en/administrado.md)
+- [User management](docs/en/uzantadministrado.md)
+- [User guide](docs/en/uzado.md)
 
 
 ### Author
