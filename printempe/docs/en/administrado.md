@@ -19,6 +19,7 @@ There is no public registration. To create or manage accounts, see [User managem
 - **Time zone:** time zone of the event.
 - **Start and end dates:** the date range of the programme. Use `dd.mm.yyyy` (day, month, year); the end date cannot be earlier than the start date.
 - **Refresh interval:** interval for checking the calendar, between 30 and 86,400 seconds. For example, 300 seconds equals 5 minutes.
+- **Activity descriptions:** set separate character limits for computers and mobile phones, beyond which “Read more…” appears. The default values are 270 and 200 respectively. Enter 0 to always display the full description.
 - **Languages:** select the public interface language and administration language separately. Esperanto, English, Spanish and German are available. The selection does not depend on the browser language; ICS calendar contents are not translated.
 - **Responsible organisation and legal notice:** information about organisation and responsibility for content, separate from the technical implementation and software licence.
 - **Source code URL:** link to the source code of the software in use.

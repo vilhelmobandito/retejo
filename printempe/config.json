@@ -9,5 +9,8 @@
     "event_name": "Printempe",
     "organizer_name": "EsperantoLand e. V.",
     "impressum_url": "https://esperanto.land/de/kontakto.html",
-    "storage_namespace": "printempe"
+    "storage_namespace": "printempe",
+    "description_limit_desktop": 260,
+    "description_limit_mobile": 200,
+    "source_code_url": "https://github.com/vilhelmobandito/retejo"
 }

@@ -142,6 +142,20 @@ page_open('settings', true);
   </fieldset>
 
   <fieldset>
+    <legend><?= e('description_section') ?></legend>
+    <div class="field-grid">
+      <?php foreach (['description_limit_desktop', 'description_limit_mobile'] as $key): ?>
+        <div class="field">
+          <label for="<?= h($key) ?>"><?= e($key) ?></label>
+          <input id="<?= h($key) ?>" name="<?= h($key) ?>" type="number" min="0" max="10000" step="1" value="<?= h($values[$key]) ?>" required<?= field_attributes($key, $errors, 'description-limit-hint') ?>>
+          <?php field_error($key, $errors); ?>
+        </div>
+      <?php endforeach; ?>
+    </div>
+    <p class="hint" id="description-limit-hint"><?= e('description_limit_hint') ?></p>
+  </fieldset>
+
+  <fieldset>
     <legend><?= e('language_section') ?></legend>
     <div class="field-grid">
       <?php foreach (['frontend_language', 'backend_language'] as $key): ?>

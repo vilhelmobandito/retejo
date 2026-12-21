@@ -22,11 +22,20 @@ function showCalendarMessage(container, key, isError = false) {
 }
 
 // Maksimuma longeco de mallongigitaj priskriboj
-const MAX_DESCRIPTION_LENGTH = window.matchMedia(
-  "(max-width: 992px), (pointer: coarse)",
-).matches
-  ? 200
-  : 270;
+let descriptionLimitDesktop = 270;
+let descriptionLimitMobile = 200;
+
+function validDescriptionLimit(value, fallback) {
+  return Number.isInteger(value) && value >= 0 && value <= 10000
+    ? value
+    : fallback;
+}
+
+function getDescriptionLimit() {
+  return window.matchMedia("(max-width: 992px), (pointer: coarse)").matches
+    ? descriptionLimitMobile
+    : descriptionLimitDesktop;
+}
 
 async function loadConfig() {
   const response = await fetch(new URL("config.php", BASE_URL), {
@@ -59,6 +68,8 @@ async function loadConfig() {
   REFRESH_INTERVAL = config.refresh_interval;
   EVENT_START = config.event_start;
   EVENT_END = config.event_end;
+  descriptionLimitDesktop = validDescriptionLimit(config.description_limit_desktop, 270);
+  descriptionLimitMobile = validDescriptionLimit(config.description_limit_mobile, 200);
 
   const { loadCategories } = await import(
     new URL("js/kategorioj.js?v=20261217-1", BASE_URL)
@@ -571,6 +582,9 @@ function shortenDescription(descDiv, item) {
     return;
   }
 
+  const limit = getDescriptionLimit();
+  if (limit === 0) return;
+
   // Eltiri legeblan tekston el la HTML
   const copy = descDiv.cloneNode(true);
 
@@ -584,12 +598,14 @@ function shortenDescription(descDiv, item) {
 
   const text = copy.textContent.replace(/\s+/g, " ").trim();
 
-  if (text.length <= MAX_DESCRIPTION_LENGTH) {
+  const characters = Array.from(text);
+
+  if (characters.length <= limit) {
     return;
   }
 
   // Eviti tranĉi vorton en la mezo
-  let shortened = text.slice(0, MAX_DESCRIPTION_LENGTH);
+  let shortened = characters.slice(0, limit).join("");
   const lastSpace = shortened.lastIndexOf(" ");
 
   if (lastSpace > 0) {

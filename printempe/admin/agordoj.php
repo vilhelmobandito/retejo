@@ -13,7 +13,8 @@ const CONFIG_PATH = __DIR__ . '/../config.json';
 const LANGUAGE_CODES = ['eo', 'en', 'es', 'de'];
 const CONFIG_FIELDS = [
     'event_name', 'ics_url', 'event_timezone', 'event_start', 'event_end',
-    'refresh_seconds', 'frontend_language', 'backend_language',
+    'refresh_seconds', 'description_limit_desktop', 'description_limit_mobile',
+    'frontend_language', 'backend_language',
     'organizer_name', 'impressum_url', 'source_code_url',
 ];
 
@@ -42,6 +43,10 @@ function config_form_values(array $config): array
     }
     $interval = $config['refresh_interval'] ?? null;
     $values['refresh_seconds'] = is_int($interval) ? (string) ($interval / 1000) : '';
+    foreach (['description_limit_desktop' => 270, 'description_limit_mobile' => 200] as $key => $default) {
+        $limit = $config[$key] ?? $default;
+        $values[$key] = (string) (is_int($limit) && $limit >= 0 && $limit <= 10000 ? $limit : $default);
+    }
     return $values;
 }
 
@@ -168,6 +173,11 @@ function validate_settings(array $values, array $original): array
         || (int) $values['refresh_seconds'] < 30 || (int) $values['refresh_seconds'] > 86400) {
         $errors['refresh_seconds'] = 'error_refresh';
     }
+    foreach (['description_limit_desktop', 'description_limit_mobile'] as $key) {
+        if (!preg_match('/^[0-9]{1,5}$/D', $values[$key]) || (int) $values[$key] > 10000) {
+            $errors[$key] = 'error_description_limit';
+        }
+    }
     foreach (['frontend_language', 'backend_language'] as $language) {
         if (!in_array($values[$language], LANGUAGE_CODES, true)) {
             $errors[$language] = 'error_language';
@@ -226,6 +236,8 @@ function update_settings(array $values, string $revision): string
         foreach (CONFIG_FIELDS as $key) {
             if ($key === 'refresh_seconds') {
                 $config['refresh_interval'] = (int) $values[$key] * 1000;
+            } elseif (in_array($key, ['description_limit_desktop', 'description_limit_mobile'], true)) {
+                $config[$key] = (int) $values[$key];
             } else {
                 $config[$key] = $values[$key];
             }
