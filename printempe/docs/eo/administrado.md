@@ -19,7 +19,7 @@ Ne ekzistas publika registriĝo. Por krei aŭ administri kontojn, vidu [Administ
 - **Horzono:** horzono de la aranĝo.
 - **Komenca kaj fina dato:** la datintervalo de la programo. Uzu la formaton `tt.mm.jjjj` (tago, monato, jaro); la fina dato ne povas esti pli frua ol la komenca.
 - **Refreŝiga intervalo:** intervalo por kontroli la kalendaron, inter 30 kaj 86 400 sekundoj. Ekzemple, 300 sekundoj egalas al 5 minutoj.
-- **Priskriboj de programeroj:** agordu aparte la maksimuman nombron da signoj por komputiloj kaj poŝtelefonoj, post kiu aperas «Legi pli…». La defaŭltaj valoroj estas respektive 270 kaj 200. Enigu 0 por ĉiam montri la kompletan priskribon.
+- **Priskriboj de programeroj:** agordu aparte la maksimuman nombron da signoj por komputiloj kaj poŝtelefonoj, post kiu aperas «Legi pli…». Enigu 0 por ĉiam montri la kompletan priskribon.
 - **Lingvoj:** elektu aparte la lingvon de la publika interfaco kaj tiun de la administrado. Disponeblas Esperanto, la angla, la hispana kaj la germana. La elekto ne dependas de la retumila lingvo; la enhavo de la ICS-kalendaro ne estas tradukata.
 - **Respondeca organizaĵo kaj Impressum:** informoj pri la organizado kaj la respondeco pri la enhavo; ili estas apartaj de la teknika realigo kaj la programara permesilo.
 - **Adreso de la fontkodo:** ligilo al la fontkodo de la uzata programaro.
