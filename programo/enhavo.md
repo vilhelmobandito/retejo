@@ -38,15 +38,15 @@ La mallongigoj ĉe la komenco de la titoloj, kaj la koloroj indikas la kategorio
     <tbody>
         <tr>
             <td>E:</td>
-            <td style="background-color:#f6bf26;color:#1e1e1e;">Ekskurso</td>
+            <td style="background-color:#f6bf26;color:#1e1e1e;">Ekskurso / ekstere</td>
         </tr>
         <tr>
             <td>ML:</td>
-            <td style="background-color:#ee80bf;color:#1e1e1e;">Manlaboro</td>
+            <td style="background-color:#ee80bf;color:#1e1e1e;">Manlaboro / Maltago</td>
         </tr>
         <tr>
             <td>P:</td>
-            <td style="background-color:#d50000;color:#ffffff;">Prelego</td>
+            <td style="background-color:#d50000;color:#ffffff;">Prelego / prezento</td>
         </tr>
         <tr>
             <td>K:</td>
@@ -58,7 +58,7 @@ La mallongigoj ĉe la komenco de la titoloj, kaj la koloroj indikas la kategorio
         </tr>
         <tr>
             <td>S:</td>
-            <td style="background-color:#8e24aa;color:#ffffff;">Sporto</td>
+            <td style="background-color:#8e24aa;color:#ffffff;">Sporto / Moviĝo</td>
         </tr>
         <tr>
             <td>AT:</td>
@@ -67,6 +67,10 @@ La mallongigoj ĉe la komenco de la titoloj, kaj la koloroj indikas la kategorio
         <tr>
             <td>MU:</td>
             <td style="background-color:#6074cc;color:#ffffff;">Muziko</td>
+        </tr>
+                <tr>
+            <td>MU:</td>
+            <td style="background-color:#ff7043;color:#1e1e1e;">Filmo</td>
         </tr>
         <tr>
             <td>VP:</td>

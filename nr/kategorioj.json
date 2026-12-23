@@ -178,6 +178,19 @@
         "text": "#600000"
       },
       "always_visible": false
+    },
+    {
+      "name": "Filmo",
+      "prefixes": ["F:"],
+      "light": {
+        "background": "#ff7043",
+        "text": "#1e1e1e"
+      },
+      "dark": {
+        "background": "#bf4926",
+        "text": "#f1f5f9"
+      },
+      "always_visible": false
     }
   ]
 }
