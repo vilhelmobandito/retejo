@@ -4,7 +4,7 @@ const projectsData = [
     id: "programo",
     category: "programaro",
     title: "Programo",
-    source: "https://github.com/vilhelmobandito/retejo/tree/main/nr",
+    source: "https://github.com/vilhelmobandito/retejo/tree/main/printempe",
     links: [
       {
         subdomain: "nr.retejo.org",
@@ -18,12 +18,17 @@ const projectsData = [
         subdomain: "Kiel uzi la programon?",
         url: "https://retejo.org/programo/",
       },
+      {
+        subdomain: "Dokumentaro",
+        url: "https://github.com/vilhelmobandito/retejo/tree/main/printempe#readme",
+      },
     ],
     description:
       "<strong>Sistemo por moderna administrado de eventaj programoj</strong><br><br>" +
       "Tiu ĉi sistemo simpligas la kreadon, distribuadon kaj ĝisdatigadon de eventaj programoj. Anstataŭ administri statikajn tabelojn kaj plurajn PDF-dosierojn, oni uzas unu solan kalendaron kiel fonton de la tuta programo.<br><br>" +
-      "<strong>Por organizantoj:</strong> La programo estas administrata rekte per kutima kalendara aplikaĵo, ekzemple Thunderbird, Outlook, Apple Calendar aŭ Google Calendar. Ĉiu programero estas kalendara ero kun titolo, loko, horaro kaj priskribo. Ĉiuj ŝanĝoj aŭtomate aperas en la reta programo.<br><br>" +
-      "<strong>Por partoprenantoj:</strong> La programo aperas en klara, kolora kaj interaga tabelo, adaptebla al komputiloj, tabulkomputiloj kaj poŝtelefonoj. Oni povas faldi kaj malfaldi tagojn, legi plenajn priskribojn kaj elekti inter hela kaj malhela reĝimo.<br><br>" +
+      "<strong>Por organizantoj:</strong> La programeroj estas administrataj rekte per kutima kalendara aplikaĵo, ekzemple Thunderbird, Outlook, Apple Calendar aŭ Google Calendar. Ĉiu programero estas kalendara ero kun titolo, loko, horaro kaj priskribo. Ĉiuj ŝanĝoj aŭtomate aperas en la reta programo.<br><br>" +
+      "Rajtigitaj uzantoj povas per la administra interfaco agordi la kalendaran fonton, datojn, horzonon, lingvojn, kategoriojn, kolorojn, bildsimbolon kaj aliajn prezentajn parametrojn, sen bezono modifi la fontkodon.<br><br>" +
+      "<strong>Por partoprenantoj:</strong> La programo aperas en klara, kolora kaj interaga tabelo, adaptebla al komputiloj, tabulkomputiloj kaj poŝtelefonoj. Oni povas faldi kaj malfaldi tagojn, serĉi programerojn laŭ titolo, nomo de la preleganto aŭ enhavo, legi plenajn priskribojn kaj elekti inter hela kaj malhela reĝimo.<br><br>" +
       "<strong>Persona programo:</strong> Per steligado de interesaj programeroj ĉiu partoprenanto povas krei propran programon. La elektoj konserviĝas en la retumilo sen bezono registriĝi.<br><br>" +
       "<strong>Retaplikaĵo:</strong> La programo estas instalebla en poŝtelefono kaj rekte alirebla de la hejma ekrano, simile al ordinara aplikaĵo.<br><br>" +
       "<strong>Kalendara abono:</strong> Oni povas aboni la programon per sia preferata kalendara aplikaĵo aŭ elŝuti ĝin kiel ICS-dosieron.<br><br>" +
