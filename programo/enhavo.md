@@ -42,7 +42,7 @@ La mallongigoj ĉe la komenco de la titoloj, kaj la koloroj indikas la kategorio
         </tr>
         <tr>
             <td>ML:</td>
-            <td style="background-color:#ee80bf;color:#1e1e1e;">Manlaboro / Maltago</td>
+            <td style="background-color:#ee80bf;color:#1e1e1e;">Manlaboro / maltago</td>
         </tr>
         <tr>
             <td>P:</td>
@@ -58,7 +58,7 @@ La mallongigoj ĉe la komenco de la titoloj, kaj la koloroj indikas la kategorio
         </tr>
         <tr>
             <td>S:</td>
-            <td style="background-color:#8e24aa;color:#ffffff;">Sporto / Moviĝo</td>
+            <td style="background-color:#8e24aa;color:#ffffff;">Sporto / moviĝo</td>
         </tr>
         <tr>
             <td>AT:</td>
