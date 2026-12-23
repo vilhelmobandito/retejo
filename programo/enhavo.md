@@ -24,6 +24,62 @@ Alklaku «Legi pli…» por legi la plenan priskribon, kiam ĝi longas.
 ![Plena priskribo de programero](images/03.png)
 
 
+## Kategorioj
+
+La mallongigoj ĉe la komenco de la titoloj, kaj la koloroj indikas la kategoriojn de la programeroj:
+
+<table>
+    <thead>
+        <tr>
+            <th>Prefikso</th>
+            <th>Kategorio</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>E:</td>
+            <td style="background-color:#f6bf26;color:#1e1e1e;">Ekskurso</td>
+        </tr>
+        <tr>
+            <td>ML:</td>
+            <td style="background-color:#ee80bf;color:#1e1e1e;">Manlaboro</td>
+        </tr>
+        <tr>
+            <td>P:</td>
+            <td style="background-color:#d50000;color:#ffffff;">Prelego</td>
+        </tr>
+        <tr>
+            <td>K:</td>
+            <td style="background-color:#33b679;color:#1e1e1e;">Kurso</td>
+        </tr>
+        <tr>
+            <td>D:</td>
+            <td style="background-color:#f4511e;color:#ffffff;">Diskutrondo</td>
+        </tr>
+        <tr>
+            <td>S:</td>
+            <td style="background-color:#8e24aa;color:#ffffff;">Sporto</td>
+        </tr>
+        <tr>
+            <td>AT:</td>
+            <td style="background-color:#d8b4fe;color:#1e1e1e;">Ateliero</td>
+        </tr>
+        <tr>
+            <td>MU:</td>
+            <td style="background-color:#6074cc;color:#ffffff;">Muziko</td>
+        </tr>
+        <tr>
+            <td>VP:</td>
+            <td style="background-color:#3f51b5;color:#ffffff;">Vespera programo</td>
+        </tr>
+        <tr>
+            <td>Ludo:</td>
+            <td style="background-color:#00d0dc;color:#1e1e1e;">Ludo</td>
+        </tr>
+    </tbody>
+</table>
+
+
 ## Krei propran programon
 
 Alklaku la stelon ☆ de programero por aldoni ĝin al via persona programo. Alklaku ĝin denove por malsteligi ĝin.
