@@ -187,8 +187,8 @@
         "text": "#1e1e1e"
       },
       "dark": {
-        "background": "#bf4926",
-        "text": "#f1f5f9"
+        "background": "#ff7043",
+        "text": "#1e1e1e"
       },
       "always_visible": false
     }
