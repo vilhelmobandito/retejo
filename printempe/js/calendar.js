@@ -68,8 +68,14 @@ async function loadConfig() {
   REFRESH_INTERVAL = config.refresh_interval;
   EVENT_START = config.event_start;
   EVENT_END = config.event_end;
-  descriptionLimitDesktop = validDescriptionLimit(config.description_limit_desktop, 270);
-  descriptionLimitMobile = validDescriptionLimit(config.description_limit_mobile, 200);
+  descriptionLimitDesktop = validDescriptionLimit(
+    config.description_limit_desktop,
+    270,
+  );
+  descriptionLimitMobile = validDescriptionLimit(
+    config.description_limit_mobile,
+    200,
+  );
 
   const { loadCategories } = await import(
     new URL("js/kategorioj.js?v=20261217-1", BASE_URL)
@@ -123,7 +129,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     const container = document.getElementById("calendar");
 
     if (container) {
-      container.textContent = languageSettings?.t("error_config") ??
+      container.textContent =
+        languageSettings?.t("error_config") ??
         "Eraro: la agordo ne povis esti ŝarĝita";
     }
   }
@@ -347,6 +354,16 @@ function parseICS(text) {
             ],
             ALLOWED_ATTR: ["href", "target", "rel"],
           });
+          // Malfermi ligilojn en nova langeto
+          const template = document.createElement("template");
+          template.innerHTML = current.description;
+
+          template.content.querySelectorAll("a[href]").forEach((link) => {
+            link.setAttribute("target", "_blank");
+            link.setAttribute("rel", "noopener noreferrer");
+          });
+
+          current.description = template.innerHTML;
         }
       }
     }
@@ -952,9 +969,12 @@ function renderEventView() {
     status.hidden = !pattern;
     status.textContent = pattern
       ? events.length
-        ? t(events.length === 1 ? "search_matches_one" : "search_matches_other", {
-            count: events.length,
-          })
+        ? t(
+            events.length === 1 ? "search_matches_one" : "search_matches_other",
+            {
+              count: events.length,
+            },
+          )
         : t("search_no_matches")
       : "";
   }

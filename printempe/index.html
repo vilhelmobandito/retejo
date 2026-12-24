@@ -27,16 +27,8 @@
       sizes="512x512"
       href="favicon.php?size=512"
     />
-    <link
-      rel="apple-touch-icon"
-      sizes="120x120"
-      href="favicon.php?size=120"
-    />
-    <link
-      rel="apple-touch-icon"
-      sizes="180x180"
-      href="favicon.php?size=180"
-    />
+    <link rel="apple-touch-icon" sizes="120x120" href="favicon.php?size=120" />
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon.php?size=180" />
 
     <script>
       // Apliku la temon antaŭ ol la paĝo pentriĝas (evitas fulmon)
@@ -58,19 +50,24 @@
 
     <script src="https://unpkg.com/ical.js@2.2.1/dist/ical.es5.min.cjs"></script>
 
-    <script src="js/calendar.js?v=20261221-1" defer></script>
+    <script src="js/calendar.js?v=20261224-1" defer></script>
     <script src="js/temo.js?v=20261218-2" defer></script>
-
   </head>
   <body class="faldebla-kalendaro">
-    <button id="theme-toggle" data-i18n-aria-label="theme_toggle" aria-label="Ŝanĝi koloron"></button>
+    <button
+      id="theme-toggle"
+      data-i18n-aria-label="theme_toggle"
+      aria-label="Ŝanĝi koloron"
+    ></button>
     <div class="top-bar">
       <div class="calendar-actions">
         <button
           type="button"
           id="copyICS"
-          data-i18n-title="copy_calendar" title="Kopii la kalendaran ligilon"
-          data-i18n-aria-label="copy_calendar" aria-label="Kopii la kalendaran ligilon"
+          data-i18n-title="copy_calendar"
+          title="Kopii la kalendaran ligilon"
+          data-i18n-aria-label="copy_calendar"
+          aria-label="Kopii la kalendaran ligilon"
         >
           <svg
             class="copy-icon"
@@ -104,8 +101,10 @@
           href="#"
           target="_blank"
           rel="noopener noreferrer"
-          data-i18n-title="download_calendar" title="Elŝuti la kalendaron"
-          data-i18n-aria-label="download_calendar" aria-label="Elŝuti la kalendaron"
+          data-i18n-title="download_calendar"
+          title="Elŝuti la kalendaron"
+          data-i18n-aria-label="download_calendar"
+          aria-label="Elŝuti la kalendaron"
         >
           <svg
             viewBox="0 0 24 24"
@@ -122,7 +121,12 @@
           </svg>
         </a>
       </div>
-      <div class="event-search" role="search" data-i18n-aria-label="search_label" aria-label="Serĉi programerojn">
+      <div
+        class="event-search"
+        role="search"
+        data-i18n-aria-label="search_label"
+        aria-label="Serĉi programerojn"
+      >
         <svg
           class="event-search-icon"
           viewBox="0 0 24 24"
@@ -138,15 +142,19 @@
         <input
           id="eventSearch"
           type="text"
-          data-i18n-placeholder="search" placeholder="Serĉi programerojn…"
-          data-i18n-aria-label="search_label" aria-label="Serĉi programerojn"
+          data-i18n-placeholder="search"
+          placeholder="Serĉi programerojn…"
+          data-i18n-aria-label="search_label"
+          aria-label="Serĉi programerojn"
           autocomplete="off"
         />
         <button
           id="clearEventSearch"
           type="button"
-          data-i18n-aria-label="clear_search" aria-label="Forigi la serĉtekston"
-          data-i18n-title="clear_search" title="Forigi la serĉtekston"
+          data-i18n-aria-label="clear_search"
+          aria-label="Forigi la serĉtekston"
+          data-i18n-title="clear_search"
+          title="Forigi la serĉtekston"
           hidden
         >
           ×
@@ -155,17 +163,31 @@
     </div>
     <!-- <h1>Programo</h1> -->
 
-    <div class="event-view-tabs" role="group" data-i18n-aria-label="event_views" aria-label="Montri eventojn">
-      <button type="button" id="showAllEvents" data-i18n="all_events" aria-pressed="true">
+    <div
+      class="event-view-tabs"
+      role="group"
+      data-i18n-aria-label="event_views"
+      aria-label="Montri eventojn"
+    >
+      <button
+        type="button"
+        id="showAllEvents"
+        data-i18n="all_events"
+        aria-pressed="true"
+      >
         Ĉiuj programeroj
       </button>
 
       <button type="button" id="showStarredEvents" aria-pressed="false">
-        ★ <span data-i18n="starred_events">Miaj steligitaj programeroj</span> (<span id="starredCount">0</span>)
+        ★
+        <span data-i18n="starred_events">Miaj steligitaj programeroj</span>
+        (<span id="starredCount">0</span>)
       </button>
     </div>
 
-    <p id="noStarredEvents" data-i18n="no_starred_events" hidden>Vi ankoraŭ ne steligis eventojn.</p>
+    <p id="noStarredEvents" data-i18n="no_starred_events" hidden>
+      Vi ankoraŭ ne steligis eventojn.
+    </p>
 
     <p id="eventSearchStatus" role="status" hidden></p>
     <div id="calendar"></div>
@@ -173,7 +195,9 @@
 
     <footer id="piedlinio">
       <p id="organizationCredit" hidden>
-        <span data-i18n="organization_credit">Organizado kaj respondeco pri la enhavo:</span>
+        <span data-i18n="organization_credit"
+          >Organizado kaj respondeco pri la enhavo:</span
+        >
         <span id="organizerName"></span> ·
         <a
           id="impressumLink"
@@ -184,7 +208,8 @@
         >
       </p>
       <p>
-        <span data-i18n="technical_credit">Teĥnika realigo:</span> © 2026 Vilhelmo Badino<br />
+        <span data-i18n="technical_credit">Teĥnika realigo:</span> © 2026
+        Vilhelmo Badino<br />
         <span data-i18n="software_license">Libera programaro laŭ la</span>
         <a
           href="https://www.gnu.org/licenses/agpl-3.0.html"

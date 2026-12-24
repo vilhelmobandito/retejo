@@ -33,8 +33,8 @@ case "$action" in
     change) question='Ŝanĝi la pasvorton de ĉi tiu administranto?' ;;
     remove) question='Forigi ĉi tiun administranton?' ;;
 esac
-read -r -p "$question [j/N] " answer
-if [[ "$answer" != j && "$answer" != J ]]; then
+read -r -p "$question [j/y/N] " answer
+if [[ "$answer" != [jJyY] ]]; then
     exit 0
 fi
 
