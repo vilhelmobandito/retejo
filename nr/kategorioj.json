@@ -181,7 +181,7 @@
     },
     {
       "name": "Filmo",
-      "prefixes": ["F:"],
+      "prefixes": ["Filmo:"],
       "light": {
         "background": "#ff7043",
         "text": "#1e1e1e"
