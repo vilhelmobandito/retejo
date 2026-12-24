@@ -69,7 +69,7 @@ La mallongigoj ĉe la komenco de la titoloj, kaj la koloroj indikas la kategorio
             <td style="background-color:#6074cc;color:#ffffff;">Muziko</td>
         </tr>
                 <tr>
-            <td>F:</td>
+            <td>Filmo:</td>
             <td style="background-color:#ff7043;color:#1e1e1e;">Filmo</td>
         </tr>
         <tr>
