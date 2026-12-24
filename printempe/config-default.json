@@ -1,0 +1,16 @@
+{
+    "ics_url": "https://calendar.google.com/calendar/ical/nrprogramo%40gmail.com/public/basic.ics",
+    "event_timezone": "Europe/Berlin",
+    "refresh_interval": 300000,
+    "event_start": "2026-12-27",
+    "event_end": "2027-01-03",
+    "frontend_language": "eo",
+    "backend_language": "eo",
+    "event_name": "Printempe",
+    "organizer_name": "EsperantoLand e. V.",
+    "impressum_url": "https://esperanto.land/de/kontakto.html",
+    "storage_namespace": "printempe",
+    "description_limit_desktop": 260,
+    "description_limit_mobile": 200,
+    "source_code_url": "https://github.com/vilhelmobandito/retejo"
+}
