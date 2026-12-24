@@ -1,183 +1,227 @@
 {
-  "all_day": {
-    "light": {
-      "background": "#f9e1b6",
-      "text": "#1e3a5f"
+    "all_day": {
+        "light": {
+            "background": "#f9e1b6",
+            "text": "#1e3a5f"
+        },
+        "dark": {
+            "background": "#394c64",
+            "text": "#f1f5f9"
+        }
     },
-    "dark": {
-      "background": "#394c64",
-      "text": "#f1f5f9"
-    }
-  },
-  "categories": [
-    {
-      "name": "Ekskursoj",
-      "prefixes": ["E:"],
-      "light": {
-        "background": "#f6bf26",
-        "text": null
-      },
-      "dark": {
-        "background": "#cfb52c",
-        "text": "#171717"
-      },
-      "always_visible": false
-    },
-    {
-      "name": "Manĝoj",
-      "prefixes": ["Matenman", "Tagman", "Vesperman"],
-      "light": {
-        "background": "#feeeff",
-        "text": "#008000"
-      },
-      "dark": {
-        "background": "#a69bc4",
-        "text": "#171717"
-      },
-      "always_visible": true
-    },
-    {
-      "name": "Manlaboro",
-      "prefixes": ["ML:"],
-      "light": {
-        "background": "#ee80bf",
-        "text": null
-      },
-      "dark": {
-        "background": "#a34560",
-        "text": "#f1f5f9"
-      },
-      "always_visible": false
-    },
-    {
-      "name": "Prelego",
-      "prefixes": ["P:"],
-      "light": {
-        "background": "#d50000",
-        "text": "#ffffff"
-      },
-      "dark": {
-        "background": "#a61b42",
-        "text": "#f1f5f9"
-      },
-      "always_visible": false
-    },
-    {
-      "name": "Kurso",
-      "prefixes": ["Libro", "K:"],
-      "light": {
-        "background": "#33b679",
-        "text": null
-      },
-      "dark": {
-        "background": "#08754e",
-        "text": "#f1f5f9"
-      },
-      "always_visible": false
-    },
-    {
-      "name": "Diskutrondo",
-      "prefixes": ["D:"],
-      "light": {
-        "background": "#f4511e",
-        "text": "#ffffff"
-      },
-      "dark": {
-        "background": "#ac421c",
-        "text": "#f1f5f9"
-      },
-      "always_visible": false
-    },
-    {
-      "name": "Sporto",
-      "prefixes": ["S:"],
-      "light": {
-        "background": "#8e24aa",
-        "text": "#ffffff"
-      },
-      "dark": {
-        "background": "#7939a6",
-        "text": "#f1f5f9"
-      },
-      "always_visible": false
-    },
-    {
-      "name": "Ateliero",
-      "prefixes": ["AT:"],
-      "light": {
-        "background": "#d8b4fe",
-        "text": null
-      },
-      "dark": {
-        "background": "#9e608b",
-        "text": "#ffffff"
-      },
-      "always_visible": false
-    },
-    {
-      "name": "Forlaso",
-      "prefixes": ["Forlasi"],
-      "light": {
-        "background": "#d8b4fe",
-        "text": null
-      },
-      "dark": {
-        "background": "#9e608b",
-        "text": "#ffffff"
-      },
-      "always_visible": true
-    },
-    {
-      "name": "Muziko",
-      "prefixes": ["MU:"],
-      "light": {
-        "background": "#6074cc",
-        "text": "#ffffff"
-      },
-      "dark": {
-        "background": "#5059b5",
-        "text": "#f1f5f9"
-      },
-      "always_visible": false
-    },
-    {
-      "name": "Vespera programo",
-      "prefixes": ["VP:"],
-      "light": {
-        "background": "#3f51b5",
-        "text": "#ffffff"
-      },
-      "dark": {
-        "background": "#343eb0",
-        "text": "#f1f5f9"
-      },
-      "always_visible": false
-    },
-    {
-      "name": "Ludo",
-      "prefixes": ["Ludo:"],
-      "light": {
-        "background": "#00d0dc",
-        "text": "#1e1e1e"
-      },
-      "dark": {
-        "background": "#007584",
-        "text": "#f1f5f9"
-      },
-      "always_visible": false
-    },
-    {
-      "name": "Bruligo",
-      "prefixes": ["Bruligo"],
-      "light": {
-        "background": "#ff9f1c",
-        "text": "#b30000"
-      },
-      "dark": {
-        "background": "#cc781a",
-        "text": "#600000"
-      },
-      "always_visible": false
-    }
-  ]
+    "categories": [
+        {
+            "name": "Ekskursoj",
+            "prefixes": [
+                "E:"
+            ],
+            "light": {
+                "background": "#f6bf26",
+                "text": null
+            },
+            "dark": {
+                "background": "#cfb52c",
+                "text": "#171717"
+            },
+            "always_visible": false
+        },
+        {
+            "name": "Manĝoj",
+            "prefixes": [
+                "Matenman",
+                "Tagman",
+                "Vesperman"
+            ],
+            "light": {
+                "background": "#feeeff",
+                "text": "#008000"
+            },
+            "dark": {
+                "background": "#a69bc4",
+                "text": "#171717"
+            },
+            "always_visible": true
+        },
+        {
+            "name": "Manlaboro",
+            "prefixes": [
+                "ML:"
+            ],
+            "light": {
+                "background": "#ee80bf",
+                "text": null
+            },
+            "dark": {
+                "background": "#a34560",
+                "text": "#f1f5f9"
+            },
+            "always_visible": false
+        },
+        {
+            "name": "Prelego",
+            "prefixes": [
+                "P:"
+            ],
+            "light": {
+                "background": "#d50000",
+                "text": "#ffffff"
+            },
+            "dark": {
+                "background": "#a61b42",
+                "text": "#f1f5f9"
+            },
+            "always_visible": false
+        },
+        {
+            "name": "Kurso",
+            "prefixes": [
+                "Libro",
+                "K:"
+            ],
+            "light": {
+                "background": "#33b679",
+                "text": null
+            },
+            "dark": {
+                "background": "#08754e",
+                "text": "#f1f5f9"
+            },
+            "always_visible": false
+        },
+        {
+            "name": "Diskutrondo",
+            "prefixes": [
+                "D:"
+            ],
+            "light": {
+                "background": "#f4511e",
+                "text": "#ffffff"
+            },
+            "dark": {
+                "background": "#ac421c",
+                "text": "#f1f5f9"
+            },
+            "always_visible": false
+        },
+        {
+            "name": "Sporto",
+            "prefixes": [
+                "S:"
+            ],
+            "light": {
+                "background": "#8e24aa",
+                "text": "#ffffff"
+            },
+            "dark": {
+                "background": "#7939a6",
+                "text": "#f1f5f9"
+            },
+            "always_visible": false
+        },
+        {
+            "name": "Ateliero",
+            "prefixes": [
+                "AT:"
+            ],
+            "light": {
+                "background": "#d8b4fe",
+                "text": null
+            },
+            "dark": {
+                "background": "#9e608b",
+                "text": "#ffffff"
+            },
+            "always_visible": false
+        },
+        {
+            "name": "Forlaso",
+            "prefixes": [
+                "Forlasi"
+            ],
+            "light": {
+                "background": "#d8b4fe",
+                "text": null
+            },
+            "dark": {
+                "background": "#9e608b",
+                "text": "#ffffff"
+            },
+            "always_visible": true
+        },
+        {
+            "name": "Muziko",
+            "prefixes": [
+                "MU:"
+            ],
+            "light": {
+                "background": "#6074cc",
+                "text": "#ffffff"
+            },
+            "dark": {
+                "background": "#5059b5",
+                "text": "#f1f5f9"
+            },
+            "always_visible": false
+        },
+        {
+            "name": "Vespera programo",
+            "prefixes": [
+                "VP:"
+            ],
+            "light": {
+                "background": "#3f51b5",
+                "text": "#ffffff"
+            },
+            "dark": {
+                "background": "#343eb0",
+                "text": "#f1f5f9"
+            },
+            "always_visible": false
+        },
+        {
+            "name": "Ludo",
+            "prefixes": [
+                "Ludo:"
+            ],
+            "light": {
+                "background": "#00d0dc",
+                "text": "#1e1e1e"
+            },
+            "dark": {
+                "background": "#007584",
+                "text": "#f1f5f9"
+            },
+            "always_visible": false
+        },
+        {
+            "name": "Bruligo",
+            "prefixes": [
+                "Bruligo"
+            ],
+            "light": {
+                "background": "#ff9f1c",
+                "text": "#b30000"
+            },
+            "dark": {
+                "background": "#cc781a",
+                "text": "#600000"
+            },
+            "always_visible": false
+        },
+        {
+            "name": "Filmo",
+            "prefixes": [
+                "Filmo:"
+            ],
+            "light": {
+                "background": "#ff7043",
+                "text": null
+            },
+            "dark": {
+                "background": "#ff7043",
+                "text": "#1e1e1e"
+            },
+            "always_visible": false
+        }
+    ]
 }
