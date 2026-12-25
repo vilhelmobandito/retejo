@@ -1,42 +1,33 @@
-// konvertilo.js
-// Legas enhavo.md, konvertas ĝin per Showdown
-// kaj enigas la rezulton en <main id="enhavo">.
+// md-konvertilo.js
+// Legas la elektitan Markdown-dosieron, konvertas ĝin
+// per Showdown kaj enigas la rezulton en <main id="enhavo">.
 
 (function () {
   "use strict";
 
-  const DOSIERO = "enhavo.md";
+  // Ricevi la dosieradreson difinitan de PHP
+  const elshutButono = document.getElementById("download-md");
+  const DOSIERO = elshutButono.getAttribute("href");
 
-  // Nomo de la dosierujo
-  const DOSIERUJO = decodeURIComponent(
-    window.location.pathname
-      .replace(/\/index\.html$/, "/")
-      .split("/")
-      .filter(Boolean)
-      .pop() || "dokumento",
-  );
+  // Akiri la originalan dosiernomon
+  const ELSHUTA_NOMO = decodeURIComponent(DOSIERO.split("/").pop());
 
-  // Aŭtomata titolo laŭ la dosierujo
+  // Dokumentnomo sen la finaĵo .md
+  const DOKUMENTO = ELSHUTA_NOMO.replace(/\.md$/i, "");
+
+  // Aŭtomata titolo laŭ la dokumentnomo
   const AUTOMATA_TITOLO =
-    DOSIERUJO.charAt(0).toUpperCase() + DOSIERUJO.slice(1);
+    DOKUMENTO.charAt(0).toUpperCase() + DOKUMENTO.slice(1);
 
   // Uzi la propran titolon, se ĝi ekzistas
   const TITOLO = document.title.trim() || AUTOMATA_TITOLO;
 
   document.title = TITOLO;
 
-  // Dosiernomo por elŝutado
-  const ELSHUTA_NOMO = TITOLO.toLowerCase() + ".md";
-
-  // Aŭtomate agordi la elŝutbutonon
-  const elshutButono = document.getElementById("download-md");
-
-  if (elshutButono) {
-    elshutButono.href = DOSIERO;
-    elshutButono.download = ELSHUTA_NOMO;
-    elshutButono.title =
-      "Elŝuti la originalan Markdown-dosieron (" + ELSHUTA_NOMO + ")";
-  }
+  // Agordi la elŝutbutonon
+  elshutButono.download = ELSHUTA_NOMO;
+  elshutButono.title =
+    "Elŝuti la originalan Markdown-dosieron (" + ELSHUTA_NOMO + ")";
 
   const KONVERTILO = new showdown.Converter({
     tables: true,

@@ -1,0 +1,182 @@
+<?php
+
+// Dosierujo de la Markdown-dokumentoj
+$dosierujo = __DIR__ . '/dokumentoj';
+
+// Defaŭltaj agordoj
+$agordoj = [
+    'nelistigitaj' => [],
+];
+
+// Legi la agordodosieron
+$agordodosiero = __DIR__ . '/config.json';
+
+if (is_file($agordodosiero)) {
+    $enhavo = file_get_contents($agordodosiero);
+
+    if ($enhavo === false) {
+        http_response_code(500);
+        exit('Ne eblas legi la agordodosieron.');
+    }
+
+    $config = json_decode($enhavo, true);
+
+    if (!is_array($config)) {
+        http_response_code(500);
+        exit('Nevalida agordodosiero.');
+    }
+
+    $agordoj = array_replace($agordoj, $config);
+}
+
+// Kontroli la liston de nelistigitaj dokumentoj
+if (!is_array($agordoj['nelistigitaj'])) {
+    http_response_code(500);
+    exit('Nevalida listo de nelistigitaj dokumentoj.');
+}
+
+// Generi la dokumenttitolon laŭ la dosiernomo
+function riceviTitolon(string $vojo): string
+{
+    $nomo = pathinfo($vojo, PATHINFO_FILENAME);
+    $nomo = str_replace(['-', '_'], ' ', $nomo);
+
+    return ucfirst($nomo);
+}
+
+// Kolekti ĉiujn Markdown-dokumentojn
+$dokumentoj = [];
+
+foreach (glob($dosierujo . '/*.md') ?: [] as $vojo) {
+    if (!is_file($vojo) || !is_readable($vojo)) {
+        continue;
+    }
+
+    $nomo = pathinfo($vojo, PATHINFO_FILENAME);
+
+    // Akcepti nur validajn dokumentnomojn
+    if (!preg_match('/\A[\p{L}\p{N}_-]+\z/u', $nomo)) {
+        continue;
+    }
+
+    // Preterlasi nelistigitajn dokumentojn
+    if (in_array($nomo, $agordoj['nelistigitaj'], true)) {
+        continue;
+    }
+
+    $dokumentoj[] = [
+        'titolo' => riceviTitolon($vojo),
+        'ligilo' => '/' . rawurlencode($nomo),
+    ];
+}
+
+// Ordigi la dokumentojn laŭ titolo
+usort($dokumentoj, function ($a, $b) {
+    return strnatcasecmp($a['titolo'], $b['titolo']);
+});
+
+?>
+<!doctype html>
+<html lang="eo" data-temo="hela">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Dokumentoj</title>
+
+    <link
+        rel="icon"
+        href="/favicon/default/favicon.svg"
+        type="image/svg+xml" />
+    <link
+        rel="icon"
+        href="/favicon/default/favicon.ico"
+        sizes="any"
+        type="image/x-icon" />
+    <link
+        rel="icon"
+        type="image/png"
+        sizes="192x192"
+        href="/favicon/default/android-chrome-192.png" />
+    <link
+        rel="icon"
+        type="image/png"
+        sizes="512x512"
+        href="/favicon/default/android-chrome-512.png" />
+    <link
+        rel="apple-touch-icon"
+        sizes="120x120"
+        href="/favicon/default/apple-touch-icon-120.png" />
+    <link
+        rel="apple-touch-icon"
+        sizes="180x180"
+        href="/favicon/default/apple-touch-icon-180.png" />
+
+    <script>
+        // Apliku la temon antaŭ ol la paĝo pentriĝas
+        (function() {
+            var konservita = localStorage.getItem("temo");
+            var preferasMalhela = window.matchMedia(
+                "(prefers-color-scheme: dark)"
+            ).matches;
+            var temo = konservita || (preferasMalhela ? "malhela" : "hela");
+            document.documentElement.setAttribute("data-temo", temo);
+        })();
+    </script>
+
+    <link rel="stylesheet" href="/publikigilo/stilo.css" />
+</head>
+
+<body>
+    <button id="theme-toggle" aria-label="Ŝanĝi koloron"></button>
+
+    <main id="enhavo">
+        <h1>Dokumentoj</h1>
+
+        <p>Dokumentoj publikigitaj per Publikigilo.</p>
+
+        <?php if (empty($dokumentoj)): ?>
+
+            <p>Nuntempe ne estas disponeblaj dokumentoj.</p>
+
+        <?php else: ?>
+
+            <ul>
+                <?php foreach ($dokumentoj as $dokumento): ?>
+                    <li>
+                        <a
+                            href="<?= $dokumento['ligilo'] ?>"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            <?= htmlspecialchars($dokumento['titolo'], ENT_QUOTES, 'UTF-8') ?>
+                        </a>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+
+        <?php endif; ?>
+    </main>
+
+    <footer id="piedlinio">
+        <p>
+            Teĥnika realigo: © 2026 Vilhelmo Badino<br />
+            Libera programaro laŭ la
+            <a
+                href="https://www.gnu.org/licenses/agpl-3.0.html"
+                target="_blank"
+                rel="noopener noreferrer">AGPL v3+</a>
+            ·
+            <a
+                id="fontkodo"
+                href="https://github.com/vilhelmobandito/retejo"
+                target="_blank"
+                rel="noopener noreferrer">Fontkodo</a>
+        </p>
+    </footer>
+
+    <script src="/publikigilo/js/temo.js"></script>
+    <script src="/publikigilo/js/fontkodo.js" defer></script>
+</body>
+
+</html>

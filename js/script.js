@@ -16,7 +16,7 @@ const projectsData = [
       },
       {
         subdomain: "Kiel uzi la programon?",
-        url: "https://retejo.org/programo/",
+        url: "https://dok.retejo.org/programo",
       },
       {
         subdomain: "Dokumentaro",
@@ -41,16 +41,22 @@ const projectsData = [
     id: "publikigilo",
     category: "programaro",
     title: "Publikigilo",
-    source: "https://github.com/vilhelmobandito/retejo/tree/main/truko",
-    links: [],
+    source: "https://github.com/vilhelmobandito/retejo/tree/main/dok",
+    links: [
+      {
+        subdomain: "dok.retejo.org",
+        url: "https://dok.retejo.org/",
+      },
+    ],
     description:
-      "<strong>Sistemo por publikigi Markdown-dokumentojn en la reto</strong><br><br>" +
-      "Tiu ĉi sistemo ebligas publikigi tekstojn verkitajn en Markdown kiel HTML-paĝojn.<br><br>" +
-      "<strong>ĈEFAJ AVANTAĴOJ:</strong><br>" +
-      "<strong>Simpla verkado</strong>: oni povas koncentriĝi pri la enhavo sen devi skribi HTML-kodon.<br>" +
-      "<strong>Facila prizorgado</strong>: la teksto restas en legebla kaj facile redaktebla formato.<br>" +
-      "<strong>Apartigo de enhavo kaj aspekto</strong>: oni povas reuzi la saman sistemon por diversaj verkoj.<br><br>" +
-      "La celo estas simpligi la publikigadon de tekstoj en la reto.",
+      "<strong>Sistemo por aŭtomate publikigi Markdown-dokumentojn en la reto</strong><br><br>" +
+      "Publikigilo ebligas publikigi dokumentojn verkitajn en Markdown kiel HTML-paĝojn, sen bezono de datumbazo.<br><br>" +
+      "Sufiĉas alŝuti Markdown-dosieron en la dosierujon. La dokumento aŭtomate ricevas propran retadreson laŭ la dosiernomo kaj aperas en la ĝenerala listo de dokumentoj.<br><br>" +
+      "<strong>Simpla publikigado:</strong> ne necesas skribi HTML-kodon nek permane ĝisdatigi la liston de dokumentoj.<br>" +
+      "<strong>Facila prizorgado:</strong> unu sola instalaĵo administras ĉiujn dokumentojn.<br>" +
+      "<strong>Propra retadreso:</strong> ĉiu dokumento havas rektan ligilon, kiun oni povas facile kundividi.<br>" +
+      "<strong>Elŝutado:</strong> oni povas elŝuti la originalan Markdown-dosieron.<br>" +
+      "<strong>Aspekto:</strong> oni povas elekti inter hela kaj malhela reĝimo kaj atribui propran bildsimbolon al ĉiu dokumento.",
     image: "images/publikigilo/favicon/favicon.svg",
     imageEmoji: "📝",
     related: {
@@ -74,7 +80,6 @@ const projectsData = [
     description:
       "<strong>X-sistemo al Esperanto Konvertilo</strong><br><br>" +
       "Jen alia ilo por konverti X-sisteman tekston (cx, gx, hx, jx, sx, ux) al plena Esperanto kun ĉapeligitaj literoj.<br><br>" +
-      "<strong>ĈEFAJ AVANTAĴOJ:</strong><br>" +
       "<strong>Realtempa konvertado</strong>: la teksto transformiĝas dinamike dum skribado<br>" +
       "<strong>Unu klako por malplenigi</strong>: tuj forigas la eniritan tekston<br>" +
       "<strong>Unu klako por kopii</strong>: facile kopias la rezulton al la tondujo<br><br>" +
@@ -86,10 +91,15 @@ const projectsData = [
     id: "truko",
     category: "verkoj",
     title: "Truko",
-    links: [{ subdomain: "Legi la verkon", url: "https://retejo.org/truko/" }],
+    links: [
+      {
+        subdomain: "Legi la verkon",
+        url: "https://dok.retejo.org/truko",
+      },
+    ],
     description:
       "<strong>Tradicia argentina kartludo</strong><br><br>Tiu ĉi verko prezentas la ludregulojn de la argentina truko en Esperanto kaj celas konigi la ludon al la esperantlingva publiko.",
-    image: "truko/favicon/favicon.svg",
+    image: "dok/favicon/truko/favicon.svg",
     imageEmoji: "🃏",
     related: {
       id: "publikigilo",
