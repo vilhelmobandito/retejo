@@ -1,5 +1,8 @@
 <?php
 
+// Ŝargi la komunajn funkciojn
+require_once __DIR__ . '/publikigilo/dokumentoj.php';
+
 // Dosierujo de la Markdown-dokumentoj
 $dosierujo = __DIR__ . '/dokumentoj';
 
@@ -35,27 +38,31 @@ if (!is_array($agordoj['nelistigitaj'])) {
     exit('Nevalida listo de nelistigitaj dokumentoj.');
 }
 
-// Generi la dokumenttitolon laŭ la dosiernomo
-function riceviTitolon(string $vojo): string
+// Generi la dokumenttitolon laŭ la dokumentnomo
+function riceviTitolon(string $nomo): string
 {
-    $nomo = pathinfo($vojo, PATHINFO_FILENAME);
     $nomo = str_replace(['-', '_'], ' ', $nomo);
 
     return ucfirst($nomo);
 }
 
-// Kolekti ĉiujn Markdown-dokumentojn
+// Kolekti ĉiujn dokumentojn
 $dokumentoj = [];
 
-foreach (glob($dosierujo . '/*.md') ?: [] as $vojo) {
-    if (!is_file($vojo) || !is_readable($vojo)) {
+foreach (scandir($dosierujo) ?: [] as $ero) {
+    // Preterlasi kaŝitajn dosierojn kaj dosierujojn
+    if (str_starts_with($ero, '.')) {
         continue;
     }
 
-    $nomo = pathinfo($vojo, PATHINFO_FILENAME);
+    $vojo = $dosierujo . '/' . $ero;
 
-    // Akcepti nur validajn dokumentnomojn
-    if (!preg_match('/\A[\p{L}\p{N}_-]+\z/u', $nomo)) {
+    // Determini la dokumentnomon
+    if (is_dir($vojo)) {
+        $nomo = $ero;
+    } elseif (is_file($vojo) && str_ends_with($ero, '.md')) {
+        $nomo = pathinfo($ero, PATHINFO_FILENAME);
+    } else {
         continue;
     }
 
@@ -64,8 +71,15 @@ foreach (glob($dosierujo . '/*.md') ?: [] as $vojo) {
         continue;
     }
 
+    // Kontroli la validecon de la dokumento
+    $dokumento = riceviDokumenton($nomo);
+
+    if ($dokumento === null) {
+        continue;
+    }
+
     $dokumentoj[] = [
-        'titolo' => riceviTitolon($vojo),
+        'titolo' => riceviTitolon($nomo),
         'ligilo' => '/' . rawurlencode($nomo),
     ];
 }
@@ -87,31 +101,31 @@ usort($dokumentoj, function ($a, $b) {
 
     <link
         rel="icon"
-        href="/favicon/default/favicon.svg"
+        href="/favicon/favicon.svg"
         type="image/svg+xml" />
     <link
         rel="icon"
-        href="/favicon/default/favicon.ico"
+        href="/favicon/favicon.ico"
         sizes="any"
         type="image/x-icon" />
     <link
         rel="icon"
         type="image/png"
         sizes="192x192"
-        href="/favicon/default/android-chrome-192.png" />
+        href="/favicon/android-chrome-192.png" />
     <link
         rel="icon"
         type="image/png"
         sizes="512x512"
-        href="/favicon/default/android-chrome-512.png" />
+        href="/favicon/android-chrome-512.png" />
     <link
         rel="apple-touch-icon"
         sizes="120x120"
-        href="/favicon/default/apple-touch-icon-120.png" />
+        href="/favicon/apple-touch-icon-120.png" />
     <link
         rel="apple-touch-icon"
         sizes="180x180"
-        href="/favicon/default/apple-touch-icon-180.png" />
+        href="/favicon/apple-touch-icon-180.png" />
 
     <script>
         // Apliku la temon antaŭ ol la paĝo pentriĝas

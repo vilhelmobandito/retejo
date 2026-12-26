@@ -2,31 +2,75 @@
 
 [Dokumentolisto](https://dok.retejo.org/) · [Retejo](https://retejo.org/)
 
-Dok estas kolekto de dokumentoj publikigitaj per **Publikigilo**. Unu instalaĵo servas ĉiujn tekstojn. Por publikigi novan dokumenton, sufiĉas alŝuti Markdown-dosieron al `dokumentoj/`. La listo aŭtomate ĝisdatiĝas ĉe la sekva paĝŝargo.
+Dok estas kolekto de dokumentoj publikigitaj per **Publikigilo**. Unu instalaĵo servas ĉiujn tekstojn. Por publikigi novan dokumenton, sufiĉas alŝuti Markdown-dosieron aŭ dosierujon kun la dokumento kaj ĝiaj rimedoj al `dokumentoj/`. La listo aŭtomate ĝisdatiĝas ĉe la sekva paĝŝargo.
 
 
 ## Kiel publikigi dokumenton
 
-1. Elektu nomon por via Markdown-dosiero kaj metu ĝin en `dokumentoj/`, ekzemple `dokumentoj/programo.md`.
+1. Metu la Markdown-dosieron rekte en `dokumentoj/` aŭ en propran dosierujon, ekzemple `dokumentoj/programo/programo.md`.
 2. Malfermu [dok.retejo.org/programo](https://dok.retejo.org/programo) kaj kontrolu la rezulton.
 
-Por ĝisdatigi dokumenton ne ŝanĝante ĝian retadreson, anstataŭigu la dosieron per nova versio samnoma. Evitu nomojn de jam ekzistantaj dosierujoj, ekzemple `favicon`, `dokumentoj` kaj `publikigilo`.
+Por memstara dosiero, la publika nomo estas la dosiernomo sen `.md`. Por dokumento en propra dosierujo, la publika nomo estas la nomo de tiu dosierujo.
 
-| Dosiero | Retadreso | Nomo en la listo |
+| Dosiero en `dokumentoj/` | Retadreso | Nomo en la listo |
 |---|---|---|
-| `programo.md` | `/programo` | Programo |
+| `programo/programo.md` | `/programo` | Programo |
 | `la-lasta-nokto.md` | `/la-lasta-nokto` | La lasta nokto |
+| `nova/Mia dokumento.md` | `/nova` | Nova |
 
-La indekso formas la nomojn laŭ la dosiernomoj, anstataŭigas streketojn kaj substrekojn per spacoj kaj ordigas la liston laŭ la montrataj nomoj.
+Por ĝisdatigi memstaran dokumenton ne ŝanĝante ĝian retadreson, anstataŭigu la dosieron per nova versio samnoma. En propra dosierujo la Markdown-dosiero povas havi ajnan nomon. Ekzemple, se vi renomas `programo.md` al `instrukcioj.md` ene de `dokumentoj/programo/`, la retadreso restas `/programo`.
+
+Evitu publikajn nomojn de jam ekzistantaj dosierujoj en la radiko de Dok, ekzemple `favicon`, `dokumentoj` kaj `publikigilo`.
+
+Por montri la publikajn nomojn, la indekso anstataŭigas streketojn kaj substrekojn per spacoj kaj ordigas la liston laŭ la montrataj nomoj.
 
 La ligiloj en la listo malfermas la dokumentojn en nova langeto. Legantoj povas elekti inter hela kaj malhela reĝimo kaj elŝuti la originalan Markdown-dosieron.
 
 
+### Kiam Publikigilo preterlasas dokumenton
+
+- La propra dosierujo de dokumento devas enhavi precize unu Markdown-dosieron. Se ĝi enhavas neniun aŭ plurajn, Publikigilo preterlasas la dosierujon. Markdown-dosieroj en pli profundaj subdosierujoj ne kalkuliĝas.
+- Se ekzistas kaj `dokumentoj/programo.md` kaj `dokumentoj/programo/`, Publikigilo preterlasas ambaŭ.
+
+En tiuj okazoj la dokumento ne aperas en la listo kaj la publika retadreso redonas eraron `404`. La originalaj dosieroj tamen povas resti rekte alireblaj.
+
+
+## Bildoj kaj ligiloj
+
+Metu la bildojn kaj aliajn dosierojn apud la Markdown-dosieron aŭ en subdosierujojn laŭ via elekto. Jen ekzemplo por Programo.
+
+```text
+dokumentoj/
+└── programo/
+    ├── programo.md
+    ├── images/
+    │   └── 01.png
+    ├── dosieroj/
+    │   └── formularo.pdf
+    └── favicon/
+        └── favicon.svg
+```
+
+En `programo.md`, indiku la relativajn vojojn ekde la dosierujo de la Markdown-dosiero.
+
+```markdown
+![Falditaj kaj malfalditaj tagoj](images/01.png)
+
+[Malfermi la unuan bildon](images/01.png)
+
+[Elŝuti la formularon](dosieroj/formularo.pdf)
+```
+
+Publikigilo interpretas `images/01.png` kiel `/dokumentoj/programo/images/01.png`. Ligiloj al sekcioj de la sama paĝo (`#enkonduko`), adresoj komenciĝantaj per `/` kaj eksteraj retadresoj restas senŝanĝaj.
+
+Por aldoni bildojn al memstara dokumento sen ŝanĝi ĝian retadreson, movu ekzemple `dokumentoj/programo.md` al `dokumentoj/programo/programo.md`. Ne lasu kopion en la antaŭa loko.
+
+
 ## Kiel ellasi dokumenton el la listo
 
-En `config.json`, aldonu la dosiernomon sen `.md` al `nelistigitaj`. Konservu la precizan uzon de majuskloj kaj minuskloj.
+En `config.json`, aldonu al `nelistigitaj` la dosiernomon sen `.md` aŭ la nomon de la dosierujo. Konservu la precizan uzon de majuskloj kaj minuskloj.
 
-Ekzemple, por ellasi nur `programo.md` el la listo, uzu la jenan agordon.
+Ekzemple, por ellasi nur `programo` el la listo, uzu la jenan agordon.
 
 ```json
 {
@@ -49,7 +93,7 @@ Se mankas `config.json`, la indekso listigas ĉiujn validajn dokumentojn. Se la 
 
 ## Bildsimboloj
 
-La indekso kaj dokumentoj sen propraj bildsimboloj uzas la dosierojn en `favicon/default/`. Por doni al `nova.md` propran bildsimbolon, kreu la dosierujon `favicon/nova/` kaj enmetu la deziratajn dosierojn sub la samaj nomoj kiel en `default/`.
+La indekso kaj dokumentoj sen propraj bildsimboloj uzas la dosierojn en `favicon/`. Por doni al la dokumento `nova` proprajn bildsimbolojn, kreu la dosierujon `dokumentoj/nova/favicon/` kaj enmetu la deziratajn dosierojn sub la samaj nomoj kiel en `favicon/`.
 
 - `favicon.svg`
 - `favicon.ico`
@@ -58,7 +102,7 @@ La indekso kaj dokumentoj sen propraj bildsimboloj uzas la dosierojn en `favicon
 - `apple-touch-icon-120.png`
 - `apple-touch-icon-180.png`
 
-Publikigilo kontrolas ĉiun dosieron aparte. Se unu el ili mankas, ĝi uzas la respondan dosieron el `favicon/default/`.
+Publikigilo kontrolas ĉiun dosieron aparte. Se unu el ili mankas, ĝi uzas la respondan dosieron el `favicon/`.
 
 
 ## Instalo kaj funkciado
@@ -67,8 +111,9 @@ La retejo uzas PHP kaj retservilon, kiu subtenas la regulojn de `.htaccess`. Ĝi
 
 - `index.php` generas la dokumentoliston.
 - `.htaccess` direktas petojn kiel `/nova` al `publikigilo/index.php?dokumento=nova` kaj blokas rektan retaliron al `config.json`.
-- `publikigilo/index.php` elektas la Markdown-dosieron kaj la bildsimbolojn.
-- `publikigilo/js/md-konvertilo.js` ŝargas la tekston kaj konvertas ĝin al HTML en la retumilo per Showdown.
+- `publikigilo/dokumentoj.php` enhavas la komunan funkcion `riceviDokumenton()`, per kiu la indekso kaj la legilo identigas la Markdown-dosieron kaj kontrolas, ĉu la publika nomo estas unusenca.
+- `publikigilo/index.php` preparas la paĝon kaj elektas la bildsimbolojn.
+- `publikigilo/js/md-konvertilo.js` ŝargas la tekston kaj konvertas ĝin al HTML en la retumilo per Showdown. Ĝi ankaŭ adaptas la relativajn adresojn de bildoj kaj ligiloj.
 
 Publikigu nur kontrolitajn dosierojn. La konvertilo enmetas la generitan HTML-on rekte en la paĝon.
 
@@ -123,4 +168,4 @@ Vidu la dosieron [LICENSE-SHOWDOWN](LICENSE-SHOWDOWN).
 
 ## Fontkodo
 
-https://github.com/vilhelmobandito/retejo/tree/main/dok
+[https://github.com/vilhelmobandito/retejo/tree/main/dok](https://github.com/vilhelmobandito/retejo/tree/main/dok)

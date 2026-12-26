@@ -1,42 +1,44 @@
 <!doctype html>
 <?php
 
+// Ŝargi la komunajn funkciojn
+require_once __DIR__ . '/dokumentoj.php';
+
 // Nomo de la petita dokumento
-$dokumento = $_GET['dokumento'] ?? '';
+$nomo = $_GET['dokumento'] ?? '';
 
 // Kontroli la dokumentnomon
-if (
-  !is_string($dokumento) ||
-  !preg_match('/\A[\p{L}\p{N}_-]+\z/u', $dokumento)
-) {
+if (!is_string($nomo)) {
   http_response_code(404);
   exit('Dokumento ne trovita.');
 }
 
-// Kontroli ĉu la Markdown-dosiero ekzistas
-$radiko = dirname(__DIR__);
-$dosiero = $radiko . '/dokumentoj/' . $dokumento . '.md';
+// Ricevi la dokumentinformojn
+$dokumento = riceviDokumenton($nomo);
 
-if (!is_file($dosiero)) {
+// Rifuzu neekzistantajn aŭ ambiguajn dokumentojn
+if ($dokumento === null) {
   http_response_code(404);
   exit('Dokumento ne trovita.');
 }
 
 // Publika adreso de la Markdown-dosiero
-$markdown = '/dokumentoj/' . rawurlencode($dokumento) . '.md';
+$markdown = $dokumento['markdown'];
 
-// Elekti propran aŭ defaŭltan favikonon
+// Elekti propran aŭ defaŭltan piktogramon
 function favicon(string $nomo): string
 {
-  global $radiko, $dokumento;
+  global $dokumento;
 
-  $propra = $radiko . '/favicon/' . $dokumento . '/' . $nomo;
+  if ($dokumento['favicon'] !== null) {
+    $vojo = dirname($dokumento['vojo']) . '/favicon/' . $nomo;
 
-  if (is_file($propra)) {
-    return '/favicon/' . rawurlencode($dokumento) . '/' . $nomo;
+    if (is_file($vojo)) {
+      return $dokumento['favicon'] . $nomo;
+    }
   }
 
-  return '/favicon/default/' . $nomo;
+  return '/favicon/' . $nomo;
 }
 
 ?>

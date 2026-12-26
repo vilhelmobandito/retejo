@@ -48,8 +48,27 @@
         return respondo.text();
       })
       .then(function (markdown) {
-        document.getElementById("enhavo").innerHTML =
-          KONVERTILO.makeHtml(markdown);
+        // Konverti Markdown al HTML
+        const sxablono = document.createElement("template");
+        sxablono.innerHTML = KONVERTILO.makeHtml(markdown);
+
+        // Determini la bazan adreson de la Markdown-dosiero
+        const bazaAdreso = new URL(DOSIERO, window.location.href);
+
+        // Adapti la relativajn adresojn de bildoj kaj ligiloj
+        sxablono.content
+          .querySelectorAll("img[src], a[href]")
+          .forEach(function (elemento) {
+            const atributo = elemento.tagName === "IMG" ? "src" : "href";
+            const adreso = elemento.getAttribute(atributo);
+
+            if (adreso && !/^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(adreso)) {
+              elemento.setAttribute(atributo, new URL(adreso, bazaAdreso).href);
+            }
+          });
+
+        // Enmeti la enhavon en la paĝon
+        document.getElementById("enhavo").replaceChildren(sxablono.content);
       })
       .catch(function (eraro) {
         document.getElementById("enhavo").innerHTML =

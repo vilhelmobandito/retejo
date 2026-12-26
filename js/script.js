@@ -99,7 +99,7 @@ const projectsData = [
     ],
     description:
       "<strong>Tradicia argentina kartludo</strong><br><br>Tiu ĉi verko prezentas la ludregulojn de la argentina truko en Esperanto kaj celas konigi la ludon al la esperantlingva publiko.",
-    image: "dok/favicon/truko/favicon.svg",
+    image: "dok/dokumentoj/truko/favicon/favicon.svg",
     imageEmoji: "🃏",
     related: {
       id: "publikigilo",
