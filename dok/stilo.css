@@ -1,0 +1,193 @@
+/* stilo.css — Dokumentolisto de Dok kun hela/malhela temo */
+
+/* --- Koloroj por la hela modo (defaŭlta) --- */
+:root,
+[data-temo="hela"] {
+  --fono: #fafafa;
+  --teksto: #222;
+  --bordero-mola: #ddd;
+  --piedlinio: #555;
+  --ligilo: #000;
+}
+
+/* --- Koloroj por la malhela modo --- */
+[data-temo="malhela"] {
+  --fono: #1a1a1a;
+  --teksto: #e8e8e8;
+  --bordero-mola: #333;
+  --piedlinio: #aaa;
+  --ligilo: #e8e8e8;
+}
+
+/* --- Korpo --- */
+body {
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  line-height: 1.6;
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  color: var(--teksto);
+  background: var(--fono);
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+/* --- Titolo --- */
+#enhavo h1 {
+  border-bottom: 1px solid var(--bordero-mola);
+  padding-bottom: 0.3em;
+}
+
+/* --- Ligiloj --- */
+#enhavo a {
+  color: var(--ligilo);
+  text-decoration: none;
+}
+
+#enhavo a:hover {
+  text-decoration: underline;
+}
+
+/* --- Paragrafoj --- */
+#enhavo p {
+  text-align: justify;
+}
+
+/* --- Dokumentolisto --- */
+.dokumentolisto {
+  list-style: none;
+  padding-left: 0;
+}
+
+.dokumentolisto > li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6em;
+}
+
+.dokumentolisto > li + li {
+  margin-top: 0.5em;
+}
+
+.dokumentolisto > li > img {
+  width: 1.2em;
+  flex: 0 0 1.2em;
+  height: 1.6em;
+  object-fit: contain;
+}
+
+.dokumentolisto a {
+  overflow-wrap: anywhere;
+}
+
+/* --- Butono por ŝanĝi temon (luno + suno) --- */
+#theme-toggle {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 100;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 24px;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.2s ease;
+}
+
+/* Ĉiu ikono */
+#theme-toggle .ikono {
+  display: inline-flex;
+  transition:
+    color 0.25s ease,
+    opacity 0.25s ease;
+}
+
+#theme-toggle .ikono svg {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+/* --- HELA TEMO: suno aktiva (flava), luno opaka --- */
+[data-temo="hela"] #theme-toggle .ikono-suno {
+  color: #fbbf24; /* flava */
+  opacity: 1;
+}
+[data-temo="hela"] #theme-toggle .ikono-luno {
+  color: #6b7280; /* griza opaka */
+  opacity: 0.5;
+}
+
+/* --- MALHELA TEMO: luno aktiva (oranĝa), suno opaka --- */
+[data-temo="malhela"] #theme-toggle .ikono-luno {
+  color: #f59e0b; /* oranĝa */
+  opacity: 1;
+}
+[data-temo="malhela"] #theme-toggle .ikono-suno {
+  color: #9ca3af; /* griza opaka */
+  opacity: 0.5;
+}
+
+/* Opcionala: iom da hover-efiko */
+#theme-toggle:hover .ikono {
+  opacity: 0.85;
+}
+
+#theme-toggle:focus-visible {
+  outline: 2px solid var(--teksto);
+  outline-offset: 2px;
+}
+
+/* --- Aranĝo por malgrandaj ekranoj --- */
+@media screen and (max-width: 900px) {
+  body {
+    margin-top: 4rem;
+  }
+}
+
+/* --- Piedlinio --- */
+#piedlinio {
+  margin-top: 2rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--bordero-mola);
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--piedlinio);
+}
+
+#piedlinio a {
+  color: inherit;
+}
+
+/* ================================
+ * PIEDLINIO ĈE LA FUNDO DE LA FENESTRO
+ * ================================ */
+
+@media screen {
+  body {
+    min-height: calc(100vh - 4rem);
+    min-height: calc(100dvh - 4rem);
+    display: flex;
+    flex-direction: column;
+  }
+
+  #enhavo {
+    flex: 1;
+  }
+}
+
+@media screen and (max-width: 900px) {
+  body {
+    min-height: calc(100vh - 6rem);
+    min-height: calc(100dvh - 6rem);
+  }
+}

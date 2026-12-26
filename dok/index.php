@@ -46,6 +46,29 @@ function riceviTitolon(string $nomo): string
     return ucfirst($nomo);
 }
 
+// Elekti la propran bildsimbolon de la dokumento, se ĝi ekzistas
+function riceviListanBildsimbolon(string $vojo, string $nomo): string
+{
+    if (is_dir($vojo . '/favicon')) {
+        $dosieroj = [
+            'favicon.svg',
+            'favicon.ico',
+            'android-chrome-192.png',
+            'android-chrome-512.png',
+            'apple-touch-icon-120.png',
+            'apple-touch-icon-180.png',
+        ];
+
+        foreach ($dosieroj as $dosiero) {
+            if (is_file($vojo . '/favicon/' . $dosiero)) {
+                return '/dokumentoj/' . rawurlencode($nomo) . '/favicon/' . $dosiero;
+            }
+        }
+    }
+
+    return '/favicon/favicon.svg';
+}
+
 // Kolekti ĉiujn dokumentojn
 $dokumentoj = [];
 
@@ -79,6 +102,7 @@ foreach (scandir($dosierujo) ?: [] as $ero) {
     }
 
     $dokumentoj[] = [
+        'bildsimbolo' => riceviListanBildsimbolon($vojo, $nomo),
         'titolo' => riceviTitolon($nomo),
         'ligilo' => '/' . rawurlencode($nomo),
     ];
@@ -139,7 +163,7 @@ usort($dokumentoj, function ($a, $b) {
         })();
     </script>
 
-    <link rel="stylesheet" href="/publikigilo/stilo.css" />
+    <link rel="stylesheet" href="/stilo.css" />
 </head>
 
 <body>
@@ -156,9 +180,12 @@ usort($dokumentoj, function ($a, $b) {
 
         <?php else: ?>
 
-            <ul>
+            <ul class="dokumentolisto" role="list">
                 <?php foreach ($dokumentoj as $dokumento): ?>
                     <li>
+                        <img
+                            src="<?= htmlspecialchars($dokumento['bildsimbolo'], ENT_QUOTES, 'UTF-8') ?>"
+                            alt="" />
                         <a
                             href="<?= $dokumento['ligilo'] ?>"
                             target="_blank"
