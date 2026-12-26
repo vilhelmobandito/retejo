@@ -1,0 +1,11 @@
+# Redirekti malnovajn dokumentadresojn al Dok
+RewriteEngine On
+
+RewriteCond %{HTTP_HOST} ^(www\.)?retejo\.org$ [NC]
+RewriteRule ^elparolado/?$ https://dok.retejo.org/elparolado [R=301,L]
+
+RewriteCond %{HTTP_HOST} ^(www\.)?retejo\.org$ [NC]
+RewriteRule ^truko/?$ https://dok.retejo.org/truko [R=301,L]
+
+RewriteCond %{HTTP_HOST} ^(www\.)?retejo\.org$ [NC]
+RewriteRule ^programo/?$ https://dok.retejo.org/programo [R=301,L]
