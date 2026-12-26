@@ -1,9 +1,60 @@
-# Dok - Dokumentoj
+# Publikigilo kaj Dok
 
 [Dokumentolisto](https://dok.retejo.org/) · [Retejo](https://retejo.org/)
 
 Dok estas kolekto de dokumentoj publikigitaj per **Publikigilo**. Unu instalaĵo servas ĉiujn tekstojn. Por publikigi novan dokumenton, sufiĉas alŝuti Markdown-dosieron aŭ dosierujon kun la dokumento kaj ĝiaj rimedoj al `dokumentoj/`. La listo aŭtomate ĝisdatiĝas ĉe la sekva paĝŝargo.
 
+## Kio estas Publikigilo?
+
+**Publikigilo** estas libera retaplikaĵo, kiu ebligas publikigi
+Markdown-dokumentojn kiel retpaĝojn sen neceso mane verki HTML-kodon
+aŭ antaŭe konverti la dokumentojn al HTML.
+
+Kiam leganto malfermas dokumenton, Publikigilo ŝargas la originalan
+Markdown-dosieron kaj aŭtomate konvertas ĝian enhavon al HTML en la
+retumilo per la biblioteko Showdown.js.
+
+Por ĝisdatigi publikigitan dokumenton, sufiĉas modifi aŭ anstataŭigi
+la originalan Markdown-dosieron. Ne necesas regeneri la retpaĝon.
+
+Unu instalaĵo de Publikigilo povas servi multajn dokumentojn sen
+datumbazo kaj sen aparta instalaĵo por ĉiu dokumento.
+
+
+### Ĉefaj funkcioj
+
+- **Aŭtomata konvertado:** dinamika konvertado de Markdown al HTML
+  ĉe ĉiu paĝŝargo.
+- **Unueca aspekto:** komuna stilfolio por ĉiuj publikigitaj
+  dokumentoj.
+- **Hela kaj malhela reĝimoj:** elekto de la preferata kolortemo
+  kaj konservado de la elekto en la retumilo.
+- **Elŝutado de la originalo:** ebleco elŝuti la originalan
+  Markdown-dosieron.
+- **Relativaj vojoj:** aŭtomata adaptado de relativaj adresoj de
+  bildoj, ligiloj kaj aliaj rimedoj.
+- **Propraj bildsimboloj:** ebleco atribui al ĉiu dokumento
+  proprajn bildsimbolojn.
+- **Simplaj retadresoj:** aliro al dokumentoj sen videblaj
+  dosierfinaĵoj aŭ URL-parametroj.
+- **Komuna instalaĵo:** administrado de pluraj dokumentoj per
+  unu sola instalaĵo.
+
+
+## Kio estas Dok?
+
+**Dok** estas kolekto de dokumentoj publikigitaj per Publikigilo.
+
+La ĉefpaĝo aŭtomate generas alfabetan liston de la disponeblaj
+dokumentoj kaj montras apud ĉiu titolo ĝian propran bildsimbolon
+aŭ, se ĝi mankas, la defaŭltan bildsimbolon de Dok.
+
+Eblas ellasi elektitajn dokumentojn el la listo sen malebligi
+rektan aliron al ili.
+
+La dokumentolisto havas propran stilfolion, sendependan de tiu
+de Publikigilo, tiel ke la aspekto de la ĉefpaĝo kaj tiu de la
+publikigitaj dokumentoj povas esti modifataj sendepende.
 
 ## Kiel publikigi dokumenton
 
